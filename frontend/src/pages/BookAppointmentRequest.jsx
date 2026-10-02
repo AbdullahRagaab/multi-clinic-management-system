@@ -1,0 +1,155 @@
+import React, { useContext, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { AppContext } from '../context/AppContext'
+import axios from 'axios'
+import { toast } from 'react-toastify'
+
+const BookAppointmentRequest = () => {
+    const { backendUrl, token } = useContext(AppContext)
+    const navigate = useNavigate()
+
+    const [branches, setBranches] = useState([])
+    const [branchId, setBranchId] = useState('')
+    const [preferredDate, setPreferredDate] = useState('')
+    const [preferredTime, setPreferredTime] = useState('')
+    const [reason, setReason] = useState('')
+    const [loading, setLoading] = useState(false)
+
+    // Fetch active branches for dropdown
+    const fetchBranches = async () => {
+        try {
+            const { data } = await axios.get(backendUrl + '/api/branch/list')
+            if (data.success) {
+                setBranches(data.branches || [])
+                if (data.branches && data.branches.length > 0) {
+                    setBranchId(data.branches[0]._id)
+                }
+            } else {
+                toast.error(data.message)
+            }
+        } catch (error) {
+            console.log(error)
+            toast.error(error.response?.data?.message || error.message)
+        }
+    }
+
+    useEffect(() => {
+        fetchBranches()
+    }, [backendUrl])
+
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+
+        const authToken = localStorage.getItem('token') || token
+        if (!authToken) {
+            toast.error('Please login to request an appointment')
+            return navigate('/login')
+        }
+
+        if (!branchId || !preferredDate || !preferredTime) {
+            return toast.error('Please fill in all required fields')
+        }
+
+        try {
+            setLoading(true)
+            const headers = {
+                token: authToken,
+                Authorization: `Bearer ${authToken}`
+            }
+
+            const { data } = await axios.post(
+                backendUrl + '/api/appointment-request/create',
+                { branchId, preferredDate, preferredTime, reason },
+                { headers }
+            )
+
+            if (data.success) {
+                toast.success(data.message || 'Appointment request submitted successfully')
+                navigate('/my-appointment-requests')
+            } else {
+                toast.error(data.message)
+            }
+        } catch (error) {
+            console.log(error)
+            toast.error(error.response?.data?.message || error.message)
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    return (
+        <div className='flex flex-col gap-4 max-w-xl mx-auto my-10 p-6 border rounded-lg shadow-sm bg-white'>
+            <h2 className='text-2xl font-semibold text-gray-800 border-b pb-3'>Request an Appointment</h2>
+            <p className='text-sm text-gray-500'>Select a clinic branch and your preferred date & time to submit an appointment request.</p>
+
+            <form onSubmit={handleSubmit} className='flex flex-col gap-4 mt-2'>
+                {/* Branch Selection */}
+                <div className='flex flex-col gap-1'>
+                    <label className='text-sm font-medium text-gray-700'>Clinic Branch <span className='text-red-500'>*</span></label>
+                    <select
+                        value={branchId}
+                        onChange={(e) => setBranchId(e.target.value)}
+                        required
+                        className='border border-zinc-300 rounded px-3 py-2 text-sm focus:outline-primary'
+                    >
+                        <option value='' disabled>-- Select a Branch --</option>
+                        {branches.map((branch) => (
+                            <option key={branch._id} value={branch._id}>
+                                {branch.name} ({branch.code})
+                            </option>
+                        ))}
+                    </select>
+                </div>
+
+                {/* Preferred Date */}
+                <div className='flex flex-col gap-1'>
+                    <label className='text-sm font-medium text-gray-700'>Preferred Date <span className='text-red-500'>*</span></label>
+                    <input
+                        type='date'
+                        value={preferredDate}
+                        min={new Date().toISOString().split('T')[0]}
+                        onChange={(e) => setPreferredDate(e.target.value)}
+                        required
+                        className='border border-zinc-300 rounded px-3 py-2 text-sm focus:outline-primary'
+                    />
+                </div>
+
+                {/* Preferred Time */}
+                <div className='flex flex-col gap-1'>
+                    <label className='text-sm font-medium text-gray-700'>Preferred Time <span className='text-red-500'>*</span></label>
+                    <input
+                        type='text'
+                        placeholder='e.g. 10:00 AM, 02:30 PM'
+                        value={preferredTime}
+                        onChange={(e) => setPreferredTime(e.target.value)}
+                        required
+                        className='border border-zinc-300 rounded px-3 py-2 text-sm focus:outline-primary'
+                    />
+                </div>
+
+                {/* Reason / Notes */}
+                <div className='flex flex-col gap-1'>
+                    <label className='text-sm font-medium text-gray-700'>Reason for Visit <span className='text-gray-400 font-normal'>(Optional)</span></label>
+                    <textarea
+                        rows={3}
+                        placeholder='Briefly describe symptoms or reason for eye exam...'
+                        value={reason}
+                        onChange={(e) => setReason(e.target.value)}
+                        className='border border-zinc-300 rounded px-3 py-2 text-sm focus:outline-primary resize-none'
+                    />
+                </div>
+
+                {/* Submit Button */}
+                <button
+                    type='submit'
+                    disabled={loading}
+                    className='bg-primary text-white text-sm font-medium px-8 py-3 rounded-full hover:bg-primary/90 transition-all cursor-pointer mt-4 disabled:opacity-50'
+                >
+                    {loading ? 'Submitting...' : 'Submit Request'}
+                </button>
+            </form>
+        </div>
+    )
+}
+
+export default BookAppointmentRequest

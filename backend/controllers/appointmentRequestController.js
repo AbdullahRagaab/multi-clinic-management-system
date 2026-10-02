@@ -1,0 +1,291 @@
+import appointmentRequestModel from "../models/AppointmentRequestModel.js";
+import doctorModel from "../models/doctorModel.js";
+import branchModel from "../models/branchModel.js";
+import patientModel from "../models/patientModel.js";
+import appointmentModel from "../models/appointmentModel.js";
+import BookedSlotModel from "../models/BookedSlotModel.js";
+import VisitModel from "../models/VisitModel.js";
+
+// createAppointmentRequest - patient submits a request
+export const createAppointmentRequest = async (req, res) => {
+    try {
+        const patientId = req.user.id;
+        const { branchId, preferredDate, preferredTime, reason } = req.body;
+
+        if (!branchId || !preferredDate || !preferredTime) {
+            return res.status(400).json({ success: false, message: "Missing required fields" });
+        }
+
+        // Fetch the single doctor in the system
+        const doctor = await doctorModel.findOne({});
+        if (!doctor) {
+            return res.status(404).json({ success: false, message: "No doctor found in system" });
+        }
+
+        const newRequest = new appointmentRequestModel({
+            patientId,
+            branchId,
+            doctorId: doctor._id,
+            preferredDate,
+            preferredTime,
+            reason,
+        });
+
+        await newRequest.save();
+
+        res.json({ success: true, message: "Appointment request created successfully", request: newRequest });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// getMyAppointmentRequests - patient views their own requests
+export const getMyAppointmentRequests = async (req, res) => {
+    try {
+        const patientId = req.user.id;
+
+        const requests = await appointmentRequestModel
+            .find({ patientId })
+            .populate("branchId", "name code address phone")
+            .populate("doctorId", "name speciality image")
+            .sort({ createdAt: -1 });
+
+        res.json({ success: true, requests });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// getPendingRequestsForBranch - receptionist views pending requests for their branches
+export const getPendingRequestsForBranch = async (req, res) => {
+    try {
+        const userBranchIds = req.user.branchIds || [];
+
+        const requests = await appointmentRequestModel
+            .find({
+                status: "pending",
+                branchId: { $in: userBranchIds },
+            })
+            .populate("patientId", "name email phone patientId")
+            .populate("branchId", "name code address phone")
+            .populate("doctorId", "name speciality image")
+            .sort({ createdAt: -1 });
+
+        res.json({ success: true, requests });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// reviewAppointmentRequest - receptionist approves or rejects a request
+export const reviewAppointmentRequest = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { status, rejectionReason } = req.body;
+
+        if (!["approved", "rejected"].includes(status)) {
+            return res.status(400).json({ success: false, message: "Invalid status. Must be 'approved' or 'rejected'" });
+        }
+
+        const request = await appointmentRequestModel.findById(id);
+        if (!request) {
+            return res.status(404).json({ success: false, message: "Appointment request not found" });
+        }
+
+        if (request.status !== "pending") {
+            return res.status(400).json({ success: false, message: "Request has already been reviewed" });
+        }
+
+        // Verify branch access for receptionist
+        const userBranchIds = (req.user.branchIds || []).map((bId) => bId.toString());
+        if (req.user.role !== "admin" && !userBranchIds.includes(request.branchId.toString())) {
+            return res.status(403).json({
+                success: false,
+                message: "Access Denied: Not authorized for this branch",
+            });
+        }
+
+        if (status === "approved") {
+            request.status = "approved";
+            request.reviewedBy = req.user.id;
+            request.reviewedAt = new Date();
+            await request.save();
+
+            // Fetch patient and doctor details to populate appointment document
+            const userData = await patientModel.findById(request.patientId).select("-password");
+            const docData = await doctorModel.findById(request.doctorId).select("-password");
+
+            const formattedSlotDate = request.preferredDate instanceof Date
+                ? request.preferredDate.toISOString().split("T")[0]
+                : String(request.preferredDate).split("T")[0];
+
+            // Create Appointment document
+            const newAppointment = new appointmentModel({
+                userId: request.patientId.toString(),
+                docId: request.doctorId.toString(),
+                branchId: request.branchId ? request.branchId.toString() : undefined,
+                slotDate: formattedSlotDate,
+                slotTime: request.preferredTime,
+                userData: userData || {},
+                docData: docData || {},
+                amount: docData ? docData.fees : 0,
+                date: Date.now(),
+            });
+            await newAppointment.save();
+
+            // Create BookedSlot document
+            const newBookedSlot = new BookedSlotModel({
+                doctorId: request.doctorId,
+                branchId: request.branchId,
+                slotDate: formattedSlotDate,
+                slotTime: request.preferredTime,
+                appointmentId: newAppointment._id,
+                isBlocked: true,
+            });
+            await newBookedSlot.save();
+
+            return res.json({
+                success: true,
+                message: "Appointment request approved and appointment created",
+                request,
+                appointment: newAppointment,
+            });
+        } else if (status === "rejected") {
+            request.status = "rejected";
+            request.reviewedBy = req.user.id;
+            request.reviewedAt = new Date();
+            if (rejectionReason) {
+                request.rejectionReason = rejectionReason;
+            }
+            await request.save();
+
+            return res.json({
+                success: true,
+                message: "Appointment request rejected",
+                request,
+            });
+        }
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// checkInAppointment - receptionist checks in a patient for an approved appointment
+export const checkInAppointment = async (req, res) => {
+    try {
+        const { appointmentId } = req.params;
+        const { chiefComplaint } = req.body;
+
+        const appointment = await appointmentModel.findById(appointmentId);
+        if (!appointment) {
+            return res.status(404).json({ success: false, message: "Appointment not found" });
+        }
+
+        // Find associated bookedSlot to verify branchId
+        const bookedSlot = await BookedSlotModel.findOne({ appointmentId: appointment._id });
+        const branchId = bookedSlot ? bookedSlot.branchId : req.body.branchId;
+
+        if (!branchId) {
+            return res.status(400).json({ success: false, message: "Branch reference not found for this appointment" });
+        }
+
+        // Verify receptionist branch access
+        const userBranchIds = (req.user.branchIds || []).map((bId) => bId.toString());
+        if (req.user.role !== "admin" && !userBranchIds.includes(branchId.toString())) {
+            return res.status(403).json({
+                success: false,
+                message: "Access Denied: Receptionist not assigned to this branch",
+            });
+        }
+
+        // Check if visit already exists
+        const existingVisit = await VisitModel.findOne({ appointmentId: appointment._id });
+        if (existingVisit) {
+            return res.status(400).json({
+                success: false,
+                message: "Appointment already checked in",
+                visit: existingVisit,
+            });
+        }
+
+        // Create new visit record
+        const newVisit = new VisitModel({
+            patientId: appointment.userId,
+            doctorId: appointment.docId,
+            branchId: branchId,
+            appointmentId: appointment._id,
+            visitDate: new Date(),
+            chiefComplaint: chiefComplaint || "",
+            status: "open",
+        });
+
+        await newVisit.save();
+
+        res.json({
+            success: true,
+            message: "Patient checked in successfully",
+            visit: newVisit,
+        });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// getConfirmedAppointmentsForBranch - receptionist views confirmed, not-yet-checked-in appointments
+export const getConfirmedAppointmentsForBranch = async (req, res) => {
+    try {
+        const userBranchIds = (req.user.branchIds || []).map((bId) => bId.toString());
+
+        // Find all non-cancelled, non-completed appointments for this branch
+        const appointments = await appointmentModel.find({
+            branchId: { $in: userBranchIds },
+            cancelled: false,
+            isCompleted: false,
+        }).sort({ slotDate: 1, slotTime: 1 });
+
+        if (appointments.length === 0) {
+            return res.json({ success: true, appointments: [] });
+        }
+
+        // Find which appointments already have a Visit (already checked in)
+        const appointmentIds = appointments.map((a) => a._id);
+        const existingVisits = await VisitModel.find({
+            appointmentId: { $in: appointmentIds },
+        }).select("appointmentId");
+
+        const checkedInIds = new Set(
+            existingVisits.map((v) => v.appointmentId.toString())
+        );
+
+        // Filter out already-checked-in appointments and enrich with fresh patient/doctor data
+        const results = [];
+        for (const appt of appointments) {
+            if (checkedInIds.has(appt._id.toString())) continue;
+
+            const patient = await patientModel.findById(appt.userId).select("name phone patientId");
+            const doctor = await doctorModel.findById(appt.docId).select("name speciality");
+
+            results.push({
+                _id: appt._id,
+                branchId: appt.branchId,
+                slotDate: appt.slotDate,
+                slotTime: appt.slotTime,
+                amount: appt.amount,
+                payment: appt.payment,
+                date: appt.date,
+                patient: patient || null,
+                doctor: doctor || null,
+            });
+        }
+
+        res.json({ success: true, appointments: results });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};

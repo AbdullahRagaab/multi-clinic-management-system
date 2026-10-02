@@ -1,0 +1,146 @@
+import React, { useContext, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { AppContext } from '../context/AppContext'
+import axios from 'axios'
+import { toast } from 'react-toastify'
+
+const MyAppointmentRequests = () => {
+    const { backendUrl, token } = useContext(AppContext)
+    const navigate = useNavigate()
+
+    const [requests, setRequests] = useState([])
+    const [loading, setLoading] = useState(true)
+
+    const fetchMyRequests = async () => {
+        const authToken = localStorage.getItem('token') || token
+        if (!authToken) {
+            toast.error('Please login to view appointment requests')
+            return navigate('/login')
+        }
+
+        try {
+            setLoading(true)
+            const headers = {
+                token: authToken,
+                Authorization: `Bearer ${authToken}`
+            }
+
+            const { data } = await axios.get(backendUrl + '/api/appointment-request/my-requests', { headers })
+
+            if (data.success) {
+                setRequests(data.requests || [])
+            } else {
+                toast.error(data.message)
+            }
+        } catch (error) {
+            console.log(error)
+            toast.error(error.response?.data?.message || error.message)
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    useEffect(() => {
+        fetchMyRequests()
+    }, [backendUrl, token])
+
+    const getStatusBadge = (status) => {
+        switch (status) {
+            case 'approved':
+                return (
+                    <span className='px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800 border border-green-300'>
+                        Approved
+                    </span>
+                )
+            case 'rejected':
+                return (
+                    <span className='px-3 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800 border border-red-300'>
+                        Rejected
+                    </span>
+                )
+            case 'pending':
+            default:
+                return (
+                    <span className='px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800 border border-yellow-300'>
+                        Pending
+                    </span>
+                )
+        }
+    }
+
+    const formatDate = (dateStr) => {
+        if (!dateStr) return ''
+        const d = new Date(dateStr)
+        return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+    }
+
+    return (
+        <div>
+            <div className='flex items-center justify-between pb-3 mt-12 border-b'>
+                <p className='text-lg font-medium text-gray-600'>My Appointment Requests</p>
+                <button
+                    onClick={() => navigate('/book-appointment-request')}
+                    className='bg-primary text-white text-xs px-4 py-2 rounded-full hover:bg-primary/90 transition-all cursor-pointer'
+                >
+                    + New Request
+                </button>
+            </div>
+
+            {loading ? (
+                <p className='py-8 text-center text-gray-500 text-sm'>Loading your requests...</p>
+            ) : requests.length === 0 ? (
+                <div className='flex flex-col items-center justify-center py-12 gap-3 text-center'>
+                    <p className='text-gray-500 font-medium'>No appointment requests found.</p>
+                    <p className='text-xs text-gray-400 max-w-sm'>You haven't submitted any appointment requests yet. Click below to request one.</p>
+                    <button
+                        onClick={() => navigate('/book-appointment-request')}
+                        className='bg-primary text-white text-sm px-6 py-2 rounded-full mt-2 hover:bg-primary/90 transition-all cursor-pointer'
+                    >
+                        Request Appointment
+                    </button>
+                </div>
+            ) : (
+                <div className='divide-y divide-gray-200'>
+                    {requests.map((item) => (
+                        <div key={item._id} className='flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4'>
+                            <div className='flex-1 text-sm text-[#5E5E5E] space-y-1'>
+                                <div className='flex items-center gap-3'>
+                                    <p className='text-[#262626] text-base font-semibold'>
+                                        {item.branchId?.name || 'Clinic Branch'}
+                                    </p>
+                                    {getStatusBadge(item.status)}
+                                </div>
+                                {item.branchId?.address && (
+                                    <p className='text-xs text-gray-500'>
+                                        {typeof item.branchId.address === 'object'
+                                            ? `${item.branchId.address.line1 || ''} ${item.branchId.address.line2 || ''}`
+                                            : item.branchId.address}
+                                    </p>
+                                )}
+                                <p className='mt-1'>
+                                    <span className='font-medium text-[#3C3C3C]'>Preferred Date & Time:</span>{' '}
+                                    {formatDate(item.preferredDate)} | {item.preferredTime}
+                                </p>
+                                {item.reason && (
+                                    <p className='text-xs text-gray-500'>
+                                        <span className='font-medium text-gray-600'>Reason:</span> {item.reason}
+                                    </p>
+                                )}
+                                {item.status === 'rejected' && item.rejectionReason && (
+                                    <div className='mt-2 p-2.5 bg-red-50 border border-red-200 rounded text-xs text-red-700'>
+                                        <span className='font-semibold'>Rejection Reason:</span> {item.rejectionReason}
+                                    </div>
+                                )}
+                            </div>
+                            <div className='text-xs text-gray-400 self-start sm:self-center'>
+                                Submitted: {formatDate(item.createdAt)}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+        </div>
+    )
+}
+
+export default MyAppointmentRequests
