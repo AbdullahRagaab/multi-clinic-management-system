@@ -84,7 +84,8 @@ curl -X POST http://localhost:4000/api/staff/register \
 ## Tests and CI
 
 ```bash
-cd backend && npm test      # auth, roles and input validation tests
+cd backend && npm test          # quick unit tests (auth, roles, validation, CORS, errors)
+cd backend && npm run test:e2e  # full end-to-end test on a throwaway in-memory MongoDB (downloads a MongoDB binary on first run)
 cd frontend && npm run build
 ```
 
