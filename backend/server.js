@@ -12,6 +12,7 @@ import appointmentRequestRouter from "./routes/appointmentRequestRoute.js"
 import visitRouter from "./routes/visitRoute.js"
 import patientMedicalProfileRouter from "./routes/patientMedicalProfileRoute.js"
 import branchRouter from "./routes/branchRoute.js"
+import { buildCorsOptions, getAllowedOrigins } from "./config/cors.js"
 import { notFound, errorHandler } from "./middleware/errorHandler.js"
 
 // app config
@@ -20,10 +21,14 @@ const port = process.env.PORT || 4000
 connectDB()
 connectCloudinary()
 
+if (!process.env.CORS_ORIGINS) {
+  console.warn(`CORS_ORIGINS is not set, only local dev origins are allowed: ${getAllowedOrigins().join(', ')}`)
+}
+
 // middlewares
 app.use(helmet())
 app.use(express.json({ limit: "1mb" }))
-app.use(cors())
+app.use(cors(buildCorsOptions()))
 
 // api endpoints
 app.use("/api/user", userRouter)
