@@ -4,8 +4,8 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
 import { FiExternalLink } from 'react-icons/fi'
 
-// URL of the separate admin/doctor portal; set VITE_ADMIN_PORTAL_URL in production
-const doctorPortalUrl = import.meta.env.VITE_ADMIN_PORTAL_URL || 'http://localhost:5174'
+// Doctor/admin login lives in this same app; set VITE_ADMIN_PORTAL_URL only if you host it elsewhere
+const doctorPortalUrl = import.meta.env.VITE_ADMIN_PORTAL_URL || '/admin/login'
 
 const Navbar = () => {
   const navigate = useNavigate()
