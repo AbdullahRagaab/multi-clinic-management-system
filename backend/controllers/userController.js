@@ -7,6 +7,7 @@ import appointmentModel from "../models/appointmentModel.js";
 import { v2 as cloudinary } from 'cloudinary'
 import stripe from "stripe";
 import razorpay from 'razorpay';
+import { sendError } from '../utils/httpError.js'
 
 // Gateway Initialize
 const stripeInstance = new stripe(process.env.STRIPE_SECRET_KEY)
@@ -54,7 +55,7 @@ const registerUser = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -80,7 +81,7 @@ const loginUser = async (req, res) => {
         }
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -95,7 +96,7 @@ const getProfile = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -126,7 +127,7 @@ const updateProfile = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -182,7 +183,7 @@ const bookAppointment = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 
 }
@@ -216,7 +217,7 @@ const cancelAppointment = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -231,7 +232,7 @@ const listAppointment = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -260,7 +261,7 @@ const paymentRazorpay = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -279,7 +280,7 @@ const verifyRazorpay = async (req, res) => {
         }
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -320,7 +321,7 @@ const paymentStripe = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -338,7 +339,7 @@ const verifyStripe = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 
 }

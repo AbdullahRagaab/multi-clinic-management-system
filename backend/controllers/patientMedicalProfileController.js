@@ -1,6 +1,7 @@
 import PatientMedicalProfileModel from "../models/PatientMedicalProfileModel.js";
 import VisitModel from "../models/VisitModel.js";
 import appointmentRequestModel from "../models/AppointmentRequestModel.js";
+import { sendError } from '../utils/httpError.js'
 
 // A doctor may access patients they have a visit or request with.
 // A receptionist may access patients with a visit or request in one of their branches.
@@ -62,7 +63,7 @@ export const upsertMedicalProfile = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -86,7 +87,7 @@ export const getMedicalProfile = async (req, res) => {
         res.json({ success: true, profile });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -103,6 +104,6 @@ export const getMyMedicalProfile = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };

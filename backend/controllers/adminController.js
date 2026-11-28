@@ -6,6 +6,7 @@ import bcrypt from "bcrypt";
 import validator from "validator";
 import { v2 as cloudinary } from "cloudinary";
 import userModel from "../models/userModel.js";
+import { sendError } from '../utils/httpError.js'
 
 // API for admin login
 const loginAdmin = async (req, res) => {
@@ -33,7 +34,7 @@ const loginAdmin = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 
 }
@@ -48,7 +49,7 @@ const appointmentsAdmin = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 
 }
@@ -64,7 +65,7 @@ const appointmentCancel = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 
 }
@@ -119,7 +120,7 @@ const addDoctor = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -132,7 +133,7 @@ const allDoctors = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -155,7 +156,7 @@ const adminDashboard = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 

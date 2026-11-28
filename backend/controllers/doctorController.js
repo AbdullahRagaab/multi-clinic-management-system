@@ -2,6 +2,7 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import doctorModel from "../models/doctorModel.js";
 import appointmentModel from "../models/appointmentModel.js";
+import { sendError } from '../utils/httpError.js'
 
 // API for doctor Login 
 const loginDoctor = async (req, res) => {
@@ -27,7 +28,7 @@ const loginDoctor = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -42,7 +43,7 @@ const appointmentsDoctor = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -62,7 +63,7 @@ const appointmentCancel = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 
 }
@@ -83,7 +84,7 @@ const appointmentComplete = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 
 }
@@ -97,7 +98,7 @@ const doctorList = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 
 }
@@ -114,7 +115,7 @@ const changeAvailablity = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -129,7 +130,7 @@ const doctorProfile = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
@@ -167,7 +168,7 @@ const updateDoctorProfile = async (req, res) => {
 
     } catch (error) {
         console.log(error);
-        res.json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 }
 
@@ -208,7 +209,7 @@ const doctorDashboard = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: error.message })
+        return sendError(res, error);
     }
 }
 
