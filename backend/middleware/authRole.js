@@ -27,6 +27,10 @@ export const authenticate = async (req, res, next) => {
         // always take the user id from the verified token, never from the client
         if (req.body) {
             req.body.userId = token_decode.id;
+            // doctor controllers read the doctor id from req.body.docId
+            if (role === 'doctor') {
+                req.body.docId = token_decode.id;
+            }
         }
 
         next();
