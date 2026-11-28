@@ -14,5 +14,8 @@ const staffSchema = new mongoose.Schema({
     isActive: { type: Boolean, default: true },
 });
 
+// indexes for the most common lookups
+staffSchema.index({ branchIds: 1 });
+
 const staffModel = mongoose.models.staff || mongoose.model("staff", staffSchema);
 export default staffModel;
