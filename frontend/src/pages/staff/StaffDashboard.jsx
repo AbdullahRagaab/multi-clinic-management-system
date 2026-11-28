@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { toast } from 'react-toastify'
+import ReceptionistNavbar from '../../components/staff/ReceptionistNavbar'
 
 const StaffDashboard = () => {
     const navigate = useNavigate()
@@ -130,27 +131,8 @@ const StaffDashboard = () => {
 
     return (
         <div className='min-h-screen bg-gray-50'>
-            {/* Header bar */}
-            <div className='bg-white border-b shadow-sm px-6 py-4 flex items-center justify-between'>
-                <div>
-                    <p className='text-lg font-semibold text-gray-800'>Staff Dashboard</p>
-                    <p className='text-xs text-gray-500 capitalize'>{staffRole} · {staffName}</p>
-                </div>
-                <div className='flex items-center gap-3'>
-                    <button
-                        onClick={() => navigate('/staff/confirmed-appointments')}
-                        className='text-sm px-4 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-100 transition-all cursor-pointer'
-                    >
-                        Confirmed Appointments →
-                    </button>
-                    <button
-                        onClick={handleLogout}
-                        className='text-sm px-4 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-100 transition-all cursor-pointer'
-                    >
-                        Logout
-                    </button>
-                </div>
-            </div>
+            {/* Receptionist Navbar */}
+            <ReceptionistNavbar />
 
             {/* Main content */}
             <div className='max-w-5xl mx-auto px-4 py-8'>

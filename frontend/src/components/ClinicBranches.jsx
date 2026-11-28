@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from 'react'
 import { AppContext } from '../context/AppContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
+import { FiCalendar, FiClock } from 'react-icons/fi'
 
 const ClinicBranches = () => {
     const { backendUrl } = useContext(AppContext)
@@ -89,8 +90,14 @@ const ClinicBranches = () => {
                                 )}
 
                                 <div className='pt-2 border-t flex items-center justify-between text-[11px] text-gray-500'>
-                                    <span>📅 {formatWorkingDays(branch.workingDays)}</span>
-                                    <span>⏰ {formatWorkingHours(branch.workingHours)}</span>
+                                    <span className='flex items-center gap-1.5'>
+                                        <FiCalendar className='text-primary text-xs shrink-0' />
+                                        {formatWorkingDays(branch.workingDays)}
+                                    </span>
+                                    <span className='flex items-center gap-1.5'>
+                                        <FiClock className='text-primary text-xs shrink-0' />
+                                        {formatWorkingHours(branch.workingHours)}
+                                    </span>
                                 </div>
                             </div>
                         </div>

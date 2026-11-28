@@ -1,13 +1,12 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { DoctorContext } from '../../context/DoctorContext'
-import { AppContext } from '../../context/AppContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
+import { FiArrowRight, FiRefreshCw, FiUser, FiPhone, FiMapPin, FiCalendar, FiAlertCircle, FiCheckCircle } from 'react-icons/fi'
 
 const DoctorOpenVisits = () => {
     const { dToken, backendUrl } = useContext(DoctorContext)
-    const { slotDateFormat } = useContext(AppContext)
     const navigate = useNavigate()
 
     const [visits, setVisits] = useState([])
@@ -52,62 +51,105 @@ const DoctorOpenVisits = () => {
     }
 
     return (
-        <div className='w-full max-w-6xl m-5'>
-            <div className='flex items-center justify-between mb-4'>
-                <p className='text-lg font-medium text-gray-800'>Active Open Visits</p>
-                <button
-                    onClick={fetchOpenVisits}
-                    className='text-xs px-3 py-1.5 border border-gray-300 rounded-lg text-gray-600 hover:bg-white transition-all cursor-pointer'
-                >
-                    Refresh
-                </button>
+        <div className='p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl'>
+            {/* Header */}
+            <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
+                <div>
+                    <h1 className='text-2xl font-bold text-gray-800'>Active Open Visits</h1>
+                    <p className='text-xs text-gray-500 mt-0.5'>Patients checked-in at reception and waiting for clinical examination</p>
+                </div>
+                <div className='flex items-center gap-3'>
+                    <span className='px-3 py-1 bg-blue-50 text-primary border border-blue-200 rounded-full text-xs font-semibold'>
+                        {visits.length} Waiting
+                    </span>
+                    <button
+                        onClick={fetchOpenVisits}
+                        disabled={loading}
+                        className='text-xs px-3.5 py-1.5 border border-gray-300 rounded-lg text-gray-600 hover:bg-white hover:text-gray-900 transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs'
+                    >
+                        <FiRefreshCw className={`text-xs ${loading ? 'animate-spin' : ''}`} />
+                        <span>Refresh</span>
+                    </button>
+                </div>
             </div>
 
             {loading ? (
-                <p className='py-8 text-center text-gray-500 text-sm'>Loading open visits...</p>
+                <div className='py-16 text-center text-gray-400 text-sm'>
+                    Loading open visits...
+                </div>
             ) : visits.length === 0 ? (
-                <div className='bg-white border rounded-lg p-10 text-center'>
-                    <p className='text-gray-700 font-medium'>No open visits found</p>
-                    <p className='text-xs text-gray-400 mt-1'>There are currently no checked-in patients waiting for examination.</p>
+                <div className='bg-white border border-gray-200 rounded-xl p-12 text-center space-y-3 shadow-sm'>
+                    <div className='w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto text-2xl border border-emerald-100'>
+                        <FiCheckCircle />
+                    </div>
+                    <p className='text-base font-semibold text-gray-800'>No open visits waiting</p>
+                    <p className='text-xs text-gray-400 max-w-sm mx-auto'>
+                        All checked-in patients have been examined, or no new patients have checked in yet.
+                    </p>
                 </div>
             ) : (
-                <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+                <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
                     {visits.map((visit) => (
-                        <div key={visit._id} className='bg-white border rounded-lg p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4'>
-                            <div className='space-y-2'>
-                                <div className='flex items-center justify-between border-b pb-2'>
-                                    <span className='text-xs font-semibold text-primary px-2.5 py-0.5 bg-blue-50 border border-blue-200 rounded-full'>
-                                        {visit.visitNo || 'N/A'}
+                        <div
+                            key={visit._id}
+                            className='bg-white border border-[#C9D8FF] rounded-xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-5'
+                        >
+                            <div className='space-y-4'>
+                                {/* Top Row: Visit No & Date */}
+                                <div className='flex items-center justify-between border-b pb-3'>
+                                    <span className='text-xs font-bold text-primary px-3 py-0.5 bg-blue-50 border border-blue-200 rounded-full'>
+                                        {visit.visitNo || 'Visit'}
                                     </span>
-                                    <span className='text-xs text-gray-500'>
+                                    <span className='text-xs text-gray-500 flex items-center gap-1.5'>
+                                        <FiCalendar className='text-gray-400' />
                                         {formatDate(visit.visitDate)}
                                     </span>
                                 </div>
 
+                                {/* Patient Demographics */}
                                 <div>
-                                    <p className='text-base font-semibold text-gray-800'>
+                                    <p className='text-lg font-bold text-gray-800'>
                                         {visit.patientId?.name || 'Unknown Patient'}
                                     </p>
-                                    <div className='text-xs text-gray-500 space-y-0.5 mt-1'>
+                                    <div className='grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-600 mt-2.5'>
                                         {visit.patientId?.patientId && (
-                                            <p><span className='font-medium text-gray-600'>Patient ID:</span> {visit.patientId.patientId}</p>
+                                            <p className='flex items-center gap-1.5'>
+                                                <FiUser className='text-gray-400 shrink-0' />
+                                                <span>ID: <strong className='text-gray-700'>{visit.patientId.patientId}</strong></span>
+                                            </p>
                                         )}
                                         {visit.patientId?.phone && (
-                                            <p><span className='font-medium text-gray-600'>Phone:</span> {visit.patientId.phone}</p>
+                                            <p className='flex items-center gap-1.5'>
+                                                <FiPhone className='text-gray-400 shrink-0' />
+                                                <span>{visit.patientId.phone}</span>
+                                            </p>
                                         )}
-                                        <p><span className='font-medium text-gray-600'>Branch:</span> {visit.branchId?.name || 'Clinic Branch'}</p>
-                                        {visit.chiefComplaint && (
-                                            <p><span className='font-medium text-gray-600'>Chief Complaint:</span> {visit.chiefComplaint}</p>
-                                        )}
+                                        <p className='flex items-center gap-1.5 sm:col-span-2'>
+                                            <FiMapPin className='text-gray-400 shrink-0' />
+                                            <span>Branch: <strong className='text-gray-700'>{visit.branchId?.name || 'Clinic Branch'}</strong></span>
+                                        </p>
                                     </div>
                                 </div>
+
+                                {/* Chief Complaint */}
+                                {visit.chiefComplaint && (
+                                    <div className='p-3 bg-amber-50/70 border border-amber-200 rounded-lg text-xs text-amber-900 flex items-start gap-2'>
+                                        <FiAlertCircle className='text-amber-600 shrink-0 mt-0.5' />
+                                        <div>
+                                            <p className='font-semibold'>Chief Complaint:</p>
+                                            <p className='mt-0.5 text-amber-800'>{visit.chiefComplaint}</p>
+                                        </div>
+                                    </div>
+                                )}
                             </div>
 
+                            {/* CTA Action */}
                             <button
                                 onClick={() => navigate(`/doctor-visit/${visit._id}`)}
-                                className='w-full bg-primary text-white py-2 rounded-lg text-xs font-medium hover:bg-primary/90 transition-all cursor-pointer text-center'
+                                className='w-full bg-primary text-white py-2.5 rounded-lg text-xs font-semibold hover:bg-primary/90 transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm'
                             >
-                                Start Exam →
+                                <span>Start Examination</span>
+                                <FiArrowRight className='text-sm' />
                             </button>
                         </div>
                     ))}

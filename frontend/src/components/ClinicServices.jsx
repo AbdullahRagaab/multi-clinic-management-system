@@ -1,19 +1,21 @@
 import React from 'react'
+import { FiEye, FiClipboard } from 'react-icons/fi'
+import { TbEyeglass } from 'react-icons/tb'
 
 const ClinicServices = () => {
     const services = [
         {
-            icon: '👁️',
+            icon: FiEye,
             title: 'Comprehensive Eye Exams',
             description: 'Complete visual acuity, refraction, pupil reaction, and ocular health evaluations for all patients.',
         },
         {
-            icon: '👓',
+            icon: TbEyeglass,
             title: 'Prescriptions & Glasses',
             description: 'Accurate spectacle Rx and specialized medication prescriptions issued directly by our eye doctor.',
         },
         {
-            icon: '📋',
+            icon: FiClipboard,
             title: 'Follow-up Care',
             description: 'Structured post-exam monitoring, IOP pressure checks, and scheduled progress tracking.',
         },
@@ -29,18 +31,21 @@ const ClinicServices = () => {
             </div>
 
             <div className='grid grid-cols-1 md:grid-cols-3 gap-6 pt-4'>
-                {services.map((service, index) => (
-                    <div
-                        key={index}
-                        className='bg-white border border-[#C9D8FF] rounded-xl p-6 shadow-sm hover:shadow-md transition-all space-y-3 flex flex-col items-start'
-                    >
-                        <div className='w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-2xl'>
-                            {service.icon}
+                {services.map((service, index) => {
+                    const IconComponent = service.icon
+                    return (
+                        <div
+                            key={index}
+                            className='bg-white border border-[#C9D8FF] rounded-xl p-6 shadow-sm hover:shadow-md transition-all space-y-3 flex flex-col items-start'
+                        >
+                            <div className='w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-primary'>
+                                <IconComponent className='w-6 h-6' />
+                            </div>
+                            <h3 className='text-lg font-bold text-gray-800'>{service.title}</h3>
+                            <p className='text-xs text-gray-600 leading-relaxed'>{service.description}</p>
                         </div>
-                        <h3 className='text-lg font-bold text-gray-800'>{service.title}</h3>
-                        <p className='text-xs text-gray-600 leading-relaxed'>{service.description}</p>
-                    </div>
-                ))}
+                    )
+                })}
             </div>
         </div>
     )

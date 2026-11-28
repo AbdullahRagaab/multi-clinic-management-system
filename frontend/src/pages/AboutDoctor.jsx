@@ -1,6 +1,7 @@
 import React, { useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
+import { FiArrowRight } from 'react-icons/fi'
 
 const AboutDoctor = () => {
     const navigate = useNavigate()
@@ -85,9 +86,10 @@ const AboutDoctor = () => {
                     <div className='pt-2'>
                         <button
                             onClick={() => navigate('/book-appointment-request')}
-                            className='w-full sm:w-auto bg-primary text-white px-8 py-3 rounded-full text-sm font-semibold hover:bg-primary/90 transition-all shadow-md cursor-pointer'
+                            className='w-full sm:w-auto bg-primary text-white px-8 py-3 rounded-full text-sm font-semibold hover:bg-primary/90 transition-all shadow-md cursor-pointer inline-flex items-center justify-center gap-2'
                         >
-                            Book Appointment Now →
+                            <span>Book Appointment Now</span>
+                            <FiArrowRight className='text-base' />
                         </button>
                     </div>
                 </div>

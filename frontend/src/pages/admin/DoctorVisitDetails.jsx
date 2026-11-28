@@ -3,6 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { DoctorContext } from '../../context/DoctorContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
+import { FiPlus, FiX, FiArrowLeft, FiEye, FiCalendar, FiCheckCircle, FiUser, FiPhone, FiMapPin } from 'react-icons/fi'
+import { TbEyeglass } from 'react-icons/tb'
 
 const DoctorVisitDetails = () => {
     const { visitId } = useParams()
@@ -241,70 +243,102 @@ const DoctorVisitDetails = () => {
     }
 
     return (
-        <div className='w-full max-w-6xl m-5 space-y-6'>
+        <div className='p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl'>
+            {/* Top Navigation */}
+            <div>
+                <button
+                    onClick={() => navigate('/doctor-open-visits')}
+                    className='text-xs text-primary hover:text-primary/80 font-medium flex items-center gap-1.5 transition-colors cursor-pointer mb-1'
+                >
+                    <FiArrowLeft /> Back to Open Visits
+                </button>
+            </div>
+
             {/* Header info card */}
-            <div className='bg-white border rounded-xl p-5 shadow-sm space-y-3'>
-                <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3'>
+            <div className='bg-white border border-[#C9D8FF] rounded-xl p-6 shadow-sm space-y-4'>
+                <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4'>
                     <div>
-                        <div className='flex items-center gap-3'>
-                            <p className='text-xl font-bold text-gray-800'>
-                                Patient: {visitData.patientId?.name || 'Unknown Patient'}
-                            </p>
-                            <span className='px-3 py-0.5 text-xs font-semibold rounded-full bg-blue-100 text-blue-800 border border-blue-300'>
+                        <div className='flex items-center gap-3 flex-wrap'>
+                            <h2 className='text-2xl font-bold text-gray-800'>
+                                {visitData.patientId?.name || 'Unknown Patient'}
+                            </h2>
+                            <span className='px-3 py-0.5 text-xs font-bold rounded-full bg-blue-50 text-primary border border-blue-200'>
                                 {visitData.visitNo || 'Visit'}
                             </span>
-                            <span className={`px-2.5 py-0.5 text-xs font-semibold rounded-full border ${visitData.status === 'open' ? 'bg-green-100 text-green-800 border-green-300' : 'bg-gray-100 text-gray-700 border-gray-300'}`}>
+                            <span className={`px-2.5 py-0.5 text-xs font-semibold rounded-full border ${visitData.status === 'open' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-gray-100 text-gray-700 border-gray-200'}`}>
                                 Status: {visitData.status}
                             </span>
                         </div>
-                        <p className='text-xs text-gray-500 mt-1'>
-                            Patient ID: {visitData.patientId?.patientId || 'N/A'} | Phone: {visitData.patientId?.phone || 'N/A'} | Gender: {visitData.patientId?.gender || 'N/A'}
-                        </p>
+                        <div className='flex items-center gap-4 text-xs text-gray-500 mt-2 flex-wrap'>
+                            {visitData.patientId?.patientId && (
+                                <span className='flex items-center gap-1'>
+                                    <FiUser className='text-gray-400' /> ID: <strong className='text-gray-700'>{visitData.patientId.patientId}</strong>
+                                </span>
+                            )}
+                            {visitData.patientId?.phone && (
+                                <span className='flex items-center gap-1'>
+                                    <FiPhone className='text-gray-400' /> {visitData.patientId.phone}
+                                </span>
+                            )}
+                            {visitData.patientId?.gender && (
+                                <span>Gender: <strong className='text-gray-700 capitalize'>{visitData.patientId.gender}</strong></span>
+                            )}
+                        </div>
                     </div>
-                    <div className='text-xs text-gray-600 text-left sm:text-right space-y-0.5'>
-                        <p><span className='font-medium'>Branch:</span> {visitData.branchId?.name || 'N/A'}</p>
-                        <p><span className='font-medium'>Date:</span> {formatDate(visitData.visitDate)}</p>
+                    <div className='text-xs text-gray-600 sm:text-right space-y-1'>
+                        <p className='flex sm:justify-end items-center gap-1.5'>
+                            <FiMapPin className='text-gray-400' />
+                            <span>Branch: <strong className='text-gray-800'>{visitData.branchId?.name || 'N/A'}</strong></span>
+                        </p>
+                        <p className='flex sm:justify-end items-center gap-1.5'>
+                            <FiCalendar className='text-gray-400' />
+                            <span>Date: {formatDate(visitData.visitDate)}</span>
+                        </p>
                     </div>
                 </div>
 
                 {visitData.chiefComplaint && (
-                    <p className='text-xs text-gray-700 bg-gray-50 p-2.5 rounded border'>
-                        <span className='font-semibold'>Chief Complaint:</span> {visitData.chiefComplaint}
-                    </p>
+                    <div className='text-xs text-gray-700 bg-amber-50/70 border border-amber-200 p-3 rounded-lg'>
+                        <span className='font-semibold text-amber-900'>Chief Complaint:</span> <span className='text-amber-800'>{visitData.chiefComplaint}</span>
+                    </div>
                 )}
             </div>
 
             {/* Navigation Tabs */}
-            <div className='flex border-b bg-white rounded-t-xl overflow-x-auto'>
+            <div className='flex border-b border-gray-200 bg-white rounded-t-xl overflow-x-auto shadow-2xs'>
                 <button
                     onClick={() => setActiveTab('exam')}
-                    className={`px-6 py-3 text-sm font-medium border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'exam' ? 'border-primary text-primary font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
+                    className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'exam' ? 'border-primary text-primary bg-blue-50/40' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50/50'}`}
                 >
-                    1. Eye Examination
+                    <FiEye className='text-sm' />
+                    <span>1. Eye Examination</span>
                 </button>
                 <button
                     onClick={() => setActiveTab('prescription')}
-                    className={`px-6 py-3 text-sm font-medium border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'prescription' ? 'border-primary text-primary font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
+                    className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'prescription' ? 'border-primary text-primary bg-blue-50/40' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50/50'}`}
                 >
-                    2. Prescription
+                    <TbEyeglass className='text-base' />
+                    <span>2. Prescription</span>
                 </button>
                 <button
                     onClick={() => setActiveTab('followup')}
-                    className={`px-6 py-3 text-sm font-medium border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'followup' ? 'border-primary text-primary font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
+                    className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'followup' ? 'border-primary text-primary bg-blue-50/40' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50/50'}`}
                 >
-                    3. Follow-Up
+                    <FiCalendar className='text-sm' />
+                    <span>3. Follow-Up</span>
                 </button>
                 <button
                     onClick={() => setActiveTab('close')}
-                    className={`px-6 py-3 text-sm font-medium border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'close' ? 'border-primary text-primary font-semibold' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
+                    className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'close' ? 'border-primary text-primary bg-blue-50/40' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50/50'}`}
                 >
-                    4. Diagnosis & Close Visit
+                    <FiCheckCircle className='text-sm' />
+                    <span>4. Diagnosis & Close Visit</span>
                 </button>
             </div>
 
             {/* Tab 1: Eye Examination */}
             {activeTab === 'exam' && (
-                <form onSubmit={handleSaveExam} className='bg-white border rounded-b-xl p-6 shadow-sm space-y-6'>
+                <form onSubmit={handleSaveExam} className='bg-white border border-t-0 border-gray-200 rounded-b-xl p-6 sm:p-8 shadow-sm space-y-6'>
                     <p className='text-base font-semibold text-gray-800 border-b pb-2'>Eye Examination Details</p>
 
                     {/* Visual Acuity & IOP */}
@@ -461,7 +495,7 @@ const DoctorVisitDetails = () => {
 
             {/* Tab 2: Prescription */}
             {activeTab === 'prescription' && (
-                <form onSubmit={handleSavePrescription} className='bg-white border rounded-b-xl p-6 shadow-sm space-y-6'>
+                <form onSubmit={handleSavePrescription} className='bg-white border border-t-0 border-gray-200 rounded-b-xl p-6 sm:p-8 shadow-sm space-y-6'>
                     <p className='text-base font-semibold text-gray-800 border-b pb-2'>Prescription Details</p>
 
                     {/* Dynamic Medications List */}
@@ -471,9 +505,10 @@ const DoctorVisitDetails = () => {
                             <button
                                 type='button'
                                 onClick={handleAddMedication}
-                                className='text-xs px-3 py-1 bg-blue-50 text-primary border border-blue-200 rounded hover:bg-blue-100 transition-all cursor-pointer font-medium'
+                                className='text-xs px-3 py-1 bg-blue-50 text-primary border border-blue-200 rounded hover:bg-blue-100 transition-all cursor-pointer font-medium flex items-center gap-1'
                             >
-                                + Add Medication
+                                <FiPlus className='text-sm' />
+                                <span>Add Medication</span>
                             </button>
                         </div>
 
@@ -512,9 +547,10 @@ const DoctorVisitDetails = () => {
                                         <button
                                             type='button'
                                             onClick={() => handleRemoveMedication(index)}
-                                            className='text-red-500 hover:text-red-700 text-xs px-2 py-1 font-bold'
+                                            className='text-red-500 hover:text-red-700 text-xs p-1 rounded hover:bg-red-50 transition-colors'
+                                            title='Remove medication'
                                         >
-                                            ✕
+                                            <FiX className='w-4 h-4' />
                                         </button>
                                     )}
                                 </div>
@@ -600,7 +636,7 @@ const DoctorVisitDetails = () => {
 
             {/* Tab 3: Follow-Up */}
             {activeTab === 'followup' && (
-                <form onSubmit={handleSaveFollowUp} className='bg-white border rounded-b-xl p-6 shadow-sm space-y-4 text-xs'>
+                <form onSubmit={handleSaveFollowUp} className='bg-white border border-t-0 border-gray-200 rounded-b-xl p-6 sm:p-8 shadow-sm space-y-4 text-xs'>
                     <p className='text-base font-semibold text-gray-800 border-b pb-2'>Schedule Follow-Up Visit</p>
 
                     <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
@@ -662,7 +698,7 @@ const DoctorVisitDetails = () => {
 
             {/* Tab 4: Diagnosis & Close Visit */}
             {activeTab === 'close' && (
-                <form onSubmit={handleCloseVisit} className='bg-white border rounded-b-xl p-6 shadow-sm space-y-4 text-xs'>
+                <form onSubmit={handleCloseVisit} className='bg-white border border-t-0 border-gray-200 rounded-b-xl p-6 sm:p-8 shadow-sm space-y-4 text-xs'>
                     <p className='text-base font-semibold text-gray-800 border-b pb-2'>Final Diagnosis & Close Visit</p>
 
                     <div>

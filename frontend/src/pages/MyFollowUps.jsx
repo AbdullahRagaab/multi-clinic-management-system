@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
+import { FiArrowLeft } from 'react-icons/fi'
 
 const MyFollowUps = () => {
     const { backendUrl, token } = useContext(AppContext)
@@ -82,9 +83,10 @@ const MyFollowUps = () => {
                 <p className='text-lg font-medium text-gray-600'>My Recommended Follow-ups</p>
                 <button
                     onClick={() => navigate('/my-medical-profile')}
-                    className='text-xs text-blue-600 hover:underline cursor-pointer'
+                    className='text-xs text-blue-600 hover:underline cursor-pointer flex items-center gap-1'
                 >
-                    &larr; Back to Medical Profile
+                    <FiArrowLeft />
+                    <span>Back to Medical Profile</span>
                 </button>
             </div>
 

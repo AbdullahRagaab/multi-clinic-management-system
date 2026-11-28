@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
+import { FiPlus } from 'react-icons/fi'
 
 const MyAppointmentRequests = () => {
     const { backendUrl, token } = useContext(AppContext)
@@ -80,9 +81,10 @@ const MyAppointmentRequests = () => {
                 <p className='text-lg font-medium text-gray-600'>My Appointment Requests</p>
                 <button
                     onClick={() => navigate('/book-appointment-request')}
-                    className='bg-primary text-white text-xs px-4 py-2 rounded-full hover:bg-primary/90 transition-all cursor-pointer'
+                    className='bg-primary text-white text-xs px-4 py-2 rounded-full hover:bg-primary/90 transition-all cursor-pointer flex items-center gap-1.5'
                 >
-                    + New Request
+                    <FiPlus className='text-sm' />
+                    <span>New Request</span>
                 </button>
             </div>
 

@@ -2,6 +2,7 @@ import React, { useContext, useState } from 'react'
 import { assets } from '../assets/assets'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
+import { FiExternalLink } from 'react-icons/fi'
 
 const Navbar = () => {
   const navigate = useNavigate()
@@ -16,7 +17,7 @@ const Navbar = () => {
 
   return (
     <div className='flex items-center justify-between text-sm py-4 mb-5 border-b border-b-[#ADADAD]'>
-      <img onClick={() => navigate('/')} className='w-44 cursor-pointer' src={assets.logo} alt="" />
+      <img onClick={() => navigate('/')} className='w-44 h-10 cursor-pointer' src={assets.clinovaLogo} alt="" />
 
       {/* Main Navigation Links */}
       <ul className='md:flex items-start gap-5 font-medium hidden'>
@@ -62,7 +63,7 @@ const Navbar = () => {
                 rel='noopener noreferrer'
                 className='hover:bg-gray-100 p-2 rounded text-xs text-gray-700 flex items-center justify-between font-medium text-primary'
               >
-                Doctor Portal <span className='text-[10px] text-gray-400'>↗</span>
+                Doctor Portal <FiExternalLink className='text-[11px] text-gray-400' />
               </a>
             </div>
           </div>
@@ -91,7 +92,7 @@ const Navbar = () => {
         {/* Mobile Menu */}
         <div className={`md:hidden ${showMenu ? 'fixed w-full' : 'h-0 w-0'} right-0 top-0 bottom-0 z-20 overflow-hidden bg-white transition-all`}>
           <div className='flex items-center justify-between px-5 py-6'>
-            <img src={assets.logo} className='w-36' alt="" />
+            <img src={assets.clinovaLogo} className='w-36' alt="" />
             <img onClick={() => setShowMenu(false)} src={assets.cross_icon} className='w-7 cursor-pointer' alt="" />
           </div>
           <ul className='flex flex-col items-center gap-2 mt-5 px-5 text-lg font-medium'>
@@ -105,7 +106,7 @@ const Navbar = () => {
             <p className='text-xs font-bold text-gray-400 uppercase tracking-wider'>Portals</p>
             <NavLink onClick={() => setShowMenu(false)} to='/login'><p className='text-sm text-gray-700 py-1'>Patient Login</p></NavLink>
             <NavLink onClick={() => setShowMenu(false)} to='/staff/login'><p className='text-sm text-gray-700 py-1'>Receptionist Portal</p></NavLink>
-            <a href='http://localhost:5174' className='text-sm text-primary py-1 font-semibold'>Doctor Portal ↗</a>
+            <a href='http://localhost:5174' className='text-sm text-primary py-1 font-semibold flex items-center gap-1'>Doctor Portal <FiExternalLink className='text-xs' /></a>
           </ul>
         </div>
       </div>
