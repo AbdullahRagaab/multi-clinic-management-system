@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import crypto from "crypto";
 import appointmentModel from "../models/appointmentModel.js";
 import doctorModel from "../models/doctorModel.js";
 import bcrypt from "bcrypt";
@@ -12,8 +13,19 @@ const loginAdmin = async (req, res) => {
 
         const { email, password } = req.body
 
-        if (email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD) {
-            const token = jwt.sign(email + password, process.env.JWT_SECRET)
+        const safeEqual = (a, b) => {
+            const ha = crypto.createHash('sha256').update(String(a)).digest()
+            const hb = crypto.createHash('sha256').update(String(b)).digest()
+            return crypto.timingSafeEqual(ha, hb)
+        }
+        const emailOk = safeEqual(email, process.env.ADMIN_EMAIL)
+        // ADMIN_PASSWORD_HASH (bcrypt) is preferred; ADMIN_PASSWORD (plain) still works as a fallback
+        const passwordOk = process.env.ADMIN_PASSWORD_HASH
+            ? await bcrypt.compare(password, process.env.ADMIN_PASSWORD_HASH)
+            : safeEqual(password, process.env.ADMIN_PASSWORD)
+
+        if (emailOk && passwordOk) {
+            const token = jwt.sign({ id: 'admin', role: 'admin' }, process.env.JWT_SECRET, { expiresIn: '1d' })
             res.json({ success: true, token })
         } else {
             res.json({ success: false, message: "Invalid credentials" })

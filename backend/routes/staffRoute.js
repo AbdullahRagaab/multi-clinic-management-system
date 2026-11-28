@@ -1,11 +1,15 @@
 import express from 'express';
 import { registerStaff, loginStaff, getStaffProfile } from '../controllers/staffController.js';
 import { authenticate } from '../middleware/authRole.js';
+import authAdmin from '../middleware/authAdmin.js';
+import { authLimiter } from '../middleware/rateLimit.js';
+import { requireStrings } from '../middleware/validate.js';
 
 const staffRouter = express.Router();
 
-staffRouter.post("/register", registerStaff);
-staffRouter.post("/login", loginStaff);
+// only the admin can create receptionist accounts (was public)
+staffRouter.post("/register", authLimiter, authAdmin, requireStrings("name", "email", "password", "branchId"), registerStaff);
+staffRouter.post("/login", authLimiter, requireStrings("email", "password"), loginStaff);
 staffRouter.get("/profile", authenticate, getStaffProfile);
 
 export default staffRouter;

@@ -43,7 +43,8 @@ const registerStaff = async (req, res) => {
 
         const token = jwt.sign(
             { id: newStaff._id, role: newStaff.role, branchIds: newStaff.branchIds || [] },
-            process.env.JWT_SECRET
+            process.env.JWT_SECRET,
+            { expiresIn: '1d' }
         );
 
         res.json({
@@ -84,7 +85,8 @@ const loginStaff = async (req, res) => {
         if (isMatch) {
             const token = jwt.sign(
                 { id: staff._id, role: staff.role, branchIds: staff.branchIds || [] },
-                process.env.JWT_SECRET
+                process.env.JWT_SECRET,
+            { expiresIn: '1d' }
             );
             res.json({
                 success: true,

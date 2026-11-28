@@ -11,14 +11,8 @@ export const authenticate = async (req, res, next) => {
     try {
         const token_decode = jwt.verify(token, process.env.JWT_SECRET);
 
-        // Check for legacy string admin token
-        if (token_decode === process.env.ADMIN_EMAIL + process.env.ADMIN_PASSWORD) {
-            req.user = {
-                id: 'admin',
-                role: 'admin',
-                branchIds: []
-            };
-            return next();
+        if (!token_decode || typeof token_decode !== 'object') {
+            return res.status(401).json({ success: false, message: 'Not Authorized Login Again' });
         }
 
         const role = token_decode.role || 'patient';
@@ -30,7 +24,8 @@ export const authenticate = async (req, res, next) => {
             branchIds
         };
 
-        if (req.body && !req.body.userId) {
+        // always take the user id from the verified token, never from the client
+        if (req.body) {
             req.body.userId = token_decode.id;
         }
 

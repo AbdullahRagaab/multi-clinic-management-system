@@ -1,5 +1,7 @@
 import express from "express"
 import cors from 'cors'
+import helmet from "helmet"
+import multer from "multer"
 import 'dotenv/config'
 import connectDB from "./config/mongodb.js"
 import connectCloudinary from "./config/cloudinary.js"
@@ -19,7 +21,8 @@ connectDB()
 connectCloudinary()
 
 // middlewares
-app.use(express.json())
+app.use(helmet())
+app.use(express.json({ limit: "1mb" }))
 app.use(cors())
 
 // api endpoints
@@ -35,5 +38,13 @@ app.use("/api/branch", branchRouter)
 app.get("/", (req, res) => {
   res.send("API Working")
 });
+
+// upload errors (wrong type, too big) return a clean message instead of a crash
+app.use((err, req, res, next) => {
+    if (err instanceof multer.MulterError || (err && err.message && err.message.startsWith('Only JPG'))) {
+        return res.status(400).json({ success: false, message: err.message })
+    }
+    next(err)
+})
 
 app.listen(port, () => console.log(`Server started on PORT:${port}`))

@@ -1,9 +1,33 @@
 import PatientMedicalProfileModel from "../models/PatientMedicalProfileModel.js";
+import VisitModel from "../models/VisitModel.js";
+import appointmentRequestModel from "../models/AppointmentRequestModel.js";
+
+// A doctor may access patients they have a visit or request with.
+// A receptionist may access patients with a visit or request in one of their branches.
+const canAccessPatient = async (user, patientId) => {
+    if (!user) return false;
+    if (user.role === "doctor") {
+        const visit = await VisitModel.exists({ patientId, doctorId: user.id });
+        if (visit) return true;
+        return !!(await appointmentRequestModel.exists({ patientId, doctorId: user.id }));
+    }
+    if (user.role === "receptionist") {
+        const branchIds = user.branchIds || [];
+        if (branchIds.length === 0) return false;
+        const visit = await VisitModel.exists({ patientId, branchId: { $in: branchIds } });
+        if (visit) return true;
+        return !!(await appointmentRequestModel.exists({ patientId, branchId: { $in: branchIds } }));
+    }
+    return false;
+};
 
 // upsertMedicalProfile - creates or updates a patient's medical profile (doctor only)
 export const upsertMedicalProfile = async (req, res) => {
     try {
         const { patientId } = req.params;
+        if (!(await canAccessPatient(req.user, patientId))) {
+            return res.status(403).json({ success: false, message: "Access Denied: this patient is not assigned to you" });
+        }
         const {
             bloodGroup,
             allergies,
@@ -46,6 +70,9 @@ export const upsertMedicalProfile = async (req, res) => {
 export const getMedicalProfile = async (req, res) => {
     try {
         const { patientId } = req.params;
+        if (!(await canAccessPatient(req.user, patientId))) {
+            return res.status(403).json({ success: false, message: "Access Denied: this patient is not assigned to you" });
+        }
 
         const profile = await PatientMedicalProfileModel.findOne({ patientId }).populate(
             "patientId",
