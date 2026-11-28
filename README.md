@@ -52,6 +52,8 @@ You need Node.js 18 or newer and a MongoDB database (local or Atlas).
 See `backend/.env.example` for the full list. The important ones:
 
 - `MONGODB_URI`, `JWT_SECRET`: required.
+- `DB_NAME`: database name (default `prescripto`, kept so existing data is found).
+- `CORS_ORIGINS`: allowed frontend origins, comma separated (for example `https://clinic.example.com`). Required in production. If empty, only localhost dev origins work.
 - `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH`: admin login. Make the hash with
   `node -e "console.log(require('bcrypt').hashSync('YOUR_PASSWORD',10))"`.
   `ADMIN_PASSWORD` (plain text) still works as a fallback, but the hash is preferred.
@@ -75,6 +77,9 @@ curl -X POST http://localhost:4000/api/staff/register \
 - Request fields on login and register must be plain strings (blocks NoSQL injection).
 - Uploads: JPG, PNG or WEBP only, up to 5 MB.
 - Access to medical records is checked per patient and per branch.
+- CORS only allows the origins in `CORS_ORIGINS`.
+- Errors returned to clients are generic; details are only in the server log.
+- A doctor cannot be double booked: slots are reserved atomically and a unique index blocks two approved appointments at the same time.
 
 ## Tests and CI
 
