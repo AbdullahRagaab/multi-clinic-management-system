@@ -131,59 +131,69 @@ const updateProfile = async (req, res) => {
     }
 }
 
-// API to book appointment 
+// API to book appointment
 const bookAppointment = async (req, res) => {
 
     try {
 
         const { userId, docId, slotDate, slotTime } = req.body
-        const docData = await doctorModel.findById(docId).select("-password")
 
-        if (!docData.available) {
+        if (typeof docId !== 'string' || typeof slotDate !== 'string' || typeof slotTime !== 'string'
+            || !/^[0-9A-Za-z_-]{1,20}$/.test(slotDate) || slotTime.length === 0 || slotTime.length > 20) {
+            return res.status(400).json({ success: false, message: 'Invalid booking details' })
+        }
+
+        const docCheck = await doctorModel.findById(docId).select("available")
+        if (!docCheck) {
+            return res.status(404).json({ success: false, message: 'Doctor not found' })
+        }
+        if (!docCheck.available) {
             return res.json({ success: false, message: 'Doctor Not Available' })
         }
 
-        let slots_booked = docData.slots_booked
-
-        // checking for slot availablity 
-        if (slots_booked[slotDate]) {
-            if (slots_booked[slotDate].includes(slotTime)) {
-                return res.json({ success: false, message: 'Slot Not Available' })
-            }
-            else {
-                slots_booked[slotDate].push(slotTime)
-            }
-        } else {
-            slots_booked[slotDate] = []
-            slots_booked[slotDate].push(slotTime)
-        }
-
         const userData = await userModel.findById(userId).select("-password")
-
-        delete docData.slots_booked
-
-        const appointmentData = {
-            userId,
-            docId,
-            userData,
-            docData,
-            amount: docData.fees,
-            slotTime,
-            slotDate,
-            date: Date.now()
+        if (!userData) {
+            return res.status(404).json({ success: false, message: 'User not found' })
         }
 
-        const newAppointment = new appointmentModel(appointmentData)
-        await newAppointment.save()
+        // reserve the slot in ONE atomic update: it only succeeds if the slot is still free,
+        // so two people booking the same slot at the same moment cannot both win
+        const slotKey = `slots_booked.${slotDate}`
+        const docData = await doctorModel.findOneAndUpdate(
+            { _id: docId, available: true, [slotKey]: { $ne: slotTime } },
+            { $push: { [slotKey]: slotTime } },
+            { new: true }
+        ).select("-password")
 
-        // save new slots data in docData
-        await doctorModel.findByIdAndUpdate(docId, { slots_booked })
+        if (!docData) {
+            return res.json({ success: false, message: 'Slot Not Available' })
+        }
+
+        const docInfo = docData.toObject()
+        delete docInfo.slots_booked
+
+        try {
+            const newAppointment = new appointmentModel({
+                userId,
+                docId,
+                userData,
+                docData: docInfo,
+                amount: docData.fees,
+                slotTime,
+                slotDate,
+                date: Date.now()
+            })
+            await newAppointment.save()
+        } catch (saveError) {
+            // give the slot back if the appointment could not be saved
+            await doctorModel.updateOne({ _id: docId }, { $pull: { [slotKey]: slotTime } })
+            throw saveError
+        }
 
         res.json({ success: true, message: 'Appointment Booked' })
 
     } catch (error) {
-        console.log(error)
-        return sendError(res, error);
+        return sendError(res, error)
     }
 
 }
@@ -195,29 +205,29 @@ const cancelAppointment = async (req, res) => {
         const { userId, appointmentId } = req.body
         const appointmentData = await appointmentModel.findById(appointmentId)
 
-        // verify appointment user 
-        if (appointmentData.userId !== userId) {
+        if (!appointmentData) {
+            return res.status(404).json({ success: false, message: 'Appointment not found' })
+        }
+
+        // verify appointment user
+        if (String(appointmentData.userId) !== String(userId)) {
             return res.json({ success: false, message: 'Unauthorized action' })
+        }
+
+        if (appointmentData.cancelled) {
+            return res.json({ success: false, message: 'Appointment already cancelled' })
         }
 
         await appointmentModel.findByIdAndUpdate(appointmentId, { cancelled: true })
 
-        // releasing doctor slot 
+        // releasing doctor slot (safe even if the doctor or the slot no longer exists)
         const { docId, slotDate, slotTime } = appointmentData
-
-        const doctorData = await doctorModel.findById(docId)
-
-        let slots_booked = doctorData.slots_booked
-
-        slots_booked[slotDate] = slots_booked[slotDate].filter(e => e !== slotTime)
-
-        await doctorModel.findByIdAndUpdate(docId, { slots_booked })
+        await doctorModel.updateOne({ _id: docId }, { $pull: { [`slots_booked.${slotDate}`]: slotTime } })
 
         res.json({ success: true, message: 'Appointment Cancelled' })
 
     } catch (error) {
-        console.log(error)
-        return sendError(res, error);
+        return sendError(res, error)
     }
 }
 
