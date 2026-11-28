@@ -97,8 +97,19 @@ const addDoctor = async (req, res) => {
         const salt = await bcrypt.genSalt(10); // the more no. round the more time it will take
         const hashedPassword = await bcrypt.hash(password, salt)
 
-        // Temporarily bypass Cloudinary upload for testing
-        const imageUrl = ""
+        let parsedAddress
+        try {
+            parsedAddress = typeof address === 'string' ? JSON.parse(address) : address
+        } catch (e) {
+            return res.status(400).json({ success: false, message: "Address must be valid JSON" })
+        }
+
+        // upload the photo to Cloudinary when a file was sent and Cloudinary is configured
+        let imageUrl = ""
+        if (imageFile && process.env.CLOUDINARY_NAME) {
+            const imageUpload = await cloudinary.uploader.upload(imageFile.path, { resource_type: "image" })
+            imageUrl = imageUpload.secure_url
+        }
 
         const doctorData = {
             name,
@@ -110,7 +121,7 @@ const addDoctor = async (req, res) => {
             experience,
             about,
             fees,
-            address: JSON.parse(address),
+            address: parsedAddress,
             date: Date.now()
         }
 
