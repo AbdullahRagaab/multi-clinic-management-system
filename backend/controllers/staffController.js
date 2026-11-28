@@ -2,6 +2,7 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import staffModel from "../models/staffModel.js";
 import branchModel from "../models/branchModel.js";
+import { sendError } from '../utils/httpError.js'
 
 // Register new receptionist (public self-registration)
 const registerStaff = async (req, res) => {
@@ -57,7 +58,7 @@ const registerStaff = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -100,7 +101,7 @@ const loginStaff = async (req, res) => {
         }
     } catch (error) {
         console.log(error);
-        res.json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -115,7 +116,7 @@ const getStaffProfile = async (req, res) => {
         res.json({ success: true, staff });
     } catch (error) {
         console.log(error);
-        res.json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 

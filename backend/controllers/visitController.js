@@ -6,6 +6,7 @@ import patientModel from "../models/patientModel.js";
 import doctorModel from "../models/doctorModel.js";
 import branchModel from "../models/branchModel.js";
 import { isBranchAllowed } from "../middleware/authRole.js";
+import { sendError } from '../utils/httpError.js'
 
 // doctor: own visits only; receptionist: visits of their own branches only
 const canViewVisit = (user, visit) => {
@@ -75,7 +76,7 @@ export const addEyeExamination = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -111,7 +112,7 @@ export const closeVisit = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -141,7 +142,7 @@ export const getVisitDetails = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -183,7 +184,7 @@ export const addPrescription = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -220,7 +221,7 @@ export const getPrescriptionsForVisit = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -267,7 +268,7 @@ export const addFollowUp = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -288,7 +289,7 @@ export const getMyFollowUps = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -316,7 +317,7 @@ export const getFollowUpsForBranch = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -336,7 +337,7 @@ export const getMyPrescriptions = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -356,6 +357,6 @@ export const getMyOpenVisits = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };

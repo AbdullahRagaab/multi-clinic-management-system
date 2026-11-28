@@ -5,6 +5,7 @@ import patientModel from "../models/patientModel.js";
 import appointmentModel from "../models/appointmentModel.js";
 import BookedSlotModel from "../models/BookedSlotModel.js";
 import VisitModel from "../models/VisitModel.js";
+import { sendError } from '../utils/httpError.js'
 
 // createAppointmentRequest - patient submits a request
 export const createAppointmentRequest = async (req, res) => {
@@ -36,7 +37,7 @@ export const createAppointmentRequest = async (req, res) => {
         res.json({ success: true, message: "Appointment request created successfully", request: newRequest });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -54,7 +55,7 @@ export const getMyAppointmentRequests = async (req, res) => {
         res.json({ success: true, requests });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -76,7 +77,7 @@ export const getPendingRequestsForBranch = async (req, res) => {
         res.json({ success: true, requests });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -170,7 +171,7 @@ export const reviewAppointmentRequest = async (req, res) => {
         }
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -232,7 +233,7 @@ export const checkInAppointment = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -286,6 +287,6 @@ export const getConfirmedAppointmentsForBranch = async (req, res) => {
         res.json({ success: true, appointments: results });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };

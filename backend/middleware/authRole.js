@@ -35,8 +35,10 @@ export const authenticate = async (req, res, next) => {
 
         next();
     } catch (error) {
-        console.log(error);
-        return res.status(401).json({ success: false, message: error.message });
+        const message = error && error.name === 'TokenExpiredError'
+            ? 'Session expired, please login again'
+            : 'Not Authorized Login Again';
+        return res.status(401).json({ success: false, message });
     }
 };
 

@@ -1,4 +1,5 @@
 import branchModel from "../models/branchModel.js";
+import { sendError } from '../utils/httpError.js'
 
 // getActiveBranches - returns all active branches (public)
 export const getActiveBranches = async (req, res) => {
@@ -7,6 +8,6 @@ export const getActiveBranches = async (req, res) => {
         res.json({ success: true, branches });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
