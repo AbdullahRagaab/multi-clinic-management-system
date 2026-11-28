@@ -15,5 +15,9 @@ const appointmentSchema = new mongoose.Schema({
     branchId: { type: String, required: false }
 })
 
+// indexes for the most common lookups
+appointmentSchema.index({ userId: 1 })
+appointmentSchema.index({ docId: 1 })
+
 const appointmentModel = mongoose.models.appointment || mongoose.model("appointment", appointmentSchema)
 export default appointmentModel

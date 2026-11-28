@@ -39,6 +39,10 @@ const eyeExaminationSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+// indexes for the most common lookups
+eyeExaminationSchema.index({ visitId: 1 });
+eyeExaminationSchema.index({ patientId: 1 });
+
 const EyeExaminationModel =
     mongoose.models.eyeExamination ||
     mongoose.model("eyeExamination", eyeExaminationSchema);

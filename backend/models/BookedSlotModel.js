@@ -12,6 +12,10 @@ const bookedSlotSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+// indexes for the most common lookups
+bookedSlotSchema.index({ doctorId: 1, slotDate: 1, slotTime: 1 });
+bookedSlotSchema.index({ appointmentId: 1 });
+
 const BookedSlotModel =
     mongoose.models.bookedSlot ||
     mongoose.model("bookedSlot", bookedSlotSchema);
