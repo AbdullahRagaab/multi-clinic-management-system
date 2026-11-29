@@ -47,6 +47,23 @@ You need Node.js 18 or newer and a MongoDB database (local or Atlas).
    npm run dev
    ```
 
+## Run it with Docker
+
+One command starts MongoDB, the API and the web app. You need Docker with Compose.
+
+```bash
+cp .env.docker.example .env     # fill in JWT_SECRET, ADMIN_EMAIL and ADMIN_PASSWORD_HASH
+docker compose up --build
+```
+
+- Web app: http://localhost:8080
+- API: http://localhost:4000
+- Data is kept in the `mongo-data` volume. `docker compose down -v` removes it.
+- All secrets come from `.env` (ignored by git). Nothing secret is in the images or the repo.
+- `VITE_BACKEND_URL` is baked into the web app at build time. Change it in `.env` and rebuild if the API is not on localhost:4000.
+
+CI (`.github/workflows/ci.yml`) runs the backend tests, the frontend build, and a Docker job that builds both images, starts the stack with compose and smoke-tests it. On a push to `main` it also publishes the images to GitHub Container Registry (`clinova-backend`, `clinova-frontend`). Production on Render and Vercel is unchanged.
+
 ### Environment variables (backend)
 
 See `backend/.env.example` for the full list. The important ones:
