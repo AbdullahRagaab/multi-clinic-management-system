@@ -5,6 +5,7 @@ import { toast } from 'react-toastify'
 import ReceptionistNavbar from '../../components/staff/ReceptionistNavbar'
 import { useTranslation } from 'react-i18next'
 import { toastApiError, translateApiMessage } from '../../utils/apiError'
+import { formatSlotDate as formatSlotDateUtil } from '../../utils/formatDate'
 
 const ConfirmedAppointments = () => {
     const navigate = useNavigate()
@@ -83,11 +84,11 @@ const ConfirmedAppointments = () => {
         }
     }
 
+    const monthKeys = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    const months = monthKeys.map((m) => t('months.' + m))
     const formatSlotDate = (slotDate) => {
         if (!slotDate) return t('common.na')
-        // slotDate stored as "YYYY-MM-DD"
-        const d = new Date(slotDate)
-        return isNaN(d.getTime()) ? slotDate : d.toLocaleDateString(i18n.language, { year: 'numeric', month: 'short', day: 'numeric' })
+        return formatSlotDateUtil(slotDate, months)
     }
 
     return (
