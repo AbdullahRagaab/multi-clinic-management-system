@@ -1,6 +1,7 @@
 import { createContext, useState } from "react";
 import axios from 'axios'
 import { toast } from 'react-toastify'
+import { toastApiError, translateApiMessage } from '../utils/apiError'
 
 export const DoctorContext = createContext()
 
@@ -22,12 +23,12 @@ const DoctorContextProvider = (props) => {
             if (data.success) {
                 setAppointments(data.appointments.reverse())
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
 
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
     }
 
@@ -41,7 +42,7 @@ const DoctorContextProvider = (props) => {
 
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
     }
 
@@ -57,11 +58,11 @@ const DoctorContextProvider = (props) => {
                 getAppointments()
                 getDashData()
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
 
         } catch (error) {
-            toast.error(error.message)
+            toastApiError(error)
             console.log(error)
         }
 
@@ -79,11 +80,11 @@ const DoctorContextProvider = (props) => {
                 getAppointments()
                 getDashData()
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
 
         } catch (error) {
-            toast.error(error.message)
+            toastApiError(error)
             console.log(error)
         }
 
@@ -98,12 +99,12 @@ const DoctorContextProvider = (props) => {
             if (data.success) {
                 setDashData(data.dashData)
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
 
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
 
     }
