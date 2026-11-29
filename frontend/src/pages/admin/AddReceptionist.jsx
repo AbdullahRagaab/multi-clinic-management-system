@@ -71,7 +71,7 @@ const AddReceptionist = () => {
                                 type='text'
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                placeholder='Jane Doe'
+                                placeholder='Full name'
                                 className='w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-primary'
                                 required
                             />

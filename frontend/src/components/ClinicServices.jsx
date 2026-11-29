@@ -1,32 +1,31 @@
 import React from 'react'
-import { FiEye, FiClipboard } from 'react-icons/fi'
-import { TbEyeglass } from 'react-icons/tb'
+import { FiUser, FiClipboard, FiCalendar } from 'react-icons/fi'
 
 const ClinicServices = () => {
     const services = [
         {
-            icon: FiEye,
-            title: 'Comprehensive Eye Exams',
-            description: 'Complete visual acuity, refraction, pupil reaction, and ocular health evaluations for all patients.',
-        },
-        {
-            icon: TbEyeglass,
-            title: 'Prescriptions & Glasses',
-            description: 'Accurate spectacle Rx and specialized medication prescriptions issued directly by our eye doctor.',
+            icon: FiUser,
+            title: 'Specialist Consultations',
+            description: 'Book a consultation with the doctor who fits your case, at the branch that suits you.',
         },
         {
             icon: FiClipboard,
-            title: 'Follow-up Care',
-            description: 'Structured post-exam monitoring, IOP pressure checks, and scheduled progress tracking.',
+            title: 'Visit Records & Prescriptions',
+            description: 'Every visit is recorded by the doctor, and prescriptions stay in your account for later reference.',
+        },
+        {
+            icon: FiCalendar,
+            title: 'Follow-Up Care',
+            description: 'Your doctor can schedule a follow-up so nothing is left open after the visit.',
         },
     ]
 
     return (
         <div className='my-16 text-[#262626] md:mx-10 space-y-6'>
             <div className='text-center space-y-2'>
-                <h2 className='text-3xl font-medium'>Our Clinical Services</h2>
+                <h2 className='text-3xl font-medium'>What We Offer</h2>
                 <p className='sm:w-1/2 mx-auto text-center text-sm text-gray-600'>
-                    Comprehensive eye care services provided with care, precision, and modern clinical equipment.
+                    Care that fits your schedule, across all of our branches.
                 </p>
             </div>
 

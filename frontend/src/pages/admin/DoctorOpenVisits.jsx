@@ -148,7 +148,7 @@ const DoctorOpenVisits = () => {
                                 onClick={() => navigate(`/doctor-visit/${visit._id}`)}
                                 className='w-full bg-primary text-white py-2.5 rounded-lg text-xs font-semibold hover:bg-primary/90 transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm'
                             >
-                                <span>Start Examination</span>
+                                <span>Open Visit</span>
                                 <FiArrowRight className='text-sm' />
                             </button>
                         </div>
