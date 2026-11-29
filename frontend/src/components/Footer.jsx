@@ -26,6 +26,7 @@ const Footer = () => {
             <li><Link to='/book-appointment-request' className='hover:text-primary'>{t('nav.request')}</Link></li>
             <li><Link to='/about' className='hover:text-primary'>{t('nav.about')}</Link></li>
             <li><Link to='/contact' className='hover:text-primary'>{t('nav.contact')}</Link></li>
+            <li><Link to='/for-doctors' className='hover:text-primary'>{t('footer.forDoctors')}</Link></li>
           </ul>
         </div>
 
