@@ -4,6 +4,7 @@ import { AppContext } from '../context/AppContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { useTranslation } from 'react-i18next'
+import { toastApiError, translateApiMessage } from '../utils/apiError'
 
 const MyMedicalProfile = () => {
     const { backendUrl, token } = useContext(AppContext)
@@ -32,11 +33,11 @@ const MyMedicalProfile = () => {
             if (data.success) {
                 setProfile(data.profile)
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.response?.data?.message || error.message)
+            toastApiError(error)
         } finally {
             setLoading(false)
         }

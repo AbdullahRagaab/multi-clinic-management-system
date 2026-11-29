@@ -5,6 +5,8 @@ import axios from 'axios'
 import { toast } from 'react-toastify'
 import { useTranslation } from 'react-i18next'
 import { dbLabel } from '../i18n/helpers'
+import { toastApiError, translateApiMessage } from '../utils/apiError'
+import { formatSlotDate as formatSlotDateUtil } from '../utils/formatDate'
 
 const MyAppointments = () => {
 
@@ -16,11 +18,7 @@ const MyAppointments = () => {
 
     const months = [t('months.Jan'), t('months.Feb'), t('months.Mar'), t('months.Apr'), t('months.May'), t('months.Jun'), t('months.Jul'), t('months.Aug'), t('months.Sep'), t('months.Oct'), t('months.Nov'), t('months.Dec')];
 
-    // Function to format the date eg. ( 20_01_2000 => 20 Jan 2000 )
-    const slotDateFormat = (slotDate) => {
-        const dateArray = slotDate.split('_')
-        return dateArray[0] + " " + months[Number(dateArray[1])] + " " + dateArray[2]
-    }
+    const slotDateFormat = (slotDate) => formatSlotDateUtil(slotDate, months)
 
     // Getting User Appointments Data Using API
     const getUserAppointments = async () => {
@@ -31,7 +29,7 @@ const MyAppointments = () => {
 
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
     }
 
@@ -46,12 +44,12 @@ const MyAppointments = () => {
                 toast.success(data.message)
                 getUserAppointments()
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }   
 
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
 
     }

@@ -5,6 +5,7 @@ import { DoctorContext } from '../../context/DoctorContext'
 import { AdminContext } from '../../context/AdminContext'
 import { toast } from 'react-toastify'
 import { useTranslation } from 'react-i18next'
+import { toastApiError, translateApiMessage } from '../../utils/apiError'
 
 const AdminLogin = () => {
 
@@ -30,7 +31,7 @@ const AdminLogin = () => {
                 toast.success(t('adminLogin.adminSuccess'))
                 navigate('/admin-dashboard')
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } else {
             const { data } = await axios.post(backendUrl + '/api/doctor/login', { email, password })
@@ -40,7 +41,7 @@ const AdminLogin = () => {
                 toast.success(t('adminLogin.doctorSuccess'))
                 navigate('/doctor-dashboard')
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         }
     }

@@ -106,11 +106,27 @@
     "Saturday": "Samstag"
   },
   "daysShort": {
-    "SUN": "SO", "MON": "MO", "TUE": "DI", "WED": "MI", "THU": "DO", "FRI": "FR", "SAT": "SA"
+    "SUN": "SO",
+    "MON": "MO",
+    "TUE": "DI",
+    "WED": "MI",
+    "THU": "DO",
+    "FRI": "FR",
+    "SAT": "SA"
   },
   "months": {
-    "Jan": "Jan.", "Feb": "Feb.", "Mar": "März", "Apr": "Apr.", "May": "Mai", "Jun": "Juni",
-    "Jul": "Juli", "Aug": "Aug.", "Sep": "Sept.", "Oct": "Okt.", "Nov": "Nov.", "Dec": "Dez."
+    "Jan": "Jan.",
+    "Feb": "Feb.",
+    "Mar": "März",
+    "Apr": "Apr.",
+    "May": "Mai",
+    "Jun": "Juni",
+    "Jul": "Juli",
+    "Aug": "Aug.",
+    "Sep": "Sept.",
+    "Oct": "Okt.",
+    "Nov": "Nov.",
+    "Dec": "Dez."
   },
   "specialities": {
     "General physician": "Allgemeinmediziner",
@@ -590,5 +606,45 @@
     "checkedIn": "Patient erfolgreich eingecheckt",
     "failed": "Check-in fehlgeschlagen",
     "failed2": "Check-in nicht möglich — der Termin wurde möglicherweise bereits eingecheckt."
+  },
+  "apiErrors": {
+    "access_denied": "Zugriff verweigert",
+    "access_denied_not_authorized_for_this_branch": "Zugriff verweigert: keine Berechtigung für diese Filiale",
+    "access_denied_not_the_assigned_doctor_for_this_visit": "Zugriff verweigert: Sie sind nicht der zugewiesene Arzt für diesen Besuch",
+    "access_denied_receptionist_not_assigned_to_this_branch": "Zugriff verweigert: Rezeptionist ist dieser Filiale nicht zugewiesen",
+    "access_denied_you_can_only_view_your_own_prescriptions": "Zugriff verweigert: Sie können nur Ihre eigenen Rezepte sehen",
+    "access_denied_this_patient_is_not_assigned_to_you": "Zugriff verweigert: dieser Patient ist Ihnen nicht zugewiesen",
+    "account_is_inactive": "Dieses Konto ist inaktiv",
+    "address_must_be_valid_json": "Das Adressformat ist ungültig",
+    "appointment_already_checked_in": "Dieser Termin wurde bereits eingecheckt",
+    "appointment_not_found": "Termin nicht gefunden",
+    "appointment_request_not_found": "Terminanfrage nicht gefunden",
+    "branch_reference_not_found_for_this_appointment": "Keine Filiale für diesen Termin gefunden",
+    "cannot_add_examination_to_a_closed_visit": "Zu einem abgeschlossenen Besuch kann keine Untersuchung hinzugefügt werden",
+    "data_missing": "Erforderliche Daten fehlen",
+    "doctor_not_found": "Arzt nicht gefunden",
+    "email_is_already_in_use_by_another_doctor": "Diese E-Mail wird bereits von einem anderen Arzt verwendet",
+    "invalid_branch_selected": "Die ausgewählte Filiale ist ungültig",
+    "invalid_credentials": "E-Mail oder Passwort falsch",
+    "invalid_doctorid": "Ungültiger Arzt",
+    "invalid_status_must_be_approved_or_rejected": "Ungültiger Status",
+    "medical_profile_not_found": "Medizinisches Profil nicht gefunden",
+    "missing_details": "Einige Angaben fehlen",
+    "missing_email_or_password": "E-Mail und Passwort sind erforderlich",
+    "missing_required_fields": "Bitte füllen Sie alle Pflichtfelder aus",
+    "missing_required_fields_name_email_password_branchid": "Bitte füllen Sie alle Pflichtfelder aus",
+    "no_doctor_found_in_system": "Kein Arzt gefunden",
+    "please_enter_a_strong_password": "Bitte geben Sie ein stärkeres Passwort ein",
+    "please_enter_a_valid_email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+    "request_has_already_been_reviewed": "Diese Anfrage wurde bereits bearbeitet",
+    "staff_user_already_exists_with_this_email": "Ein Benutzer mit dieser E-Mail existiert bereits",
+    "staff_user_not_found": "Benutzer nicht gefunden",
+    "this_doctor_already_has_an_appointment_at_that_time": "Dieser Arzt hat zu dieser Zeit bereits einen Termin",
+    "user_does_not_exist": "Dieses Konto existiert nicht",
+    "visit_not_found": "Besuch nicht gefunden",
+    "doctorid_is_required_when_the_clinic_has_more_than_one_doctor": "Bitte wählen Sie einen Arzt",
+    "duedate_is_required": "Ein Datum ist erforderlich",
+    "network_error": "Netzwerkproblem. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
   }
 }
