@@ -17,7 +17,7 @@ const mongo = await MongoMemoryServer.create()
 const uri = mongo.getUri().replace(/\/$/, '')
 const procs = []
 const startServer = async (port, extra) => {
-  const p = spawn('node', ['server.js'], { cwd: B, env: { ...process.env, PORT: String(port), MONGODB_URI: uri, DB_NAME: 'e2etest', JWT_SECRET: SECRET, ADMIN_EMAIL: 'admin@clinic.test', CLOUDINARY_NAME: 'x', CLOUDINARY_API_KEY: 'x', CLOUDINARY_SECRET_KEY: 'x', RAZORPAY_KEY_ID: 'rzp_test_x', RAZORPAY_KEY_SECRET: 'x', STRIPE_SECRET_KEY: 'sk_test_dummy', ...extra } })
+  const p = spawn('node', ['server.js'], { cwd: B, env: { ...process.env, PORT: String(port), MONGODB_URI: uri, DB_NAME: 'e2etest', JWT_SECRET: SECRET, ADMIN_EMAIL: 'admin@clinic.test', CLOUDINARY_NAME: 'x', CLOUDINARY_API_KEY: 'x', CLOUDINARY_SECRET_KEY: 'x', STRIPE_SECRET_KEY: 'sk_test_dummy', ...extra } })
   p.stdout.on('data', d => { if (process.env.V) process.stdout.write('[srv] ' + d) })
   p.stderr.on('data', d => { if (process.env.V) process.stdout.write('[srv-err] ' + d) })
   procs.push(p)
