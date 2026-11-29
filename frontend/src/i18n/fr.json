@@ -727,5 +727,12 @@
       "pediatric": "Ordonnance pédiatrique",
       "dermatology": "Ordonnance dermatologique"
     }
+  },
+  "crop": {
+    "title": "Ajuster la photo",
+    "hint": "Faites glisser pour déplacer la photo, utilisez le curseur pour zoomer. Le cercle montre la zone visible.",
+    "zoom": "Zoom",
+    "apply": "Utiliser la photo",
+    "cancel": "Annuler"
   }
 }

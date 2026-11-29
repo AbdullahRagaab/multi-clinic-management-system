@@ -8,10 +8,12 @@ import { SPECIALITIES } from '../../constants/specialities'
 import { useTranslation } from 'react-i18next'
 import { dbLabel } from '../../i18n/helpers'
 import { toastApiError, translateApiMessage } from '../../utils/apiError'
+import ImageCropper from '../../components/ImageCropper'
 
 const AddDoctor = () => {
 
     const [docImg, setDocImg] = useState(false)
+    const [cropFile, setCropFile] = useState(null)
     const [name, setName] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
@@ -82,9 +84,9 @@ const AddDoctor = () => {
             <div className='bg-white px-8 py-8 border rounded w-full max-w-4xl max-h-[80vh] overflow-y-scroll'>
                 <div className='flex items-center gap-4 mb-8 text-gray-500'>
                     <label htmlFor="doc-img">
-                        <img className='w-16 bg-gray-100 rounded-full cursor-pointer' src={docImg ? URL.createObjectURL(docImg) : assets.upload_area} alt="" />
+                        <img className='w-16 h-16 object-cover bg-gray-100 rounded-full cursor-pointer' src={docImg ? URL.createObjectURL(docImg) : assets.upload_area} alt="" />
                     </label>
-                    <input onChange={(e) => setDocImg(e.target.files[0])} type="file" name="" id="doc-img" hidden />
+                    <input onChange={(e) => { const f = e.target.files[0]; if (f) setCropFile(f); e.target.value = '' }} type="file" accept="image/*" name="" id="doc-img" hidden />
                     <p>{t('addDoctor.upload1')} <br /> {t('addDoctor.upload2')}</p>
                 </div>
 
@@ -170,6 +172,7 @@ const AddDoctor = () => {
 
             </div>
 
+        {cropFile && <ImageCropper file={cropFile} onCancel={() => setCropFile(null)} onApply={(f) => { setDocImg(f); setCropFile(null) }} />}
         </form>
     )
 }

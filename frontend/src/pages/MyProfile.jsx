@@ -6,6 +6,7 @@ import { toast } from 'react-toastify'
 import { assets } from '../assets/assets'
 import { useTranslation } from 'react-i18next'
 import { toastApiError, translateApiMessage } from '../utils/apiError'
+import ImageCropper from '../components/ImageCropper'
 
 const MyProfile = () => {
 
@@ -13,6 +14,7 @@ const MyProfile = () => {
     const [isEdit, setIsEdit] = useState(false)
 
     const [image, setImage] = useState(false)
+    const [cropFile, setCropFile] = useState(null)
 
     const { token, backendUrl, userData, setUserData, loadUserProfileData } = useContext(AppContext)
     const { t } = useTranslation()
@@ -52,6 +54,7 @@ const MyProfile = () => {
 
     return userData ? (
         <div className='max-w-lg flex flex-col gap-2 text-sm pt-5'>
+            {cropFile && <ImageCropper file={cropFile} onCancel={() => setCropFile(null)} onApply={(f) => { setImage(f); setCropFile(null) }} />}
 
             {isEdit
                 ? <label htmlFor='image' >
@@ -59,7 +62,7 @@ const MyProfile = () => {
                         <img className='w-36 rounded opacity-75' src={image ? URL.createObjectURL(image) : userData.image} alt="" />
                         <img className='w-10 absolute bottom-12 right-12' src={image ? '' : assets.upload_icon} alt="" />
                     </div>
-                    <input onChange={(e) => setImage(e.target.files[0])} type="file" id="image" hidden />
+                    <input onChange={(e) => { const f = e.target.files[0]; if (f) setCropFile(f); e.target.value = '' }} type="file" accept="image/*" id="image" hidden />
                 </label>
                 : <img className='w-36 rounded' src={userData.image} alt="" />
             }

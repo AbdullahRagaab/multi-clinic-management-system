@@ -727,5 +727,12 @@
       "pediatric": "Receta pediátrica",
       "dermatology": "Receta dermatológica"
     }
+  },
+  "crop": {
+    "title": "Ajustar la foto",
+    "hint": "Arrastra para mover la foto y usa el control para hacer zoom. El círculo muestra lo que se verá.",
+    "zoom": "Zoom",
+    "apply": "Usar la foto",
+    "cancel": "Cancelar"
   }
 }
