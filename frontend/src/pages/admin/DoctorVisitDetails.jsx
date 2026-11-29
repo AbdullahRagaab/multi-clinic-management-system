@@ -6,6 +6,7 @@ import { toast } from 'react-toastify'
 import { FiPlus, FiX, FiArrowLeft, FiEye, FiCalendar, FiCheckCircle, FiUser, FiPhone, FiMapPin } from 'react-icons/fi'
 import { TbEyeglass } from 'react-icons/tb'
 import { useTranslation } from 'react-i18next'
+import { toastApiError, translateApiMessage } from '../../utils/apiError'
 
 const DoctorVisitDetails = () => {
     const { visitId } = useParams()
@@ -97,11 +98,11 @@ const DoctorVisitDetails = () => {
                     }))
                 }
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.response?.data?.message || error.message)
+            toastApiError(error)
         } finally {
             setLoading(false)
         }
@@ -148,11 +149,11 @@ const DoctorVisitDetails = () => {
             if (data.success) {
                 toast.success(t('visit.examSaved'))
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.response?.data?.message || error.message)
+            toastApiError(error)
         } finally {
             setSubmittingExam(false)
         }
@@ -178,11 +179,11 @@ const DoctorVisitDetails = () => {
             if (data.success) {
                 toast.success(t('visit.rxSaved'))
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.response?.data?.message || error.message)
+            toastApiError(error)
         } finally {
             setSubmittingRx(false)
         }
@@ -205,11 +206,11 @@ const DoctorVisitDetails = () => {
             if (data.success) {
                 toast.success(t('visit.followUpSaved'))
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.response?.data?.message || error.message)
+            toastApiError(error)
         } finally {
             setSubmittingFollowUp(false)
         }
@@ -229,11 +230,11 @@ const DoctorVisitDetails = () => {
                 toast.success(t('visit.closed'))
                 navigate('/doctor-open-visits')
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.response?.data?.message || error.message)
+            toastApiError(error)
         } finally {
             setSubmittingClose(false)
         }
