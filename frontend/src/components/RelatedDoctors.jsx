@@ -27,8 +27,8 @@ const RelatedDoctors = ({ speciality, docId }) => {
                 {relDoc.map((item, index) => (
                     <div onClick={() => { navigate(`/appointment/${item._id}`); scrollTo(0, 0) }} className='border border-[#C9D8FF] rounded-xl overflow-hidden cursor-pointer hover:translate-y-[-10px] transition-all duration-500' key={index}>
                         {item.image
-                            ? <img className='bg-[#EAEFFF]' src={item.image} alt="" />
-                            : <div className='bg-[#EAEFFF] w-full aspect-square flex items-center justify-center text-4xl font-semibold text-primary'>{(item.name || '?').trim().charAt(0).toUpperCase()}</div>
+                            ? <img className='bg-[#EAEFFF] w-full h-48 object-cover' src={item.image} alt={item.name} />
+                            : <div className='bg-[#EAEFFF] w-full h-48 flex items-center justify-center text-4xl font-semibold text-primary'>{(item.name || '?').trim().charAt(0).toUpperCase()}</div>
                         }
                         <div className='p-4'>
                             <div className={`flex items-center gap-2 text-sm text-center ${item.available ? 'text-green-500' : "text-gray-500"}`}>
