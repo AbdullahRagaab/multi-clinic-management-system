@@ -23,11 +23,16 @@ const TopDoctors = () => {
                             onClick={() => { navigate(`/appointment/${doctor._id}`); scrollTo(0, 0) }}
                             className='border border-[#C9D8FF] rounded-2xl overflow-hidden cursor-pointer hover:shadow-lg transition-all duration-300 bg-white flex flex-col items-center p-6 gap-4'
                         >
-                            <img
-                                className='w-28 h-28 rounded-full object-cover bg-[#EAEFFF] border-2 border-primary/20'
-                                src={doctor.image}
-                                alt={doctor.name}
-                            />
+                            {doctor.image
+                                ? <img
+                                    className='w-28 h-28 rounded-full object-cover bg-[#EAEFFF] border-2 border-primary/20'
+                                    src={doctor.image}
+                                    alt={doctor.name}
+                                  />
+                                : <div className='w-28 h-28 rounded-full bg-[#EAEFFF] border-2 border-primary/20 flex items-center justify-center text-3xl font-semibold text-primary'>
+                                    {(doctor.name || '?').trim().charAt(0).toUpperCase()}
+                                  </div>
+                            }
                             <div className='text-center space-y-1.5'>
                                 <p className='text-lg font-bold text-[#262626]'>{doctor.name}</p>
                                 <p className='text-sm text-primary font-medium'>
