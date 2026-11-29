@@ -1,91 +1,101 @@
-# Prescripto - Hospital Management System
+# Clinova: Multi-Branch Eye Clinic Management System
 
-## Description
-**Prescripto** is a comprehensive Hospital Management System built on the MERN stack to enhance hospital operations. This system includes features such as secure user authentication, efficient appointment scheduling, patient record management, and real-time communication between doctors and patients. It provides a scalable and user-friendly platform to streamline healthcare workflows and improve the hospital experience.
+A web app for an eye clinic with several branches. Patients request appointments, receptionists approve them per branch, doctors run the visit (eye exam, prescription, follow-up), and the admin manages doctors and branches.
 
-## Features
-- **User Authentication**: Secure login for patients, doctors, and administrators.
-- **Appointment Scheduling**: Easy booking, rescheduling, and cancellation of appointments.
-- **Patient Records Management**: Store, access, and update patient health records.
-- **Doctor-Patient Communication**: Real-time messaging for consultations and follow-ups.
-- **Admin Dashboard**: Manage users, appointments, and view analytics.
-- **Secure Data Storage**: Ensure patient privacy and data security with MongoDB.
+Built with the MERN stack: MongoDB, Express, React (Vite, Tailwind) and Node.js.
 
-## Tech Stack
-- **Frontend**: React.js
-- **Backend**: Node.js and Express.js
-- **Database**: MongoDB
-- **Authentication**: JWT (JSON Web Tokens)
-- **State Management**: Redux (optional)
+## Roles
 
-## Getting Started
-Follow these instructions to set up the project locally.
+| Role | What they can do |
+| --- | --- |
+| Patient | Register and log in, request an appointment at a branch, see requests, appointments, prescriptions and follow-ups, keep a medical profile, pay online (Razorpay or Stripe) |
+| Receptionist | Log in to the receptionist portal, see and approve or reject appointment requests for their own branch(es), check patients in (opens a visit) |
+| Doctor | Log in, see appointments and open visits, record the eye exam, write prescriptions, schedule follow-ups, close the visit |
+| Admin | Log in, add doctors, see all appointments and the dashboard, create receptionist accounts |
 
-### Prerequisites
-- Node.js installed
-- MongoDB installed or access to a MongoDB cloud instance
-- Git installed
+Receptionists and doctors only see patients they have a visit or request with (receptionists: only in their own branches).
 
-### Installation
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/Prescripto-Hospital_Management_System.git
-   cd Prescripto-Hospital_Management_System
+## Project structure
 
-## Install dependencies
+```
+backend/    Express API (controllers, routes, models, middleware, tests)
+frontend/   React app (patient site, receptionist portal, doctor and admin portal)
+.github/    CI workflow (backend tests, frontend build)
+```
 
-1. **Install admin dependencies**
-   ```bash
-   cd admin
-   npm install
-   ```
+Main URLs in the frontend: `/` (patients), `/staff/login` (receptionist), `/admin/login` (admin and doctor).
 
-2. **Install frontend dependencies**
-   ```bash
-   cd frontend
-   npm install
-   ```
+## Run it locally
 
-3. **Set up environment variables**
-   In the server directory, create a .env file with the following:
+You need Node.js 18 or newer and a MongoDB database (local or Atlas).
 
-   MONGODB_URI=your_mongodb_connection_string
-   JWT_SECRET=your_jwt_secret
-   Run the application
+1. Backend
 
-4. **Start server:**
    ```bash
    cd backend
-   npm run server
+   npm install
+   cp .env.example .env     # then fill in the values
+   npm run server           # API on http://localhost:4000
    ```
 
-5. **Start Admin Panel:**
-   ```bash
-   cd admin
-   npm run dev
-   ```
+2. Frontend
 
-6. **Start Frontend Panel:**
    ```bash
    cd frontend
+   npm install
+   cp .env.example .env     # set VITE_BACKEND_URL to the backend URL
    npm run dev
    ```
 
-# Topics
-Hospital Management, MERN Stack, MongoDB, Express.js, React, Node.js, Healthcare App, Patient Records, Appointments.
+### Environment variables (backend)
 
-# Contributors
-Niraj Kumar [Github](https://github.com/meniraj07)
+See `backend/.env.example` for the full list. The important ones:
 
-# Deployment Links
-[Prescripto Backend](https://prescriptobackend-4ylq.onrender.com)
+- `MONGODB_URI`, `JWT_SECRET`: required.
+- `DB_NAME`: database name (default `prescripto`, kept so existing data is found).
+- `CORS_ORIGINS`: allowed frontend origins, comma separated (for example `https://clinic.example.com`). Required in production. If empty, only localhost dev origins work.
+- `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH`: admin login. Make the hash with
+  `node -e "console.log(require('bcrypt').hashSync('YOUR_PASSWORD',10))"`.
+  `ADMIN_PASSWORD` (plain text) still works as a fallback, but the hash is preferred.
+- `CLOUDINARY_*`: image uploads (doctor photos, patient photos).
+- `RAZORPAY_*`, `STRIPE_SECRET_KEY`: online payment, optional.
 
-[Prescripto Patient Panel](https://prescripto-hospital-management-system.vercel.app/)
+## Creating the first receptionist
 
-[Prescripto Admin/Doctor Panel](https://prescripto-hospital-management-system-c29o.vercel.app/)
+Receptionist accounts can only be created by the admin. Log in as admin to get a token, then call:
 
-# Contact
-For any questions or feedback, please contact [Niraj Kumar](https://www.linkedin.com/in/nirajkumar-nk/)
+```bash
+curl -X POST http://localhost:4000/api/staff/register \
+  -H "Content-Type: application/json" -H "atoken: <ADMIN_TOKEN>" \
+  -d '{"name":"Sara","email":"sara@example.com","password":"a-strong-password","phone":"0100000000","branchId":"<BRANCH_ID>"}'
+```
 
-# License
-This project is licensed under the MIT License.
+## Security notes
+
+- Login tokens expire (patients 7 days, doctors, receptionists and admin 1 day).
+- Login and register routes are rate limited (20 attempts per 15 minutes per IP).
+- Request fields on login and register must be plain strings (blocks NoSQL injection).
+- Uploads: JPG, PNG or WEBP only, up to 5 MB.
+- Access to medical records is checked per patient and per branch.
+- CORS only allows the origins in `CORS_ORIGINS`.
+- Errors returned to clients are generic; details are only in the server log.
+- A doctor cannot be double booked: slots are reserved atomically and a unique index blocks two approved appointments at the same time.
+
+## Tests and CI
+
+```bash
+cd backend && npm test          # quick unit tests (auth, roles, validation, CORS, errors)
+cd backend && npm run test:e2e  # full end-to-end test on a throwaway in-memory MongoDB (downloads a MongoDB binary on first run)
+cd frontend && npm run build
+```
+
+GitHub Actions runs both on every push to `main` and on pull requests.
+
+## Deployment
+
+- Frontend: any static host. `frontend/vercel.json` already rewrites all paths to the app for Vercel. Set `VITE_BACKEND_URL` in the host settings.
+- Backend: any Node host. Set the environment variables above.
+
+## License
+
+MIT. Based on an open source hospital management template by Niraj Kumar (see `LICENSE.md`).

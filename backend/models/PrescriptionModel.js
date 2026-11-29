@@ -35,6 +35,10 @@ const prescriptionSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+// indexes for the most common lookups
+prescriptionSchema.index({ visitId: 1 });
+prescriptionSchema.index({ patientId: 1, prescriptionDate: -1 });
+
 const PrescriptionModel =
     mongoose.models.prescription ||
     mongoose.model("prescription", prescriptionSchema);

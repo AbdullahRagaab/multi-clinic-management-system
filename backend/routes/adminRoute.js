@@ -1,16 +1,18 @@
 import express from 'express';
 import { loginAdmin, appointmentsAdmin, appointmentCancel, addDoctor, allDoctors, adminDashboard } from '../controllers/adminController.js';
 import { changeAvailablity } from '../controllers/doctorController.js';
-import authAdmin from '../middleware/authAdmin.js';
+import { authenticate, requireRole } from '../middleware/authRole.js';
 import upload from '../middleware/multer.js';
+import { authLimiter } from '../middleware/rateLimit.js';
+import { requireStrings } from '../middleware/validate.js';
 const adminRouter = express.Router();
 
-adminRouter.post("/login", loginAdmin)
-adminRouter.post("/add-doctor", authAdmin, upload.single('image'), addDoctor)
-adminRouter.get("/appointments", authAdmin, appointmentsAdmin)
-adminRouter.post("/cancel-appointment", authAdmin, appointmentCancel)
-adminRouter.get("/all-doctors", authAdmin, allDoctors)
-adminRouter.post("/change-availability", authAdmin, changeAvailablity)
-adminRouter.get("/dashboard", authAdmin, adminDashboard)
+adminRouter.post("/login", authLimiter, requireStrings("email", "password"), loginAdmin)
+adminRouter.post("/add-doctor", authenticate, requireRole('admin'), upload.single('image'), addDoctor)
+adminRouter.get("/appointments", authenticate, requireRole('admin'), appointmentsAdmin)
+adminRouter.post("/cancel-appointment", authenticate, requireRole('admin'), appointmentCancel)
+adminRouter.get("/all-doctors", authenticate, requireRole('admin'), allDoctors)
+adminRouter.post("/change-availability", authenticate, requireRole('admin'), changeAvailablity)
+adminRouter.get("/dashboard", authenticate, requireRole('admin'), adminDashboard)
 
 export default adminRouter;

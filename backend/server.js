@@ -1,5 +1,6 @@
 import express from "express"
 import cors from 'cors'
+import helmet from "helmet"
 import 'dotenv/config'
 import connectDB from "./config/mongodb.js"
 import connectCloudinary from "./config/cloudinary.js"
@@ -11,6 +12,8 @@ import appointmentRequestRouter from "./routes/appointmentRequestRoute.js"
 import visitRouter from "./routes/visitRoute.js"
 import patientMedicalProfileRouter from "./routes/patientMedicalProfileRoute.js"
 import branchRouter from "./routes/branchRoute.js"
+import { buildCorsOptions, getAllowedOrigins } from "./config/cors.js"
+import { notFound, errorHandler } from "./middleware/errorHandler.js"
 
 // app config
 const app = express()
@@ -18,9 +21,14 @@ const port = process.env.PORT || 4000
 connectDB()
 connectCloudinary()
 
+if (!process.env.CORS_ORIGINS) {
+  console.warn(`CORS_ORIGINS is not set, only local dev origins are allowed: ${getAllowedOrigins().join(', ')}`)
+}
+
 // middlewares
-app.use(express.json())
-app.use(cors())
+app.use(helmet())
+app.use(express.json({ limit: "1mb" }))
+app.use(cors(buildCorsOptions()))
 
 // api endpoints
 app.use("/api/user", userRouter)
@@ -35,5 +43,9 @@ app.use("/api/branch", branchRouter)
 app.get("/", (req, res) => {
   res.send("API Working")
 });
+
+// unknown routes and central error handler (must come after all routes)
+app.use(notFound)
+app.use(errorHandler)
 
 app.listen(port, () => console.log(`Server started on PORT:${port}`))

@@ -4,6 +4,9 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
 import { FiExternalLink } from 'react-icons/fi'
 
+// Doctor/admin login lives in this same app; set VITE_ADMIN_PORTAL_URL only if you host it elsewhere
+const doctorPortalUrl = import.meta.env.VITE_ADMIN_PORTAL_URL || '/admin/login'
+
 const Navbar = () => {
   const navigate = useNavigate()
   const [showMenu, setShowMenu] = useState(false)
@@ -58,7 +61,7 @@ const Navbar = () => {
                 Receptionist Portal
               </NavLink>
               <a
-                href='http://localhost:5174'
+                href={doctorPortalUrl}
                 target='_blank'
                 rel='noopener noreferrer'
                 className='hover:bg-gray-100 p-2 rounded text-xs text-gray-700 flex items-center justify-between font-medium text-primary'
@@ -106,7 +109,7 @@ const Navbar = () => {
             <p className='text-xs font-bold text-gray-400 uppercase tracking-wider'>Portals</p>
             <NavLink onClick={() => setShowMenu(false)} to='/login'><p className='text-sm text-gray-700 py-1'>Patient Login</p></NavLink>
             <NavLink onClick={() => setShowMenu(false)} to='/staff/login'><p className='text-sm text-gray-700 py-1'>Receptionist Portal</p></NavLink>
-            <a href='http://localhost:5174' className='text-sm text-primary py-1 font-semibold flex items-center gap-1'>Doctor Portal <FiExternalLink className='text-xs' /></a>
+            <a href={doctorPortalUrl} className='text-sm text-primary py-1 font-semibold flex items-center gap-1'>Doctor Portal <FiExternalLink className='text-xs' /></a>
           </ul>
         </div>
       </div>

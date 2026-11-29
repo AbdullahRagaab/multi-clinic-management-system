@@ -12,6 +12,14 @@ const bookedSlotSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+// indexes for the most common lookups
+// one active booking per doctor, date and time (blocks double booking even under a race)
+bookedSlotSchema.index(
+    { doctorId: 1, slotDate: 1, slotTime: 1 },
+    { unique: true, partialFilterExpression: { isBlocked: true } }
+);
+bookedSlotSchema.index({ appointmentId: 1 });
+
 const BookedSlotModel =
     mongoose.models.bookedSlot ||
     mongoose.model("bookedSlot", bookedSlotSchema);
