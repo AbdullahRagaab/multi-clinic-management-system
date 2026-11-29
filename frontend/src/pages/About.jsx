@@ -10,16 +10,16 @@ const About = () => {
             <div className='my-10 flex flex-col md:flex-row gap-12'>
                 <img className='w-full md:max-w-[360px]' src={assets.about_image} alt="" />
                 <div className='flex flex-col justify-center gap-6 md:w-2/4 text-sm text-gray-600'>
-                    <p>Welcome To Clinova, Your Trusted Partner In Managing Your HealthCare Needs Conveniently And Efficiently.
-                        At Clinova, We Understand The Challenges Individuals Face When It Comes To Scheduling Doctor Appointments And Managing Their Health Records.
+                    <p>Clinova is the clinic management system behind our branches. Patients request an appointment with the
+                        doctor they need, branch staff confirm the visit, and the doctor records the examination and the
+                        prescription in the same place.
                     </p>
-                    <p>Clinova Is Commited To Excellence In Healthcare Technology.
-                        We Continously Strive To Enhance Our Platform, Integrating The Latest Advancements To Improve User Experience And Deliver Superior Service.
-                        Whether You're Booking Your First Appointment Or Managing Ongoing Care, Clinova Is Here To Support You Every Step Of The Way.
+                    <p>It runs on one simple idea: the patient books, the branch confirms, the doctor records. Everyone works
+                        from the same up-to-date information, so nothing has to be repeated at the reception desk.
                     </p>
                     <b className='text-gray-800'>Our Vision</b>
-                    <p>Our Vision At Clinova Is To Create A Seamless HealthCare Experience For Every User.
-                        We Aim To Bridge The Gap Between Patients And HealthCare Providers, Making It Easier For You To Access The Care You Need, When You Need It.
+                    <p>Our vision is that getting care should not depend on paperwork. Any patient should be able to reach any
+                        of our doctors, at any branch, and keep their own visit history with them.
                     </p>
                 </div>
             </div>
@@ -29,15 +29,15 @@ const About = () => {
             <div className='flex flex-col md:flex-row mb-20'>
                 <div className='border px-10 md:px-16 py-8 sm:py-16 flex flex-col gap-5 text-[15px] hover:bg-primary hover:text-white transition-all duration-300 text-gray-600 cursor-pointer'>
                     <b>EFFICIENCY:</b>
-                    <p>Streamlined Appointment Scheduling That Fits Into Your Busy Lifestyle.</p>
+                    <p>Request an appointment in a few steps and let the branch confirm it.</p>
                 </div>
                 <div className='border px-10 md:px-16 py-8 sm:py-16 flex flex-col gap-5 text-[15px] hover:bg-primary hover:text-white transition-all duration-300 text-gray-600 cursor-pointer'>
-                    <b>CONVENIENCE:</b>
-                    <p>Access To A Network Of Trusted HealthCare Professionals In Your Area.</p>
+                    <b>MULTIPLE BRANCHES:</b>
+                    <p>Choose the branch and the doctor that are easiest for you to reach.</p>
                 </div>
                 <div className='border px-10 md:px-16 py-8 sm:py-16 flex flex-col gap-5 text-[15px] hover:bg-primary hover:text-white transition-all duration-300 text-gray-600 cursor-pointer'>
-                    <b>PERSONALIZATION:</b>
-                    <p>Tailored Recommenations And Remainders To Help You Stay On Top Of Your Health.</p>
+                    <b>ONE RECORD:</b>
+                    <p>Visits, prescriptions and follow-ups stay together in your account.</p>
                 </div>
             </div>
         </div>

@@ -20,7 +20,6 @@ import MyAppointmentRequests from './pages/MyAppointmentRequests'
 import MyMedicalProfile from './pages/MyMedicalProfile'
 import MyPrescriptions from './pages/MyPrescriptions'
 import MyFollowUps from './pages/MyFollowUps'
-import AboutDoctor from './pages/AboutDoctor'
 
 // Staff Pages
 import StaffLogin from './pages/staff/StaffLogin'
@@ -101,7 +100,7 @@ const App = () => {
 
         {/* ── Patient-facing routes — wrapped with Navbar/Footer ── */}
         <Route path='/' element={<PatientLayout><Home /></PatientLayout>} />
-        <Route path='/our-doctor' element={<PatientLayout><AboutDoctor /></PatientLayout>} />
+        <Route path='/our-doctor' element={<PatientLayout><Doctors /></PatientLayout>} />
         <Route path='/doctors' element={<PatientLayout><Doctors /></PatientLayout>} />
         <Route path='/doctors/:speciality' element={<PatientLayout><Doctors /></PatientLayout>} />
         <Route path='/login' element={<PatientLayout><Login /></PatientLayout>} />
