@@ -13,6 +13,8 @@ const doctorSchema = new mongoose.Schema({
     // this doctor's own currency code/symbol (free text, e.g. "EGP", "USD", "$").
     // Doctors created before this field existed read back the EGP default.
     currency: { type: String, default: "EGP", maxlength: 12 },
+    // payout number/handle per payment app; empty means "use the clinic default"
+    paymentMethods: { type: [{ _id: false, key: String, handle: String }], default: [] },
     address: { type: Object, required: true },
     date: { type: Number, required: true },
     available: { type: Boolean, default: true },

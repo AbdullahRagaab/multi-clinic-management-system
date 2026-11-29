@@ -9,6 +9,8 @@ import stripe from "stripe";
 import razorpay from 'razorpay';
 import { sendError } from '../utils/httpError.js'
 import { getClinicCurrency } from '../utils/clinicSettings.js'
+import settingsModel from '../models/settingsModel.js'
+import { PAYMENT_METHOD_KEYS, effectivePaymentMethods } from '../utils/paymentMethods.js'
 
 // Gateway Initialize
 const stripeInstance = new stripe(process.env.STRIPE_SECRET_KEY)
@@ -238,11 +240,79 @@ const cancelAppointment = async (req, res) => {
 }
 
 // API to get user appointments for frontend my-appointments page
+// API: patient says "I paid" for an appointment (optional receipt image), a receptionist then confirms or rejects
+const submitPaymentClaim = async (req, res) => {
+    try {
+        const { userId, appointmentId, method, receipt } = req.body
+
+        if (typeof appointmentId !== 'string' || !/^[0-9a-fA-F]{24}$/.test(appointmentId)
+            || typeof method !== 'string' || !PAYMENT_METHOD_KEYS.includes(method)) {
+            return res.status(400).json({ success: false, message: 'Invalid payment details' })
+        }
+        if (receipt !== undefined && receipt !== null && receipt !== '') {
+            if (typeof receipt !== 'string' || !/^data:image\/(png|jpeg|webp);base64,/.test(receipt) || receipt.length > 700000) {
+                return res.status(400).json({ success: false, message: 'Invalid receipt image' })
+            }
+        }
+
+        const appointment = await appointmentModel.findById(appointmentId)
+        if (!appointment || appointment.userId !== userId) {
+            return res.status(404).json({ success: false, message: 'Appointment not found' })
+        }
+        if (appointment.cancelled || appointment.isCompleted || appointment.payment) {
+            return res.json({ success: false, message: 'This appointment cannot be paid now' })
+        }
+        if (appointment.paymentClaim && appointment.paymentClaim.status === 'pending') {
+            return res.json({ success: false, message: 'Payment is already waiting for confirmation' })
+        }
+
+        const settings = await settingsModel.findOne({ key: 'clinic' })
+        const apptDoctor = await doctorModel.findById(appointment.docId).select('paymentMethods')
+        const entry = effectivePaymentMethods(apptDoctor, settings).find(m => m.key === method)
+        if (!entry) {
+            return res.json({ success: false, message: 'This payment method is not available' })
+        }
+
+        appointment.paymentClaim = {
+            method,
+            handle: entry.handle,
+            amount: appointment.amount,
+            currency: appointment.currency || 'EGP',
+            receipt: receipt || null,
+            status: 'pending',
+            at: Date.now(),
+        }
+        appointment.markModified('paymentClaim')
+        await appointment.save()
+
+        res.json({ success: true, message: 'Payment sent for confirmation' })
+    } catch (error) {
+        console.log(error)
+        return sendError(res, error)
+    }
+}
+
 const listAppointment = async (req, res) => {
     try {
 
         const { userId } = req.body
-        const appointments = await appointmentModel.find({ userId })
+        const found = await appointmentModel.find({ userId }).lean()
+        // the receipt image can be large and is only for the receptionist: send a flag instead
+        const settings = await settingsModel.findOne({ key: 'clinic' })
+        const docIds = [...new Set(found.filter(a => !a.payment && !a.cancelled && !a.isCompleted).map(a => a.docId))]
+        const docs = await doctorModel.find({ _id: { $in: docIds } }).select('paymentMethods').lean()
+        const appointments = found.map(a => {
+            let out = a
+            if (a.paymentClaim) {
+                const { receipt, ...claim } = a.paymentClaim
+                out = { ...a, paymentClaim: { ...claim, hasReceipt: !!receipt } }
+            }
+            if (!a.payment && !a.cancelled && !a.isCompleted) {
+                // this doctor's payout numbers, or the clinic default when the doctor has none
+                out = { ...out, payOptions: effectivePaymentMethods(docs.find(d => d._id.toString() === a.docId), settings) }
+            }
+            return out
+        })
 
         res.json({ success: true, appointments })
 
@@ -367,6 +437,7 @@ export {
     updateProfile,
     bookAppointment,
     listAppointment,
+    submitPaymentClaim,
     cancelAppointment,
     paymentRazorpay,
     verifyRazorpay,
