@@ -7,8 +7,9 @@ export const AppContext = createContext()
 
 const AppContextProvider = (props) => {
 
-    const currencySymbol = 'EGP '
-    const currency = import.meta.env.VITE_CURRENCY || 'EGP'
+    // Clinic-wide currency, editable by the admin (stored in backend settings)
+    const [currency, setCurrency] = useState(import.meta.env.VITE_CURRENCY || 'EGP')
+    const currencySymbol = currency + ' '
     const backendUrl = import.meta.env.VITE_BACKEND_URL
 
     // Month names come from the active i18n language; components re-render on language change
@@ -67,8 +68,16 @@ const AppContextProvider = (props) => {
         }
     }
 
+    const getSettings = async () => {
+        try {
+            const { data } = await axios.get(backendUrl + '/api/settings/public')
+            if (data.success && data.settings && data.settings.currency) setCurrency(data.settings.currency)
+        } catch (error) { /* keep the default currency */ }
+    }
+
     useEffect(() => {
         getDoctosData()
+        getSettings()
     }, [])
 
     useEffect(() => {
@@ -78,7 +87,7 @@ const AppContextProvider = (props) => {
     }, [token])
 
     const value = {
-        doctors, getDoctosData,
+        doctors, getDoctosData, getSettings,
         currencySymbol,
         currency,
         backendUrl,

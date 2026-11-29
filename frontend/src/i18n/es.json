@@ -44,7 +44,8 @@
     "addReceptionist": "Añadir Recepcionista",
     "doctorsList": "Lista de Médicos",
     "openVisits": "Visitas Abiertas",
-    "profile": "Perfil"
+    "profile": "Perfil",
+    "settings": "Ajustes"
   },
   "footer": {
     "tagline": "Clinova reúne nuestras clínicas, médicos y citas en un solo lugar: solicite una cita, conserve el registro de sus visitas y haga seguimiento con el médico adecuado.",
@@ -606,5 +607,14 @@
     "checkedIn": "Paciente registrado correctamente",
     "failed": "Error en el registro",
     "failed2": "No se pudo registrar. Es posible que la cita ya esté registrada."
+  },
+  "settings": {
+    "title": "Ajustes de la clínica",
+    "currencyLabel": "Símbolo o código de moneda",
+    "currencyHint": "Se muestra junto a cada tarifa, ej. {{currency}} 100",
+    "save": "Guardar",
+    "saving": "Guardando...",
+    "saved": "Ajustes guardados",
+    "failed": "Error al guardar"
   }
 }

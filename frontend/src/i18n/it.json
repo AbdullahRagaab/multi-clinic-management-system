@@ -44,7 +44,8 @@
     "addReceptionist": "Aggiungi receptionist",
     "doctorsList": "Elenco medici",
     "openVisits": "Visite aperte",
-    "profile": "Profilo"
+    "profile": "Profilo",
+    "settings": "Impostazioni"
   },
   "footer": {
     "tagline": "Clinova riunisce le nostre cliniche, i medici e gli appuntamenti in un unico posto: richiedi un appuntamento, conserva le tue visite e fai il follow-up con il medico giusto.",
@@ -106,11 +107,27 @@
     "Saturday": "Sabato"
   },
   "daysShort": {
-    "SUN": "DOM", "MON": "LUN", "TUE": "MAR", "WED": "MER", "THU": "GIO", "FRI": "VEN", "SAT": "SAB"
+    "SUN": "DOM",
+    "MON": "LUN",
+    "TUE": "MAR",
+    "WED": "MER",
+    "THU": "GIO",
+    "FRI": "VEN",
+    "SAT": "SAB"
   },
   "months": {
-    "Jan": "gen", "Feb": "feb", "Mar": "mar", "Apr": "apr", "May": "mag", "Jun": "giu",
-    "Jul": "lug", "Aug": "ago", "Sep": "set", "Oct": "ott", "Nov": "nov", "Dec": "dic"
+    "Jan": "gen",
+    "Feb": "feb",
+    "Mar": "mar",
+    "Apr": "apr",
+    "May": "mag",
+    "Jun": "giu",
+    "Jul": "lug",
+    "Aug": "ago",
+    "Sep": "set",
+    "Oct": "ott",
+    "Nov": "nov",
+    "Dec": "dic"
   },
   "specialities": {
     "General physician": "Medico di base",
@@ -590,5 +607,14 @@
     "checkedIn": "Check-in del paziente riuscito",
     "failed": "Check-in non riuscito",
     "failed2": "Impossibile effettuare il check-in — l'appuntamento potrebbe essere già registrato."
+  },
+  "settings": {
+    "title": "Impostazioni della clinica",
+    "currencyLabel": "Simbolo o codice della valuta",
+    "currencyHint": "Mostrato accanto a ogni tariffa, es. {{currency}} 100",
+    "save": "Salva",
+    "saving": "Salvataggio...",
+    "saved": "Impostazioni salvate",
+    "failed": "Salvataggio non riuscito"
   }
 }

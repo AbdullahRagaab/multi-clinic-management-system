@@ -44,7 +44,8 @@
     "addReceptionist": "Empfangskraft hinzufügen",
     "doctorsList": "Ärzteliste",
     "openVisits": "Offene Besuche",
-    "profile": "Profil"
+    "profile": "Profil",
+    "settings": "Einstellungen"
   },
   "footer": {
     "tagline": "Clinova bringt unsere Kliniken, Ärzte und Termine an einem Ort zusammen: Termin anfragen, Besuche speichern und mit dem richtigen Arzt nachfassen.",
@@ -106,11 +107,27 @@
     "Saturday": "Samstag"
   },
   "daysShort": {
-    "SUN": "SO", "MON": "MO", "TUE": "DI", "WED": "MI", "THU": "DO", "FRI": "FR", "SAT": "SA"
+    "SUN": "SO",
+    "MON": "MO",
+    "TUE": "DI",
+    "WED": "MI",
+    "THU": "DO",
+    "FRI": "FR",
+    "SAT": "SA"
   },
   "months": {
-    "Jan": "Jan.", "Feb": "Feb.", "Mar": "März", "Apr": "Apr.", "May": "Mai", "Jun": "Juni",
-    "Jul": "Juli", "Aug": "Aug.", "Sep": "Sept.", "Oct": "Okt.", "Nov": "Nov.", "Dec": "Dez."
+    "Jan": "Jan.",
+    "Feb": "Feb.",
+    "Mar": "März",
+    "Apr": "Apr.",
+    "May": "Mai",
+    "Jun": "Juni",
+    "Jul": "Juli",
+    "Aug": "Aug.",
+    "Sep": "Sept.",
+    "Oct": "Okt.",
+    "Nov": "Nov.",
+    "Dec": "Dez."
   },
   "specialities": {
     "General physician": "Allgemeinmediziner",
@@ -590,5 +607,14 @@
     "checkedIn": "Patient erfolgreich eingecheckt",
     "failed": "Check-in fehlgeschlagen",
     "failed2": "Check-in nicht möglich — der Termin wurde möglicherweise bereits eingecheckt."
+  },
+  "settings": {
+    "title": "Klinikeinstellungen",
+    "currencyLabel": "Währungssymbol oder -code",
+    "currencyHint": "Wird neben jeder Gebühr angezeigt, z. B. {{currency}} 100",
+    "save": "Speichern",
+    "saving": "Speichern...",
+    "saved": "Einstellungen gespeichert",
+    "failed": "Speichern fehlgeschlagen"
   }
 }
