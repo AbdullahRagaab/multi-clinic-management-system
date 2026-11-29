@@ -367,7 +367,9 @@
     "bookingOn": "Booking on {{date}}"
   },
   "doctorsList": {
-    "heading": "All Doctors"
+    "heading": "All Doctors",
+    "changePhoto": "Change photo",
+    "photoUpdated": "Photo updated"
   },
   "addDoctor": {
     "heading": "Add Doctor",

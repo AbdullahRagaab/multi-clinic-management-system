@@ -1,5 +1,5 @@
 import express from 'express';
-import { loginAdmin, appointmentsAdmin, appointmentCancel, addDoctor, allDoctors, adminDashboard, setDoctorPaymentMethods } from '../controllers/adminController.js';
+import { loginAdmin, appointmentsAdmin, appointmentCancel, addDoctor, allDoctors, adminDashboard, setDoctorPaymentMethods, replaceDoctorPhoto } from '../controllers/adminController.js';
 import { changeAvailablity } from '../controllers/doctorController.js';
 import { authenticate, requireRole } from '../middleware/authRole.js';
 import upload from '../middleware/multer.js';
@@ -13,6 +13,7 @@ adminRouter.get("/appointments", authenticate, requireRole('admin'), appointment
 adminRouter.post("/cancel-appointment", authenticate, requireRole('admin'), appointmentCancel)
 adminRouter.get("/all-doctors", authenticate, requireRole('admin'), allDoctors)
 adminRouter.put("/doctor-payment-methods", authenticate, requireRole('admin'), setDoctorPaymentMethods)
+adminRouter.post("/doctor-photo", authenticate, requireRole('admin'), upload.single('image'), replaceDoctorPhoto)
 adminRouter.post("/change-availability", authenticate, requireRole('admin'), changeAvailablity)
 adminRouter.get("/dashboard", authenticate, requireRole('admin'), adminDashboard)
 
