@@ -48,7 +48,7 @@ const Doctors = () => {
           {filterDoc.map((item, index) => (
             <div onClick={() => { navigate(`/appointment/${item._id}`); scrollTo(0, 0) }} className='border border-[#C9D8FF] rounded-xl overflow-hidden cursor-pointer hover:translate-y-[-10px] transition-all duration-500' key={index}>
               {item.image
-                ? <img className='bg-[#EAEFFF] w-full h-48 object-cover' src={item.image} alt={item.name} />
+                ? <img className='bg-[#EAEFFF] w-full h-48 object-cover object-top' src={item.image} alt={item.name} />
                 : <div className='bg-[#EAEFFF] w-full h-48 flex items-center justify-center text-2xl font-semibold text-primary'>
                     {(item.name || '?').trim().charAt(0).toUpperCase()}
                   </div>

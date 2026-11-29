@@ -116,7 +116,7 @@ const DoctorProfile = () => {
                     <div className='relative'>
                         {profileData.image ? (
                             <img
-                                className='w-36 h-36 rounded-full object-cover border-4 border-primary/10 shadow-sm bg-[#EAEFFF]'
+                                className='w-36 h-36 rounded-full object-cover object-top border-4 border-primary/10 shadow-sm bg-[#EAEFFF]'
                                 src={profileData.image}
                                 alt={profileData.name}
                             />

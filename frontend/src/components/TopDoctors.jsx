@@ -28,7 +28,7 @@ const TopDoctors = () => {
                         >
                             {doctor.image
                                 ? <img
-                                    className='w-28 h-28 rounded-full object-cover bg-[#EAEFFF] border-2 border-primary/20'
+                                    className='w-28 h-28 rounded-full object-cover object-top bg-[#EAEFFF] border-2 border-primary/20'
                                     src={doctor.image}
                                     alt={doctor.name}
                                   />
