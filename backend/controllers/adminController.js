@@ -166,6 +166,27 @@ const setDoctorPaymentMethods = async (req, res) => {
     }
 }
 
+// admin: replace a doctor's photo (the doctor's other data is not touched)
+const replaceDoctorPhoto = async (req, res) => {
+    try {
+        const { docId } = req.body
+        const imageFile = req.file
+        if (typeof docId !== 'string' || !/^[0-9a-fA-F]{24}$/.test(docId)) {
+            return res.json({ success: false, message: 'Invalid doctor' })
+        }
+        if (!imageFile) return res.json({ success: false, message: 'Missing Details' })
+        if (!process.env.CLOUDINARY_NAME) return res.json({ success: false, message: 'Photo upload is not configured' })
+        const doc = await doctorModel.findById(docId).select('_id')
+        if (!doc) return res.json({ success: false, message: 'Doctor not found' })
+        const imageUpload = await cloudinary.uploader.upload(imageFile.path, { resource_type: 'image' })
+        await doctorModel.findByIdAndUpdate(docId, { image: imageUpload.secure_url })
+        res.json({ success: true, message: 'Photo updated', image: imageUpload.secure_url })
+    } catch (error) {
+        console.log(error)
+        return sendError(res, error)
+    }
+}
+
 const allDoctors = async (req, res) => {
     try {
 
@@ -208,5 +229,6 @@ export {
     addDoctor,
     allDoctors,
     setDoctorPaymentMethods,
+    replaceDoctorPhoto,
     adminDashboard
 }
