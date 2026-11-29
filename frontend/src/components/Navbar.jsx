@@ -23,7 +23,7 @@ const Navbar = () => {
 
   return (
     <div className='flex items-center justify-between text-sm py-4 mb-5 border-b border-b-[#ADADAD]'>
-      <img onClick={() => navigate('/')} className='w-44 h-10 cursor-pointer' src={assets.clinovaLogo} alt="" />
+      <img onClick={() => navigate('/')} className='h-10 w-auto cursor-pointer' src={assets.clinovaMark} alt="" />
 
       {/* Main Navigation Links */}
       <ul className='md:flex items-start gap-5 font-medium hidden'>
@@ -100,7 +100,7 @@ const Navbar = () => {
         {/* Mobile Menu */}
         <div className={`md:hidden ${showMenu ? 'fixed w-full' : 'h-0 w-0'} right-0 top-0 bottom-0 z-20 overflow-hidden bg-white transition-all`}>
           <div className='flex items-center justify-between px-5 py-6'>
-            <img src={assets.clinovaLogo} className='w-36' alt="" />
+            <img src={assets.clinovaMark} className='h-9 w-auto' alt="" />
             <img onClick={() => setShowMenu(false)} src={assets.cross_icon} className='w-7 cursor-pointer' alt="" />
           </div>
           <ul className='flex flex-col items-center gap-2 mt-5 px-5 text-lg font-medium'>

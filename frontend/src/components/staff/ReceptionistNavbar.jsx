@@ -29,8 +29,8 @@ const ReceptionistNavbar = () => {
             <div className='flex items-center gap-2.5 sm:gap-3.5'>
                 <img
                     onClick={() => navigate('/staff/dashboard')}
-                    className='w-28 sm:w-36 h-auto cursor-pointer hover:opacity-90 transition-opacity'
-                    src={assets.clinovaLogo}
+                    className='h-9 sm:h-10 w-auto cursor-pointer hover:opacity-90 transition-opacity'
+                    src={assets.clinovaMark}
                     alt='Clinova Logo'
                 />
                 <span className='px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide border bg-teal-50 text-teal-700 border-teal-200 capitalize'>
