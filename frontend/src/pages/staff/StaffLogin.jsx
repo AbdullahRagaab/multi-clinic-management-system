@@ -2,12 +2,14 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { toast } from 'react-toastify'
+import { useTranslation } from 'react-i18next'
 
 const StaffLogin = () => {
     const navigate = useNavigate()
     const backendUrl = import.meta.env.VITE_BACKEND_URL
 
     const [loading, setLoading] = useState(false)
+    const { t } = useTranslation()
 
     // Form fields
     const [email, setEmail] = useState('')
@@ -17,7 +19,7 @@ const StaffLogin = () => {
         e.preventDefault()
 
         if (!email || !password) {
-            toast.error('Please enter email and password')
+            toast.error(t('staffLogin.enterBoth'))
             return
         }
 
@@ -29,15 +31,15 @@ const StaffLogin = () => {
                 localStorage.setItem('staffToken', data.token)
                 localStorage.setItem('staffRole', data.role)
                 localStorage.setItem('staffName', data.name)
-                toast.success(`Welcome, ${data.name}!`)
+                toast.success(t('staffLogin.welcome', { name: data.name }))
                 navigate('/staff/dashboard')
             } else {
-                toast.error(data.message || 'Login failed')
+                toast.error(data.message || t('staffLogin.failed'))
             }
         } catch (error) {
             console.log(error)
             const msg = error.response?.data?.message || error.message
-            toast.error(msg || 'Invalid credentials')
+            toast.error(msg || t('staffLogin.invalid'))
         } finally {
             setLoading(false)
         }
@@ -48,9 +50,9 @@ const StaffLogin = () => {
             <div className='w-full max-w-md border rounded-xl p-8 shadow-sm bg-white'>
                 {/* Header */}
                 <div className='mb-6 text-center space-y-1'>
-                    <p className='text-2xl font-semibold text-gray-800'>Staff Portal</p>
+                    <p className='text-2xl font-semibold text-gray-800'>{t('staffLogin.heading')}</p>
                     <p className='text-xs text-gray-500'>
-                        Sign in to access your receptionist dashboard
+                        {t('staffLogin.subheading')}
                     </p>
                 </div>
 
@@ -58,7 +60,7 @@ const StaffLogin = () => {
                     <form onSubmit={handleLoginSubmit} className='flex flex-col gap-4'>
                         <div>
                             <label className='block text-xs font-medium text-gray-700 mb-1' htmlFor='login-email'>
-                                Email Address
+                                {t('staffLogin.email')}
                             </label>
                             <input
                                 id='login-email'
@@ -73,7 +75,7 @@ const StaffLogin = () => {
 
                         <div>
                             <label className='block text-xs font-medium text-gray-700 mb-1' htmlFor='login-password'>
-                                Password
+                                {t('login.password')}
                             </label>
                             <input
                                 id='login-password'
@@ -91,7 +93,7 @@ const StaffLogin = () => {
                             disabled={loading}
                             className='w-full bg-primary text-white py-2.5 rounded-lg text-xs font-semibold hover:bg-primary/90 transition-all disabled:opacity-60 disabled:cursor-not-allowed mt-2 cursor-pointer'
                         >
-                            {loading ? 'Signing in...' : 'Sign In'}
+                            {loading ? t('staffLogin.signingIn') : t('staffLogin.signIn')}
                         </button>
                     </form>
 

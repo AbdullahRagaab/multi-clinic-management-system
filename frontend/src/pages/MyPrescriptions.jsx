@@ -4,9 +4,11 @@ import { AppContext } from '../context/AppContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { FiArrowLeft } from 'react-icons/fi'
+import { useTranslation } from 'react-i18next'
 
 const MyPrescriptions = () => {
     const { backendUrl, token } = useContext(AppContext)
+    const { t, i18n } = useTranslation()
     const navigate = useNavigate()
 
     const [prescriptions, setPrescriptions] = useState([])
@@ -15,7 +17,7 @@ const MyPrescriptions = () => {
     const fetchMyPrescriptions = async () => {
         const authToken = localStorage.getItem('token') || token
         if (!authToken) {
-            toast.error('Please login to view your prescriptions')
+            toast.error(t('prescriptions.loginToView'))
             return navigate('/login')
         }
 
@@ -46,9 +48,9 @@ const MyPrescriptions = () => {
     }, [backendUrl, token])
 
     const formatDate = (dateStr) => {
-        if (!dateStr) return 'N/A'
+        if (!dateStr) return t('common.na')
         const d = new Date(dateStr)
-        return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+        return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString(i18n.language, { year: 'numeric', month: 'short', day: 'numeric' })
     }
 
     const hasSpectacleRx = (spec) => {
@@ -62,23 +64,23 @@ const MyPrescriptions = () => {
     return (
         <div className='max-w-4xl mx-auto'>
             <div className='flex items-center justify-between pb-3 mt-12 border-b'>
-                <p className='text-lg font-medium text-gray-600'>My Prescriptions</p>
+                <p className='text-lg font-medium text-gray-600'>{t('prescriptions.heading')}</p>
                 <button
                     onClick={() => navigate('/my-medical-profile')}
                     className='text-xs text-blue-600 hover:underline cursor-pointer flex items-center gap-1'
                 >
                     <FiArrowLeft />
-                    <span>Back to Medical Profile</span>
+                    <span>{t('prescriptions.backToMedical')}</span>
                 </button>
             </div>
 
             {loading ? (
-                <p className='py-8 text-center text-gray-500 text-sm'>Loading your prescriptions...</p>
+                <p className='py-8 text-center text-gray-500 text-sm'>{t('prescriptions.loading')}</p>
             ) : prescriptions.length === 0 ? (
                 <div className='flex flex-col items-center justify-center py-12 gap-3 text-center'>
-                    <p className='text-gray-500 font-medium'>No prescriptions found.</p>
+                    <p className='text-gray-500 font-medium'>{t('prescriptions.none')}</p>
                     <p className='text-xs text-gray-400 max-w-sm'>
-                        Your doctor will issue prescriptions during your clinic visits. They will appear here automatically.
+                        {t('prescriptions.noneHint')}
                     </p>
                 </div>
             ) : (
@@ -89,15 +91,15 @@ const MyPrescriptions = () => {
                             <div className='flex flex-col sm:flex-row sm:items-center justify-between bg-gray-50 p-4 rounded-lg border gap-2'>
                                 <div>
                                     <p className='text-base font-semibold text-gray-800'>
-                                        Doctor: {item.doctorId?.name || 'Dr. Eye Specialist'}
+                                        {t('prescriptions.doctor', { name: item.doctorId?.name || t('prescriptions.defaultDoctor') })}
                                     </p>
-                                    <p className='text-xs text-gray-500'>{item.doctorId?.speciality || 'Ophthalmology'}</p>
+                                    <p className='text-xs text-gray-500'>{item.doctorId?.speciality || t('specialities.Ophthalmology')}</p>
                                 </div>
                                 <div className='text-xs text-gray-600 space-y-0.5 text-left sm:text-right'>
-                                    <p><span className='font-medium'>Visit No:</span> {item.visitId?.visitNo || 'N/A'}</p>
-                                    <p><span className='font-medium'>Prescribed:</span> {formatDate(item.prescriptionDate || item.createdAt)}</p>
+                                    <p><span className='font-medium'>{t('prescriptions.visitNo')}</span> {item.visitId?.visitNo || 'N/A'}</p>
+                                    <p><span className='font-medium'>{t('prescriptions.prescribed')}</span> {formatDate(item.prescriptionDate || item.createdAt)}</p>
                                     {item.validUntil && (
-                                        <p className='text-blue-600 font-medium'>Valid Until: {formatDate(item.validUntil)}</p>
+                                        <p className='text-blue-600 font-medium'>{t('prescriptions.validUntil', { date: formatDate(item.validUntil) })}</p>
                                     )}
                                 </div>
                             </div>
@@ -105,15 +107,15 @@ const MyPrescriptions = () => {
                             {/* Medications */}
                             {item.medications && item.medications.length > 0 && (
                                 <div>
-                                    <p className='text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2'>Medications</p>
+                                    <p className='text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2'>{t('prescriptions.medications')}</p>
                                     <div className='overflow-x-auto border rounded-lg'>
                                         <table className='w-full text-xs text-left text-gray-600'>
                                             <thead className='bg-gray-100 text-gray-700 font-semibold border-b'>
                                                 <tr>
-                                                    <th className='p-2.5'>Medication</th>
-                                                    <th className='p-2.5'>Dose</th>
-                                                    <th className='p-2.5'>Frequency</th>
-                                                    <th className='p-2.5'>Duration</th>
+                                                    <th className='p-2.5'>{t('prescriptions.medication')}</th>
+                                                    <th className='p-2.5'>{t('prescriptions.dose')}</th>
+                                                    <th className='p-2.5'>{t('prescriptions.frequency')}</th>
+                                                    <th className='p-2.5'>{t('prescriptions.duration')}</th>
                                                 </tr>
                                             </thead>
                                             <tbody className='divide-y'>
@@ -134,26 +136,26 @@ const MyPrescriptions = () => {
                             {/* Spectacle Rx */}
                             {hasSpectacleRx(item.spectacleRx) && (
                                 <div>
-                                    <p className='text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2'>Eyeglass Prescription (Spectacle Rx)</p>
+                                    <p className='text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2'>{t('prescriptions.spectacle')}</p>
                                     <div className='overflow-x-auto border rounded-lg'>
                                         <table className='w-full text-xs text-center text-gray-600'>
                                             <thead className='bg-gray-100 text-gray-700 font-semibold border-b'>
                                                 <tr>
-                                                    <th className='p-2.5 text-left'>Eye</th>
-                                                    <th className='p-2.5'>Sphere (SPH)</th>
-                                                    <th className='p-2.5'>Cylinder (CYL)</th>
-                                                    <th className='p-2.5'>Axis</th>
+                                                    <th className='p-2.5 text-left'>{t('prescriptions.eye')}</th>
+                                                    <th className='p-2.5'>{t('prescriptions.sphere')}</th>
+                                                    <th className='p-2.5'>{t('prescriptions.cylinder')}</th>
+                                                    <th className='p-2.5'>{t('prescriptions.axis')}</th>
                                                 </tr>
                                             </thead>
                                             <tbody className='divide-y'>
                                                 <tr>
-                                                    <td className='p-2.5 font-semibold text-left text-gray-800'>Right Eye (OD)</td>
+                                                    <td className='p-2.5 font-semibold text-left text-gray-800'>{t('prescriptions.rightEye')}</td>
                                                     <td className='p-2.5'>{item.spectacleRx.OD?.sphere ?? '-'}</td>
                                                     <td className='p-2.5'>{item.spectacleRx.OD?.cylinder ?? '-'}</td>
                                                     <td className='p-2.5'>{item.spectacleRx.OD?.axis ?? '-'}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className='p-2.5 font-semibold text-left text-gray-800'>Left Eye (OS)</td>
+                                                    <td className='p-2.5 font-semibold text-left text-gray-800'>{t('prescriptions.leftEye')}</td>
                                                     <td className='p-2.5'>{item.spectacleRx.OS?.sphere ?? '-'}</td>
                                                     <td className='p-2.5'>{item.spectacleRx.OS?.cylinder ?? '-'}</td>
                                                     <td className='p-2.5'>{item.spectacleRx.OS?.axis ?? '-'}</td>
@@ -167,7 +169,7 @@ const MyPrescriptions = () => {
                             {/* Instructions */}
                             {item.instructions && (
                                 <div className='p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-900'>
-                                    <span className='font-semibold'>Doctor Instructions:</span> {item.instructions}
+                                    <span className='font-semibold'>{t('prescriptions.instructions')}</span> {item.instructions}
                                 </div>
                             )}
                         </div>
