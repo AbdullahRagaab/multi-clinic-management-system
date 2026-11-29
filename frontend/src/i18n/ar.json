@@ -367,7 +367,9 @@
     "bookingOn": "حجز بتاريخ {{date}}"
   },
   "doctorsList": {
-    "heading": "كل الأطباء"
+    "heading": "كل الأطباء",
+    "changePhoto": "تغيير الصورة",
+    "photoUpdated": "تم تحديث الصورة"
   },
   "addDoctor": {
     "heading": "إضافة طبيب",

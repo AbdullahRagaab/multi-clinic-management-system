@@ -54,13 +54,9 @@ const MyPrescriptions = () => {
         return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString(i18n.language, { year: 'numeric', month: 'short', day: 'numeric' })
     }
 
-    const hasSpectacleRx = (spec) => {
-        if (!spec) return false
-        return (
-            (spec.OD && (spec.OD.sphere !== undefined || spec.OD.cylinder !== undefined || spec.OD.axis !== undefined)) ||
-            (spec.OS && (spec.OS.sphere !== undefined || spec.OS.cylinder !== undefined || spec.OS.axis !== undefined))
-        )
-    }
+    const hasValue = (v) => v !== undefined && v !== null && v !== ''
+    const hasSpectacleRx = (spec) =>
+        !!spec && ['OD', 'OS'].some((e) => spec[e] && ['sphere', 'cylinder', 'axis'].some((k) => hasValue(spec[e][k])))
 
     return (
         <div className='max-w-4xl mx-auto'>
