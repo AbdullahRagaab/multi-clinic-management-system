@@ -8,7 +8,7 @@ const AllAppointments = () => {
 
     const { aToken, appointments, cancelAppointment, getAllAppointments } = useContext(AdminContext)
     const { t } = useTranslation()
-    const { slotDateFormat, calculateAge, currency } = useContext(AppContext)
+    const { slotDateFormat, calculateAge } = useContext(AppContext)
 
     useEffect(() => {
         if (aToken) {
@@ -42,7 +42,8 @@ const AllAppointments = () => {
                         <div className='flex items-center gap-2'>
                             <img src={item.docData.image} className='w-8 rounded-full bg-gray-200' alt="" /> <p>{item.docData.name}</p>
                         </div>
-                        <p>{currency}{item.amount}</p>
+                        {/* currency frozen on the record at booking time; records from before this field fall back to EGP */}
+                        <p>{item.currency || 'EGP'}{item.amount}</p>
                         {item.cancelled ? <p className='text-red-400 text-xs font-medium'>{t('status.cancelled')}</p> : item.isCompleted ? <p className='text-green-500 text-xs font-medium'>{t('status.completed')}</p> : <img onClick={() => cancelAppointment(item._id)} className='w-10 cursor-pointer' src={assets.cancel_icon} alt="" />}
                     </div>
                 ))}
