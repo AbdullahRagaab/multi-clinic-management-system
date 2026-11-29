@@ -2,6 +2,7 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import staffModel from "../models/staffModel.js";
 import branchModel from "../models/branchModel.js";
+import { sendError } from '../utils/httpError.js'
 
 // Register new receptionist (public self-registration)
 const registerStaff = async (req, res) => {
@@ -43,7 +44,8 @@ const registerStaff = async (req, res) => {
 
         const token = jwt.sign(
             { id: newStaff._id, role: newStaff.role, branchIds: newStaff.branchIds || [] },
-            process.env.JWT_SECRET
+            process.env.JWT_SECRET,
+            { expiresIn: '1d' }
         );
 
         res.json({
@@ -56,7 +58,7 @@ const registerStaff = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -84,7 +86,8 @@ const loginStaff = async (req, res) => {
         if (isMatch) {
             const token = jwt.sign(
                 { id: staff._id, role: staff.role, branchIds: staff.branchIds || [] },
-                process.env.JWT_SECRET
+                process.env.JWT_SECRET,
+            { expiresIn: '1d' }
             );
             res.json({
                 success: true,
@@ -98,7 +101,7 @@ const loginStaff = async (req, res) => {
         }
     } catch (error) {
         console.log(error);
-        res.json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -113,7 +116,7 @@ const getStaffProfile = async (req, res) => {
         res.json({ success: true, staff });
     } catch (error) {
         console.log(error);
-        res.json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 

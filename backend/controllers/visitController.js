@@ -5,6 +5,16 @@ import FollowUpModel from "../models/FollowUpModel.js";
 import patientModel from "../models/patientModel.js";
 import doctorModel from "../models/doctorModel.js";
 import branchModel from "../models/branchModel.js";
+import { isBranchAllowed } from "../middleware/authRole.js";
+import { sendError } from '../utils/httpError.js'
+
+// doctor: own visits only; receptionist: visits of their own branches only
+const canViewVisit = (user, visit) => {
+    if (!user) return false;
+    if (user.role === "doctor") return user.id === visit.doctorId.toString();
+    if (user.role === "receptionist") return isBranchAllowed(user, visit.branchId);
+    return true;
+};
 
 // addEyeExamination - doctor submits exam data for an open Visit
 export const addEyeExamination = async (req, res) => {
@@ -66,7 +76,7 @@ export const addEyeExamination = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -102,7 +112,7 @@ export const closeVisit = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -119,6 +129,9 @@ export const getVisitDetails = async (req, res) => {
         if (!visit) {
             return res.status(404).json({ success: false, message: "Visit not found" });
         }
+        if (!canViewVisit(req.user, { doctorId: visit.doctorId._id || visit.doctorId, branchId: visit.branchId._id || visit.branchId })) {
+            return res.status(403).json({ success: false, message: "Access Denied" });
+        }
 
         const examination = await EyeExaminationModel.findOne({ visitId: visit._id });
 
@@ -129,7 +142,7 @@ export const getVisitDetails = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -171,7 +184,7 @@ export const addPrescription = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -183,6 +196,10 @@ export const getPrescriptionsForVisit = async (req, res) => {
         const visit = await VisitModel.findById(visitId);
         if (!visit) {
             return res.status(404).json({ success: false, message: "Visit not found" });
+        }
+
+        if (req.user && req.user.role !== "patient" && !canViewVisit(req.user, visit)) {
+            return res.status(403).json({ success: false, message: "Access Denied" });
         }
 
         // Verify patient access if role is patient
@@ -204,7 +221,7 @@ export const getPrescriptionsForVisit = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -251,7 +268,7 @@ export const addFollowUp = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -272,7 +289,7 @@ export const getMyFollowUps = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -300,7 +317,7 @@ export const getFollowUpsForBranch = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -320,7 +337,7 @@ export const getMyPrescriptions = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -340,6 +357,6 @@ export const getMyOpenVisits = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };

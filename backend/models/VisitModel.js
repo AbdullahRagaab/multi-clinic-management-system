@@ -45,6 +45,12 @@ visitSchema.pre("validate", async function (next) {
     next();
 });
 
+// indexes for the most common lookups
+visitSchema.index({ patientId: 1, visitDate: -1 });
+visitSchema.index({ doctorId: 1, status: 1 });
+visitSchema.index({ branchId: 1, status: 1 });
+visitSchema.index({ appointmentId: 1 });
+
 const VisitModel =
     mongoose.models.visit || mongoose.model("visit", visitSchema);
 

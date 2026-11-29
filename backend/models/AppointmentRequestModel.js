@@ -20,6 +20,11 @@ const appointmentRequestSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+// indexes for the most common lookups
+appointmentRequestSchema.index({ patientId: 1, createdAt: -1 });
+appointmentRequestSchema.index({ branchId: 1, status: 1 });
+appointmentRequestSchema.index({ doctorId: 1, status: 1 });
+
 const appointmentRequestModel =
     mongoose.models.appointmentRequest ||
     mongoose.model("appointmentRequest", appointmentRequestSchema);

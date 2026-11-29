@@ -24,6 +24,10 @@ const followUpSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+// indexes for the most common lookups
+followUpSchema.index({ patientId: 1, dueDate: 1 });
+followUpSchema.index({ doctorId: 1, status: 1 });
+
 const FollowUpModel =
     mongoose.models.followUp || mongoose.model("followUp", followUpSchema);
 

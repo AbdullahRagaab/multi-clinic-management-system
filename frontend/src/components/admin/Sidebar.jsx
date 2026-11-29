@@ -31,6 +31,10 @@ const Sidebar = () => {
                         <FiUserPlus className='text-lg shrink-0' />
                         <p className='hidden md:block'>Add Doctor</p>
                     </NavLink>
+                    <NavLink to='/add-receptionist' className={navItemClass}>
+                        <FiUserPlus className='text-lg shrink-0' />
+                        <p className='hidden md:block'>Add Receptionist</p>
+                    </NavLink>
                     <NavLink to='/doctor-list' className={navItemClass}>
                         <FiUsers className='text-lg shrink-0' />
                         <p className='hidden md:block'>Doctors List</p>

@@ -13,6 +13,8 @@ const BookAppointmentRequest = () => {
     const [preferredDate, setPreferredDate] = useState('')
     const [preferredTime, setPreferredTime] = useState('')
     const [reason, setReason] = useState('')
+    const [doctors, setDoctors] = useState([])
+    const [doctorId, setDoctorId] = useState('')
     const [loading, setLoading] = useState(false)
 
     // Fetch active branches for dropdown
@@ -33,7 +35,17 @@ const BookAppointmentRequest = () => {
         }
     }
 
+    const fetchDoctors = async () => {
+        try {
+            const { data } = await axios.get(backendUrl + '/api/doctor/list')
+            if (data.success) setDoctors(data.doctors || [])
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
     useEffect(() => {
+        fetchDoctors()
         fetchBranches()
     }, [backendUrl])
 
@@ -49,6 +61,9 @@ const BookAppointmentRequest = () => {
         if (!branchId || !preferredDate || !preferredTime) {
             return toast.error('Please fill in all required fields')
         }
+        if (doctors.length > 1 && !doctorId) {
+            return toast.error('Please choose a doctor')
+        }
 
         try {
             setLoading(true)
@@ -59,7 +74,7 @@ const BookAppointmentRequest = () => {
 
             const { data } = await axios.post(
                 backendUrl + '/api/appointment-request/create',
-                { branchId, preferredDate, preferredTime, reason },
+                { branchId, preferredDate, preferredTime, reason, ...(doctorId ? { doctorId } : {}) },
                 { headers }
             )
 
@@ -83,6 +98,22 @@ const BookAppointmentRequest = () => {
             <p className='text-sm text-gray-500'>Select a clinic branch and your preferred date & time to submit an appointment request.</p>
 
             <form onSubmit={handleSubmit} className='flex flex-col gap-4 mt-2'>
+                {doctors.length > 1 && (
+                    <div className='flex flex-col gap-1'>
+                        <label className='text-sm font-medium text-gray-700'>Doctor <span className='text-red-500'>*</span></label>
+                        <select
+                            value={doctorId}
+                            onChange={(e) => setDoctorId(e.target.value)}
+                            className='border rounded-md px-3 py-2 text-sm'
+                        >
+                            <option value=''>Select a doctor</option>
+                            {doctors.map((d) => (
+                                <option key={d._id} value={d._id}>{d.name} ({d.speciality})</option>
+                            ))}
+                        </select>
+                    </div>
+                )}
+
                 {/* Branch Selection */}
                 <div className='flex flex-col gap-1'>
                     <label className='text-sm font-medium text-gray-700'>Clinic Branch <span className='text-red-500'>*</span></label>

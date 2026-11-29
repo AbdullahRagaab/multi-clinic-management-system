@@ -5,6 +5,7 @@ import patientModel from "../models/patientModel.js";
 import appointmentModel from "../models/appointmentModel.js";
 import BookedSlotModel from "../models/BookedSlotModel.js";
 import VisitModel from "../models/VisitModel.js";
+import { sendError } from '../utils/httpError.js'
 
 // createAppointmentRequest - patient submits a request
 export const createAppointmentRequest = async (req, res) => {
@@ -16,10 +17,25 @@ export const createAppointmentRequest = async (req, res) => {
             return res.status(400).json({ success: false, message: "Missing required fields" });
         }
 
-        // Fetch the single doctor in the system
-        const doctor = await doctorModel.findOne({});
-        if (!doctor) {
-            return res.status(404).json({ success: false, message: "No doctor found in system" });
+        // use the doctor the patient chose; if none was sent and the clinic has exactly one doctor, use that one
+        let doctor;
+        if (req.body.doctorId !== undefined) {
+            if (typeof req.body.doctorId !== "string") {
+                return res.status(400).json({ success: false, message: "Invalid doctorId" });
+            }
+            doctor = await doctorModel.findById(req.body.doctorId);
+            if (!doctor) {
+                return res.status(404).json({ success: false, message: "Doctor not found" });
+            }
+        } else {
+            const doctors = await doctorModel.find({}).select("_id").limit(2);
+            if (doctors.length === 0) {
+                return res.status(404).json({ success: false, message: "No doctor found in system" });
+            }
+            if (doctors.length > 1) {
+                return res.status(400).json({ success: false, message: "doctorId is required when the clinic has more than one doctor" });
+            }
+            doctor = doctors[0];
         }
 
         const newRequest = new appointmentRequestModel({
@@ -36,7 +52,7 @@ export const createAppointmentRequest = async (req, res) => {
         res.json({ success: true, message: "Appointment request created successfully", request: newRequest });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -54,7 +70,7 @@ export const getMyAppointmentRequests = async (req, res) => {
         res.json({ success: true, requests });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -76,7 +92,7 @@ export const getPendingRequestsForBranch = async (req, res) => {
         res.json({ success: true, requests });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -109,18 +125,34 @@ export const reviewAppointmentRequest = async (req, res) => {
         }
 
         if (status === "approved") {
-            request.status = "approved";
-            request.reviewedBy = req.user.id;
-            request.reviewedAt = new Date();
-            await request.save();
+            const formattedSlotDate = request.preferredDate instanceof Date
+                ? request.preferredDate.toISOString().split("T")[0]
+                : String(request.preferredDate).split("T")[0];
+
+            // the doctor must be free at that date and time
+            const slotTaken = await BookedSlotModel.findOne({
+                doctorId: request.doctorId,
+                slotDate: formattedSlotDate,
+                slotTime: request.preferredTime,
+                isBlocked: true,
+            });
+            if (slotTaken) {
+                return res.status(409).json({ success: false, message: "This doctor already has an appointment at that time" });
+            }
+
+            // claim the request atomically so two receptionists cannot approve it twice
+            const claimed = await appointmentRequestModel.findOneAndUpdate(
+                { _id: id, status: "pending" },
+                { status: "approved", reviewedBy: req.user.id, reviewedAt: new Date() },
+                { new: true }
+            );
+            if (!claimed) {
+                return res.status(400).json({ success: false, message: "Request has already been reviewed" });
+            }
 
             // Fetch patient and doctor details to populate appointment document
             const userData = await patientModel.findById(request.patientId).select("-password");
             const docData = await doctorModel.findById(request.doctorId).select("-password");
-
-            const formattedSlotDate = request.preferredDate instanceof Date
-                ? request.preferredDate.toISOString().split("T")[0]
-                : String(request.preferredDate).split("T")[0];
 
             // Create Appointment document
             const newAppointment = new appointmentModel({
@@ -136,7 +168,7 @@ export const reviewAppointmentRequest = async (req, res) => {
             });
             await newAppointment.save();
 
-            // Create BookedSlot document
+            // Create BookedSlot document (a unique index on doctor + date + time backs the check above)
             const newBookedSlot = new BookedSlotModel({
                 doctorId: request.doctorId,
                 branchId: request.branchId,
@@ -145,12 +177,22 @@ export const reviewAppointmentRequest = async (req, res) => {
                 appointmentId: newAppointment._id,
                 isBlocked: true,
             });
-            await newBookedSlot.save();
+            try {
+                await newBookedSlot.save();
+            } catch (slotError) {
+                // lost a race for the same slot: undo and report a conflict
+                await appointmentModel.findByIdAndDelete(newAppointment._id);
+                await appointmentRequestModel.findByIdAndUpdate(id, { status: "pending", $unset: { reviewedBy: 1, reviewedAt: 1 } });
+                if (slotError && slotError.code === 11000) {
+                    return res.status(409).json({ success: false, message: "This doctor already has an appointment at that time" });
+                }
+                throw slotError;
+            }
 
             return res.json({
                 success: true,
                 message: "Appointment request approved and appointment created",
-                request,
+                request: claimed,
                 appointment: newAppointment,
             });
         } else if (status === "rejected") {
@@ -170,7 +212,7 @@ export const reviewAppointmentRequest = async (req, res) => {
         }
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -232,7 +274,7 @@ export const checkInAppointment = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -286,6 +328,6 @@ export const getConfirmedAppointmentsForBranch = async (req, res) => {
         res.json({ success: true, appointments: results });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ success: false, message: error.message });
+        return sendError(res, error);
     }
 };
