@@ -1,31 +1,21 @@
 import React from 'react'
 import { FiUser, FiClipboard, FiCalendar } from 'react-icons/fi'
+import { useTranslation } from 'react-i18next'
 
 const ClinicServices = () => {
+    const { t } = useTranslation()
     const services = [
-        {
-            icon: FiUser,
-            title: 'Specialist Consultations',
-            description: 'Book a consultation with the doctor who fits your case, at the branch that suits you.',
-        },
-        {
-            icon: FiClipboard,
-            title: 'Visit Records & Prescriptions',
-            description: 'Every visit is recorded by the doctor, and prescriptions stay in your account for later reference.',
-        },
-        {
-            icon: FiCalendar,
-            title: 'Follow-Up Care',
-            description: 'Your doctor can schedule a follow-up so nothing is left open after the visit.',
-        },
+        { icon: FiUser, title: t('home.services.s1title'), description: t('home.services.s1desc') },
+        { icon: FiClipboard, title: t('home.services.s2title'), description: t('home.services.s2desc') },
+        { icon: FiCalendar, title: t('home.services.s3title'), description: t('home.services.s3desc') },
     ]
 
     return (
         <div className='my-16 text-[#262626] md:mx-10 space-y-6'>
             <div className='text-center space-y-2'>
-                <h2 className='text-3xl font-medium'>What We Offer</h2>
+                <h2 className='text-3xl font-medium'>{t('home.services.heading')}</h2>
                 <p className='sm:w-1/2 mx-auto text-center text-sm text-gray-600'>
-                    Care that fits your schedule, across all of our branches.
+                    {t('home.services.subheading')}
                 </p>
             </div>
 

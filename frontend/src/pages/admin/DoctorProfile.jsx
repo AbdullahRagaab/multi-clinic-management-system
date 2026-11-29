@@ -4,12 +4,14 @@ import { AppContext } from '../../context/AppContext'
 import { toast } from 'react-toastify'
 import axios from 'axios'
 import { FiEdit2, FiCheck, FiX, FiMail, FiLock, FiDollarSign, FiMapPin, FiInfo } from 'react-icons/fi'
+import { useTranslation } from 'react-i18next'
 
 const DoctorProfile = () => {
     const { dToken, profileData, setProfileData, getProfileData } = useContext(DoctorContext)
     const { currency, backendUrl } = useContext(AppContext)
     const [isEdit, setIsEdit] = useState(false)
     const [password, setPassword] = useState('')
+    const { t } = useTranslation()
 
     const updateProfile = async () => {
         const token = dToken || localStorage.getItem('dToken')
@@ -35,7 +37,7 @@ const DoctorProfile = () => {
             const { data } = await axios.put(backendUrl + '/api/doctor/update-profile', updateData, { headers })
 
             if (data.success) {
-                toast.success(data.message || 'Profile updated successfully')
+                toast.success(data.message || t('docProfile.updated'))
                 setIsEdit(false)
                 setPassword('')
                 getProfileData()
@@ -57,7 +59,7 @@ const DoctorProfile = () => {
     if (!profileData) {
         return (
             <div className='p-8 text-center text-gray-500 text-sm'>
-                Loading doctor profile...
+                {t('docProfile.loading')}
             </div>
         )
     }
@@ -67,8 +69,8 @@ const DoctorProfile = () => {
             {/* Header */}
             <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
                 <div>
-                    <h1 className='text-2xl font-bold text-gray-800'>Doctor Profile</h1>
-                    <p className='text-xs text-gray-500 mt-0.5'>Manage your professional credentials, clinic fees, and availability</p>
+                    <h1 className='text-2xl font-bold text-gray-800'>{t('docProfile.heading')}</h1>
+                    <p className='text-xs text-gray-500 mt-0.5'>{t('docProfile.subheading')}</p>
                 </div>
                 <div>
                     {isEdit ? (
@@ -78,14 +80,14 @@ const DoctorProfile = () => {
                                 className='px-5 py-2 bg-primary hover:bg-primary/90 text-white text-xs font-semibold rounded-full transition-all cursor-pointer flex items-center gap-1.5 shadow-sm'
                             >
                                 <FiCheck className='text-sm' />
-                                <span>Save Changes</span>
+                                <span>{t('docProfile.save')}</span>
                             </button>
                             <button
                                 onClick={() => { setIsEdit(false); setPassword(''); getProfileData() }}
                                 className='px-4 py-2 border border-gray-300 text-gray-600 hover:bg-gray-100 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1'
                             >
                                 <FiX className='text-sm' />
-                                <span>Cancel</span>
+                                <span>{t('docProfile.cancel')}</span>
                             </button>
                         </div>
                     ) : (
@@ -94,7 +96,7 @@ const DoctorProfile = () => {
                             className='px-5 py-2 border border-primary text-primary hover:bg-primary hover:text-white rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5'
                         >
                             <FiEdit2 className='text-xs' />
-                            <span>Edit Profile</span>
+                            <span>{t('docProfile.edit')}</span>
                         </button>
                     )}
                 </div>
@@ -122,7 +124,7 @@ const DoctorProfile = () => {
                     <div className='flex items-center gap-2 flex-wrap justify-center'>
                         {profileData.experience && (
                             <span className='px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-medium border border-gray-200'>
-                                {profileData.experience} Experience
+                                {t('docProfile.experienceSuffix', { experience: profileData.experience })}
                             </span>
                         )}
                         <span
@@ -132,7 +134,7 @@ const DoctorProfile = () => {
                                     : 'bg-gray-100 text-gray-600 border-gray-200'
                             }`}
                         >
-                            {profileData.available ? 'Available' : 'Unavailable'}
+                            {profileData.available ? t('common.available') : t('docProfile.unavailable')}
                         </span>
                     </div>
 
@@ -145,7 +147,7 @@ const DoctorProfile = () => {
                                     onChange={(e) => setProfileData((prev) => ({ ...prev, available: e.target.checked }))}
                                     className='rounded text-primary focus:ring-primary w-4 h-4'
                                 />
-                                <span>Accepting Appointments</span>
+                                <span>{t('docProfile.accepting')}</span>
                             </label>
                         </div>
                     )}
@@ -156,11 +158,11 @@ const DoctorProfile = () => {
                     {/* Basic Info */}
                     <div className='space-y-4'>
                         <p className='text-xs font-bold text-gray-400 uppercase tracking-wider border-b pb-2 flex items-center gap-1.5'>
-                            <FiInfo /> Basic Information
+                            <FiInfo /> {t('docProfile.basicInfo')}
                         </p>
                         <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
                             <div>
-                                <label className='block text-xs font-medium text-gray-600 mb-1'>Full Name</label>
+                                <label className='block text-xs font-medium text-gray-600 mb-1'>{t('addRec.fullName')}</label>
                                 {isEdit ? (
                                     <input
                                         type='text'
@@ -175,7 +177,7 @@ const DoctorProfile = () => {
 
                             <div>
                                 <label className='block text-xs font-medium text-gray-600 mb-1 flex items-center gap-1'>
-                                    <FiDollarSign className='text-gray-400' /> Consultation Fee
+                                    <FiDollarSign className='text-gray-400' /> {t('docProfile.fee')}
                                 </label>
                                 {isEdit ? (
                                     <input
@@ -196,11 +198,11 @@ const DoctorProfile = () => {
                     {/* Contact & Security */}
                     <div className='space-y-4'>
                         <p className='text-xs font-bold text-gray-400 uppercase tracking-wider border-b pb-2 flex items-center gap-1.5'>
-                            <FiMail /> Credentials & Contact
+                            <FiMail /> {t('docProfile.credentials')}
                         </p>
                         <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
                             <div>
-                                <label className='block text-xs font-medium text-gray-600 mb-1'>Email Address</label>
+                                <label className='block text-xs font-medium text-gray-600 mb-1'>{t('addRec.email')}</label>
                                 {isEdit ? (
                                     <input
                                         type='email'
@@ -209,18 +211,18 @@ const DoctorProfile = () => {
                                         onChange={(e) => setProfileData((prev) => ({ ...prev, email: e.target.value }))}
                                     />
                                 ) : (
-                                    <p className='text-sm text-gray-800 py-1.5'>{profileData.email || 'N/A'}</p>
+                                    <p className='text-sm text-gray-800 py-1.5'>{profileData.email || t('common.na')}</p>
                                 )}
                             </div>
 
                             {isEdit && (
                                 <div>
                                     <label className='block text-xs font-medium text-gray-600 mb-1 flex items-center gap-1'>
-                                        <FiLock className='text-gray-400' /> New Password
+                                        <FiLock className='text-gray-400' /> {t('docProfile.newPassword')}
                                     </label>
                                     <input
                                         type='password'
-                                        placeholder='Leave blank to keep unchanged'
+                                        placeholder={t('docProfile.passwordPh')}
                                         className='w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-primary'
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
@@ -233,20 +235,20 @@ const DoctorProfile = () => {
                     {/* Clinic Address */}
                     <div className='space-y-4'>
                         <p className='text-xs font-bold text-gray-400 uppercase tracking-wider border-b pb-2 flex items-center gap-1.5'>
-                            <FiMapPin /> Practice Address
+                            <FiMapPin /> {t('docProfile.practiceAddress')}
                         </p>
                         {isEdit ? (
                             <div className='space-y-2'>
                                 <input
                                     type='text'
-                                    placeholder='Address Line 1'
+                                    placeholder={t('docProfile.address1Ph')}
                                     className='w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-primary'
                                     value={profileData.address?.line1 || ''}
                                     onChange={(e) => setProfileData((prev) => ({ ...prev, address: { ...prev.address, line1: e.target.value } }))}
                                 />
                                 <input
                                     type='text'
-                                    placeholder='Address Line 2'
+                                    placeholder={t('docProfile.address2Ph')}
                                     className='w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-primary'
                                     value={profileData.address?.line2 || ''}
                                     onChange={(e) => setProfileData((prev) => ({ ...prev, address: { ...prev.address, line2: e.target.value } }))}
@@ -262,7 +264,7 @@ const DoctorProfile = () => {
                     {/* About / Bio */}
                     <div className='space-y-4'>
                         <p className='text-xs font-bold text-gray-400 uppercase tracking-wider border-b pb-2'>
-                            About Doctor
+                            {t('docProfile.about')}
                         </p>
                         {isEdit ? (
                             <textarea
@@ -273,7 +275,7 @@ const DoctorProfile = () => {
                             />
                         ) : (
                             <p className='text-xs text-gray-600 leading-relaxed'>
-                                {profileData.about || 'No biography provided.'}
+                                {profileData.about || t('docProfile.noBio')}
                             </p>
                         )}
                     </div>

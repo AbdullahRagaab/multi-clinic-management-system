@@ -1,12 +1,14 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
+import './i18n'
 import './index.css'
 import { BrowserRouter } from 'react-router-dom'
 import AppContextProvider from './context/AppContext.jsx'
 import AdminContextProvider from './context/AdminContext.jsx'
 import DoctorContextProvider from './context/DoctorContext.jsx'
 import axios from 'axios'
+import i18n from './i18n'
 import { toast } from 'react-toastify'
 
 // When the server says the login token is invalid or expired (401), clear it and
@@ -27,7 +29,7 @@ axios.interceptors.response.use(
       if (key && localStorage.getItem(key)) {
         sessionExpiredHandled = true
         localStorage.removeItem(key)
-        toast.error('Your session has expired. Please log in again.')
+        toast.error(i18n.t('common.sessionExpired'))
         setTimeout(() => { window.location.assign(target) }, 1500)
       }
     }

@@ -1,6 +1,7 @@
 import { createContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import axios from 'axios'
+import i18n from '../i18n'
 
 export const AppContext = createContext()
 
@@ -10,7 +11,9 @@ const AppContextProvider = (props) => {
     const currency = import.meta.env.VITE_CURRENCY || 'EGP'
     const backendUrl = import.meta.env.VITE_BACKEND_URL
 
-    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    // Month names come from the active i18n language; components re-render on language change
+    const monthKeys = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    const months = monthKeys.map((m) => i18n.t('months.' + m))
 
     // Function to format the date eg. ( 20_01_2000 => 20 Jan 2000 )
     const slotDateFormat = (slotDate) => {

@@ -4,9 +4,11 @@ import { DoctorContext } from '../../context/DoctorContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { FiArrowRight, FiRefreshCw, FiUser, FiPhone, FiMapPin, FiCalendar, FiAlertCircle, FiCheckCircle } from 'react-icons/fi'
+import { useTranslation } from 'react-i18next'
 
 const DoctorOpenVisits = () => {
     const { dToken, backendUrl } = useContext(DoctorContext)
+    const { t, i18n } = useTranslation()
     const navigate = useNavigate()
 
     const [visits, setVisits] = useState([])
@@ -45,9 +47,9 @@ const DoctorOpenVisits = () => {
     }, [dToken])
 
     const formatDate = (dateStr) => {
-        if (!dateStr) return 'N/A'
+        if (!dateStr) return t('common.na')
         const d = new Date(dateStr)
-        return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+        return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString(i18n.language, { year: 'numeric', month: 'short', day: 'numeric' })
     }
 
     return (
@@ -55,12 +57,12 @@ const DoctorOpenVisits = () => {
             {/* Header */}
             <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
                 <div>
-                    <h1 className='text-2xl font-bold text-gray-800'>Active Open Visits</h1>
-                    <p className='text-xs text-gray-500 mt-0.5'>Patients checked-in at reception and waiting for clinical examination</p>
+                    <h1 className='text-2xl font-bold text-gray-800'>{t('openVisits.heading')}</h1>
+                    <p className='text-xs text-gray-500 mt-0.5'>{t('openVisits.subheading')}</p>
                 </div>
                 <div className='flex items-center gap-3'>
                     <span className='px-3 py-1 bg-blue-50 text-primary border border-blue-200 rounded-full text-xs font-semibold'>
-                        {visits.length} Waiting
+                        {t('openVisits.waiting', { count: visits.length })}
                     </span>
                     <button
                         onClick={fetchOpenVisits}
@@ -68,23 +70,23 @@ const DoctorOpenVisits = () => {
                         className='text-xs px-3.5 py-1.5 border border-gray-300 rounded-lg text-gray-600 hover:bg-white hover:text-gray-900 transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs'
                     >
                         <FiRefreshCw className={`text-xs ${loading ? 'animate-spin' : ''}`} />
-                        <span>Refresh</span>
+                        <span>{t('openVisits.refresh')}</span>
                     </button>
                 </div>
             </div>
 
             {loading ? (
                 <div className='py-16 text-center text-gray-400 text-sm'>
-                    Loading open visits...
+                    {t('openVisits.loading')}
                 </div>
             ) : visits.length === 0 ? (
                 <div className='bg-white border border-gray-200 rounded-xl p-12 text-center space-y-3 shadow-sm'>
                     <div className='w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto text-2xl border border-emerald-100'>
                         <FiCheckCircle />
                     </div>
-                    <p className='text-base font-semibold text-gray-800'>No open visits waiting</p>
+                    <p className='text-base font-semibold text-gray-800'>{t('openVisits.none')}</p>
                     <p className='text-xs text-gray-400 max-w-sm mx-auto'>
-                        All checked-in patients have been examined, or no new patients have checked in yet.
+                        {t('openVisits.noneHint')}
                     </p>
                 </div>
             ) : (
@@ -98,7 +100,7 @@ const DoctorOpenVisits = () => {
                                 {/* Top Row: Visit No & Date */}
                                 <div className='flex items-center justify-between border-b pb-3'>
                                     <span className='text-xs font-bold text-primary px-3 py-0.5 bg-blue-50 border border-blue-200 rounded-full'>
-                                        {visit.visitNo || 'Visit'}
+                                        {visit.visitNo || t('openVisits.visitFallback')}
                                     </span>
                                     <span className='text-xs text-gray-500 flex items-center gap-1.5'>
                                         <FiCalendar className='text-gray-400' />
@@ -109,13 +111,13 @@ const DoctorOpenVisits = () => {
                                 {/* Patient Demographics */}
                                 <div>
                                     <p className='text-lg font-bold text-gray-800'>
-                                        {visit.patientId?.name || 'Unknown Patient'}
+                                        {visit.patientId?.name || t('openVisits.unknownPatient')}
                                     </p>
                                     <div className='grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-600 mt-2.5'>
                                         {visit.patientId?.patientId && (
                                             <p className='flex items-center gap-1.5'>
                                                 <FiUser className='text-gray-400 shrink-0' />
-                                                <span>ID: <strong className='text-gray-700'>{visit.patientId.patientId}</strong></span>
+                                                <span>{t('openVisits.id')} <strong className='text-gray-700'>{visit.patientId.patientId}</strong></span>
                                             </p>
                                         )}
                                         {visit.patientId?.phone && (
@@ -126,7 +128,7 @@ const DoctorOpenVisits = () => {
                                         )}
                                         <p className='flex items-center gap-1.5 sm:col-span-2'>
                                             <FiMapPin className='text-gray-400 shrink-0' />
-                                            <span>Branch: <strong className='text-gray-700'>{visit.branchId?.name || 'Clinic Branch'}</strong></span>
+                                            <span>{t('openVisits.branch')} <strong className='text-gray-700'>{visit.branchId?.name || t('requests.clinicBranch')}</strong></span>
                                         </p>
                                     </div>
                                 </div>
@@ -136,7 +138,7 @@ const DoctorOpenVisits = () => {
                                     <div className='p-3 bg-amber-50/70 border border-amber-200 rounded-lg text-xs text-amber-900 flex items-start gap-2'>
                                         <FiAlertCircle className='text-amber-600 shrink-0 mt-0.5' />
                                         <div>
-                                            <p className='font-semibold'>Chief Complaint:</p>
+                                            <p className='font-semibold'>{t('openVisits.chiefComplaint')}</p>
                                             <p className='mt-0.5 text-amber-800'>{visit.chiefComplaint}</p>
                                         </div>
                                     </div>
@@ -148,7 +150,7 @@ const DoctorOpenVisits = () => {
                                 onClick={() => navigate(`/doctor-visit/${visit._id}`)}
                                 className='w-full bg-primary text-white py-2.5 rounded-lg text-xs font-semibold hover:bg-primary/90 transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm'
                             >
-                                <span>Open Visit</span>
+                                <span>{t('openVisits.openVisit')}</span>
                                 <FiArrowRight className='text-sm' />
                             </button>
                         </div>

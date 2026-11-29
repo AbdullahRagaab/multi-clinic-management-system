@@ -4,9 +4,11 @@ import { AppContext } from '../context/AppContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { FiPlus } from 'react-icons/fi'
+import { useTranslation } from 'react-i18next'
 
 const MyAppointmentRequests = () => {
     const { backendUrl, token } = useContext(AppContext)
+    const { t, i18n } = useTranslation()
     const navigate = useNavigate()
 
     const [requests, setRequests] = useState([])
@@ -15,7 +17,7 @@ const MyAppointmentRequests = () => {
     const fetchMyRequests = async () => {
         const authToken = localStorage.getItem('token') || token
         if (!authToken) {
-            toast.error('Please login to view appointment requests')
+            toast.error(t('requests.loginToView'))
             return navigate('/login')
         }
 
@@ -50,20 +52,20 @@ const MyAppointmentRequests = () => {
             case 'approved':
                 return (
                     <span className='px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800 border border-green-300'>
-                        Approved
+                        {t('status.approved')}
                     </span>
                 )
             case 'rejected':
                 return (
                     <span className='px-3 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800 border border-red-300'>
-                        Rejected
+                        {t('status.rejected')}
                     </span>
                 )
             case 'pending':
             default:
                 return (
                     <span className='px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800 border border-yellow-300'>
-                        Pending
+                        {t('status.pending')}
                     </span>
                 )
         }
@@ -72,33 +74,33 @@ const MyAppointmentRequests = () => {
     const formatDate = (dateStr) => {
         if (!dateStr) return ''
         const d = new Date(dateStr)
-        return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+        return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString(i18n.language, { year: 'numeric', month: 'short', day: 'numeric' })
     }
 
     return (
         <div>
             <div className='flex items-center justify-between pb-3 mt-12 border-b'>
-                <p className='text-lg font-medium text-gray-600'>My Appointment Requests</p>
+                <p className='text-lg font-medium text-gray-600'>{t('requests.heading')}</p>
                 <button
                     onClick={() => navigate('/book-appointment-request')}
                     className='bg-primary text-white text-xs px-4 py-2 rounded-full hover:bg-primary/90 transition-all cursor-pointer flex items-center gap-1.5'
                 >
                     <FiPlus className='text-sm' />
-                    <span>New Request</span>
+                    <span>{t('requests.new')}</span>
                 </button>
             </div>
 
             {loading ? (
-                <p className='py-8 text-center text-gray-500 text-sm'>Loading your requests...</p>
+                <p className='py-8 text-center text-gray-500 text-sm'>{t('requests.loading')}</p>
             ) : requests.length === 0 ? (
                 <div className='flex flex-col items-center justify-center py-12 gap-3 text-center'>
-                    <p className='text-gray-500 font-medium'>No appointment requests found.</p>
-                    <p className='text-xs text-gray-400 max-w-sm'>You haven't submitted any appointment requests yet. Click below to request one.</p>
+                    <p className='text-gray-500 font-medium'>{t('requests.none')}</p>
+                    <p className='text-xs text-gray-400 max-w-sm'>{t('requests.noneHint')}</p>
                     <button
                         onClick={() => navigate('/book-appointment-request')}
                         className='bg-primary text-white text-sm px-6 py-2 rounded-full mt-2 hover:bg-primary/90 transition-all cursor-pointer'
                     >
-                        Request Appointment
+                        {t('common.requestAppointment')}
                     </button>
                 </div>
             ) : (
@@ -108,7 +110,7 @@ const MyAppointmentRequests = () => {
                             <div className='flex-1 text-sm text-[#5E5E5E] space-y-1'>
                                 <div className='flex items-center gap-3'>
                                     <p className='text-[#262626] text-base font-semibold'>
-                                        {item.branchId?.name || 'Clinic Branch'}
+                                        {item.branchId?.name || t('requests.clinicBranch')}
                                     </p>
                                     {getStatusBadge(item.status)}
                                 </div>
@@ -120,22 +122,22 @@ const MyAppointmentRequests = () => {
                                     </p>
                                 )}
                                 <p className='mt-1'>
-                                    <span className='font-medium text-[#3C3C3C]'>Preferred Date & Time:</span>{' '}
+                                    <span className='font-medium text-[#3C3C3C]'>{t('requests.preferredDateTime')}</span>{' '}
                                     {formatDate(item.preferredDate)} | {item.preferredTime}
                                 </p>
                                 {item.reason && (
                                     <p className='text-xs text-gray-500'>
-                                        <span className='font-medium text-gray-600'>Reason:</span> {item.reason}
+                                        <span className='font-medium text-gray-600'>{t('requests.reason')}</span> {item.reason}
                                     </p>
                                 )}
                                 {item.status === 'rejected' && item.rejectionReason && (
                                     <div className='mt-2 p-2.5 bg-red-50 border border-red-200 rounded text-xs text-red-700'>
-                                        <span className='font-semibold'>Rejection Reason:</span> {item.rejectionReason}
+                                        <span className='font-semibold'>{t('requests.rejectionReason')}</span> {item.rejectionReason}
                                     </div>
                                 )}
                             </div>
                             <div className='text-xs text-gray-400 self-start sm:self-center'>
-                                Submitted: {formatDate(item.createdAt)}
+                                {t('requests.submitted')} {formatDate(item.createdAt)}
                             </div>
                         </div>
                     ))}
