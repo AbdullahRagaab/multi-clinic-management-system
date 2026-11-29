@@ -5,6 +5,7 @@ import ar from './i18n/ar.json'
 import fr from './i18n/fr.json'
 import de from './i18n/de.json'
 import it from './i18n/it.json'
+import es from './i18n/es.json'
 
 export const LANGUAGES = [
   { code: 'en', label: 'English' },
@@ -12,6 +13,7 @@ export const LANGUAGES = [
   { code: 'fr', label: 'Français' },
   { code: 'de', label: 'Deutsch' },
   { code: 'it', label: 'Italiano' },
+  { code: 'es', label: 'Español' },
 ]
 
 const stored = localStorage.getItem('lang')
@@ -29,6 +31,7 @@ i18n.use(initReactI18next).init({
     fr: { translation: fr },
     de: { translation: de },
     it: { translation: it },
+    es: { translation: es },
   },
   lng: initial,
   fallbackLng: 'en',
