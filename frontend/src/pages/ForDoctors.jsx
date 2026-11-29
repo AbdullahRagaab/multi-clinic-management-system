@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 
 // Public sales page for doctors and clinic owners: /for-doctors
 // Arabic when the site language is Arabic, English otherwise.
-// NOTE: prices are the owner's introductory offer; confirm before publishing.
 const ForDoctors = () => {
     const { i18n } = useTranslation()
     const ar = i18n.language === 'ar'
@@ -22,16 +21,9 @@ const ForDoctors = () => {
             ['٦ لغات', 'عربي وإنجليزي وفرنسي وألماني وإيطالي وإسباني، من غير أي إعداد.'],
             ['بدون تطبيقات', 'شغال من المتصفح على الموبايل والكمبيوتر.'],
         ],
-        pricingH: 'الأسعار',
-        pricingNote: 'أسعار افتتاحية، قابلة للتعديل',
-        plans: [
-            { name: 'عيادة واحدة', price: '٢٥٠', unit: 'جنيه / شهر', pts: ['دكتور واحد', 'حجوزات ومرضى بلا حدود', 'بوابة الاستقبال'] },
-            { name: 'عيادة + استقبال', price: '٥٠٠', unit: 'جنيه / شهر', pts: ['حتى ٣ دكاترة', 'حسابات استقبال', 'روشتات ومتابعات'], hot: true },
-            { name: 'سلسلة عيادات', price: '١٢٠٠', unit: 'جنيه / شهر', pts: ['فروع متعددة', 'دكاترة بلا حدود', 'لوحة تحكم كاملة'] },
-        ],
         contactH: 'جاهز تبدأ؟',
         contactP: 'كلمنا وهنجهزلك نسخة تجريبية على بيانات عيادتك.',
-        email: 'إيميل',
+        contactBtn: 'تواصل معنا',
     } : {
         dir: 'ltr',
         badge: 'For doctors and clinic owners',
@@ -46,16 +38,9 @@ const ForDoctors = () => {
             ['6 languages', 'Arabic, English, French, German, Italian and Spanish out of the box.'],
             ['No apps to install', 'Runs in the browser on phone and desktop.'],
         ],
-        pricingH: 'Pricing',
-        pricingNote: 'Introductory pricing, subject to change',
-        plans: [
-            { name: 'Single clinic', price: '250', unit: 'EGP / month', pts: ['1 doctor', 'Unlimited bookings and patients', 'Reception portal'] },
-            { name: 'Clinic + reception', price: '500', unit: 'EGP / month', pts: ['Up to 3 doctors', 'Receptionist accounts', 'Prescriptions and follow-ups'], hot: true },
-            { name: 'Clinic chain', price: '1200', unit: 'EGP / month', pts: ['Multiple branches', 'Unlimited doctors', 'Full admin dashboard'] },
-        ],
         contactH: 'Ready to start?',
         contactP: 'Message us and we will set up a trial with your clinic data.',
-        email: 'Email',
+        contactBtn: 'Contact us',
     }
 
     return (
@@ -76,27 +61,11 @@ const ForDoctors = () => {
                 ))}
             </div>
 
-            <div className='mt-16 text-center'>
-                <h2 className='text-3xl font-medium text-[#262626]'>{t.pricingH}</h2>
-                <p className='text-sm text-gray-400 mt-2'>{t.pricingNote}</p>
-            </div>
-            <div className='grid sm:grid-cols-3 gap-6 mt-8 max-w-4xl mx-auto'>
-                {t.plans.map((pl) => (
-                    <div key={pl.name} className={`rounded-2xl p-6 border ${pl.hot ? 'border-primary shadow-lg scale-105' : 'border-gray-200'} bg-white text-center`}>
-                        <p className='font-semibold text-lg'>{pl.name}</p>
-                        <p className='mt-4'><span className='text-4xl font-bold text-primary'>{pl.price}</span> <span className='text-sm text-gray-500'>{pl.unit}</span></p>
-                        <ul className='text-sm text-gray-600 mt-5 space-y-2'>
-                            {pl.pts.map((pt) => <li key={pt}>{pt}</li>)}
-                        </ul>
-                    </div>
-                ))}
-            </div>
-
             <div id='contact' className='mt-16 bg-[#F5F7FF] rounded-2xl p-10 text-center'>
                 <h2 className='text-2xl font-medium text-[#262626]'>{t.contactH}</h2>
                 <p className='text-sm text-gray-500 mt-3'>{t.contactP}</p>
                 <a href='mailto:abdullahragab460@gmail.com' className='inline-block bg-primary text-white px-8 py-3 rounded-full mt-6 text-sm font-medium'>
-                    {t.email}: abdullahragab460@gmail.com
+                    {t.contactBtn}
                 </a>
             </div>
         </div>
