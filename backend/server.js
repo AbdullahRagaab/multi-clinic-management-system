@@ -12,6 +12,7 @@ import appointmentRequestRouter from "./routes/appointmentRequestRoute.js"
 import visitRouter from "./routes/visitRoute.js"
 import patientMedicalProfileRouter from "./routes/patientMedicalProfileRoute.js"
 import branchRouter from "./routes/branchRoute.js"
+import settingsRouter from "./routes/settingsRoute.js"
 import { buildCorsOptions, getAllowedOrigins } from "./config/cors.js"
 import { notFound, errorHandler } from "./middleware/errorHandler.js"
 
@@ -39,6 +40,7 @@ app.use("/api/appointment-request", appointmentRequestRouter)
 app.use("/api/visit", visitRouter)
 app.use("/api/medical-profile", patientMedicalProfileRouter)
 app.use("/api/branch", branchRouter)
+app.use("/api/settings", settingsRouter)
 
 app.get("/", (req, res) => {
   res.send("API Working")

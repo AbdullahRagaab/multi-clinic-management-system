@@ -2,7 +2,7 @@ import React, { useContext } from 'react'
 import { NavLink } from 'react-router-dom'
 import { DoctorContext } from '../../context/DoctorContext'
 import { AdminContext } from '../../context/AdminContext'
-import { FiGrid, FiCalendar, FiActivity, FiUser, FiUserPlus, FiUsers } from 'react-icons/fi'
+import { FiGrid, FiCalendar, FiActivity, FiUser, FiUserPlus, FiUsers, FiSettings } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
 
 const Sidebar = () => {
@@ -36,6 +36,10 @@ const Sidebar = () => {
                     <NavLink to='/add-receptionist' className={navItemClass}>
                         <FiUserPlus className='text-lg shrink-0' />
                         <p className='hidden md:block'>{t('sidebar.addReceptionist')}</p>
+                    </NavLink>
+                    <NavLink to='/settings' className={navItemClass}>
+                        <FiSettings className='text-lg shrink-0' />
+                        <p className='hidden md:block'>{t('sidebar.settings')}</p>
                     </NavLink>
                     <NavLink to='/doctor-list' className={navItemClass}>
                         <FiUsers className='text-lg shrink-0' />
