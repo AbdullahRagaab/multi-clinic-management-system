@@ -727,5 +727,12 @@
       "pediatric": "Kinderärztliches Rezept",
       "dermatology": "Dermatologisches Rezept"
     }
+  },
+  "crop": {
+    "title": "Foto anpassen",
+    "hint": "Ziehen, um das Foto zu verschieben, mit dem Regler zoomen. Der Kreis zeigt den sichtbaren Bereich.",
+    "zoom": "Zoom",
+    "apply": "Foto verwenden",
+    "cancel": "Abbrechen"
   }
 }

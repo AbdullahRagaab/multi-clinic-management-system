@@ -727,5 +727,12 @@
       "pediatric": "Pediatric Prescription",
       "dermatology": "Dermatology Prescription"
     }
+  },
+  "crop": {
+    "title": "Adjust photo",
+    "hint": "Drag to move the photo, use the slider to zoom. The circle shows what will be visible.",
+    "zoom": "Zoom",
+    "apply": "Use photo",
+    "cancel": "Cancel"
   }
 }

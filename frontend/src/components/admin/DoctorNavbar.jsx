@@ -48,7 +48,7 @@ const DoctorNavbar = () => {
                         <img
                             src={profileData.image}
                             alt={profileData.name || 'Doctor'}
-                            className='w-8 h-8 rounded-full object-cover border border-primary/20 shrink-0 shadow-xs'
+                            className='w-8 h-8 rounded-full object-cover object-top border border-primary/20 shrink-0 shadow-xs'
                         />
                     ) : (
                         <div className='w-8 h-8 rounded-full bg-blue-50 text-primary flex items-center justify-center border border-blue-200 font-semibold text-xs shadow-xs shrink-0'>
