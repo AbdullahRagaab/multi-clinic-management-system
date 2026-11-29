@@ -109,11 +109,21 @@ const DoctorProfile = () => {
                 {/* Left Column: Avatar & Summary Card */}
                 <div className='bg-white border border-[#C9D8FF] rounded-xl p-6 shadow-sm flex flex-col items-center text-center space-y-4'>
                     <div className='relative'>
-                        <img
-                            className='w-36 h-36 rounded-full object-cover border-4 border-primary/10 shadow-sm bg-[#EAEFFF]'
-                            src={profileData.image}
-                            alt={profileData.name}
-                        />
+                        {profileData.image ? (
+                            <img
+                                className='w-36 h-36 rounded-full object-cover border-4 border-primary/10 shadow-sm bg-[#EAEFFF]'
+                                src={profileData.image}
+                                alt={profileData.name}
+                            />
+                        ) : (
+                            // no photo: show the doctor's initial, centered in the circle
+                            <div
+                                aria-label={profileData.name}
+                                className='w-36 h-36 rounded-full border-4 border-primary/10 shadow-sm bg-[#EAEFFF] flex items-center justify-center text-5xl font-semibold text-primary select-none'
+                            >
+                                {(profileData.name || '?').trim().charAt(0).toUpperCase()}
+                            </div>
+                        )}
                     </div>
 
                     <div>
