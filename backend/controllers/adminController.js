@@ -1,3 +1,4 @@
+import { cleanPaymentMethods } from '../utils/paymentMethods.js'
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import appointmentModel from "../models/appointmentModel.js";
@@ -148,6 +149,23 @@ const addDoctor = async (req, res) => {
 }
 
 // API to get all doctors list for admin panel
+// admin: set a doctor's payout numbers (empty list = use the clinic default)
+const setDoctorPaymentMethods = async (req, res) => {
+    try {
+        const { docId, paymentMethods } = req.body
+        const clean = cleanPaymentMethods(paymentMethods)
+        if (typeof docId !== 'string' || !/^[0-9a-fA-F]{24}$/.test(docId) || !clean) {
+            return res.json({ success: false, message: 'Invalid payment methods' })
+        }
+        const doc = await doctorModel.findByIdAndUpdate(docId, { paymentMethods: clean }, { new: true })
+        if (!doc) return res.json({ success: false, message: 'Doctor not found' })
+        res.json({ success: true, paymentMethods: doc.paymentMethods })
+    } catch (error) {
+        console.log(error)
+        return sendError(res, error);
+    }
+}
+
 const allDoctors = async (req, res) => {
     try {
 
@@ -189,5 +207,6 @@ export {
     appointmentCancel,
     addDoctor,
     allDoctors,
+    setDoctorPaymentMethods,
     adminDashboard
 }

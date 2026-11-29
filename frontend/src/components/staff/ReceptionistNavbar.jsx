@@ -1,7 +1,7 @@
 import React from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { assets } from '../../assets/assets'
-import { FiLogOut, FiClock, FiCheckCircle } from 'react-icons/fi'
+import { FiLogOut, FiClock, FiCheckCircle, FiCreditCard } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from '../LanguageSwitcher'
 
@@ -21,6 +21,7 @@ const ReceptionistNavbar = () => {
     }
 
     const isPending = location.pathname === '/staff/dashboard'
+    const isPayments = location.pathname === '/staff/payments'
     const isConfirmed = location.pathname === '/staff/confirmed-appointments'
 
     return (
@@ -65,6 +66,19 @@ const ReceptionistNavbar = () => {
                     <FiCheckCircle className='text-xs shrink-0' />
                     <span className='hidden md:inline'>{t('staff.confirmedAppointments')}</span>
                     <span className='md:hidden text-[11px]'>{t('staff.confirmedShort')}</span>
+                </button>
+                <button
+                    onClick={() => navigate('/staff/payments')}
+                    className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
+                        isPayments
+                            ? 'bg-white text-primary shadow-xs font-semibold'
+                            : 'text-gray-600 hover:text-gray-900 hover:bg-white/60'
+                    }`}
+                    title={t('payments.tab')}
+                >
+                    <FiCreditCard className='text-xs shrink-0' />
+                    <span className='hidden md:inline'>{t('payments.tab')}</span>
+                    <span className='md:hidden text-[11px]'>{t('payments.tabShort')}</span>
                 </button>
             </nav>
 

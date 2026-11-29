@@ -5,6 +5,7 @@ import { toast } from 'react-toastify'
 import axios from 'axios'
 import { FiEdit2, FiCheck, FiX, FiMail, FiLock, FiDollarSign, FiMapPin, FiInfo } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
+import PaymentHandlesEditor, { toHandleMap, fromHandleMap } from '../../components/PaymentHandlesEditor'
 import { toastApiError, translateApiMessage } from '../../utils/apiError'
 
 const DoctorProfile = () => {
@@ -13,6 +14,9 @@ const DoctorProfile = () => {
     const [isEdit, setIsEdit] = useState(false)
     const [password, setPassword] = useState('')
     const { t } = useTranslation()
+
+    const [payHandles, setPayHandles] = useState({})
+    useEffect(() => { setPayHandles(toHandleMap(profileData && profileData.paymentMethods)) }, [profileData && profileData.paymentMethods, isEdit])
 
     const updateProfile = async () => {
         const token = dToken || localStorage.getItem('dToken')
@@ -24,6 +28,7 @@ const DoctorProfile = () => {
                 fees: profileData.fees,
                 currency: profileData.currency || 'EGP',
                 about: profileData.about,
+                paymentMethods: fromHandleMap(payHandles),
                 available: profileData.available,
             }
 
@@ -222,6 +227,15 @@ const DoctorProfile = () => {
                                 )}
                             </div>
                         </div>
+                    </div>
+
+                    {/* Payment apps */}
+                    <div className='space-y-4'>
+                        <p className='text-xs font-bold text-gray-400 uppercase tracking-wider border-b pb-2 flex items-center gap-1.5'>
+                            <FiDollarSign /> {t('payments.myTitle')}
+                        </p>
+                        <p className='text-xs text-gray-400'>{t('payments.myHint')}</p>
+                        <PaymentHandlesEditor value={payHandles} onChange={setPayHandles} disabled={!isEdit} />
                     </div>
 
                     {/* Contact & Security */}
