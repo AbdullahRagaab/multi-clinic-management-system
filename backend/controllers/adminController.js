@@ -7,6 +7,7 @@ import validator from "validator";
 import { v2 as cloudinary } from "cloudinary";
 import userModel from "../models/userModel.js";
 import { sendError } from '../utils/httpError.js'
+import { getClinicCurrency } from '../utils/clinicSettings.js'
 
 // API for admin login
 const loginAdmin = async (req, res) => {
@@ -75,7 +76,7 @@ const addDoctor = async (req, res) => {
 
     try {
 
-        const { name, email, password, speciality, degree, experience, about, fees, address } = req.body
+        const { name, email, password, speciality, degree, experience, about, fees, address, currency } = req.body
         const imageFile = req.file
 
         // checking for all data to add doctor
@@ -111,6 +112,16 @@ const addDoctor = async (req, res) => {
             imageUrl = imageUpload.secure_url
         }
 
+        // optional per-doctor currency; defaults to the clinic-wide setting so a clinic
+        // in another country only changes one setting before adding its doctors
+        let doctorCurrency = await getClinicCurrency()
+        if (currency !== undefined) {
+            if (typeof currency !== "string" || currency.trim().length === 0 || currency.trim().length > 12) {
+                return res.json({ success: false, message: "Invalid currency" })
+            }
+            doctorCurrency = currency.trim()
+        }
+
         const doctorData = {
             name,
             email,
@@ -121,6 +132,7 @@ const addDoctor = async (req, res) => {
             experience,
             about,
             fees,
+            currency: doctorCurrency,
             address: parsedAddress,
             date: Date.now()
         }

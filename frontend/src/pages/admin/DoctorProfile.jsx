@@ -9,7 +9,7 @@ import { toastApiError, translateApiMessage } from '../../utils/apiError'
 
 const DoctorProfile = () => {
     const { dToken, profileData, setProfileData, getProfileData } = useContext(DoctorContext)
-    const { currency, backendUrl } = useContext(AppContext)
+    const { backendUrl } = useContext(AppContext)
     const [isEdit, setIsEdit] = useState(false)
     const [password, setPassword] = useState('')
     const { t } = useTranslation()
@@ -22,6 +22,7 @@ const DoctorProfile = () => {
                 email: profileData.email,
                 address: profileData.address,
                 fees: profileData.fees,
+                currency: profileData.currency || 'EGP',
                 about: profileData.about,
                 available: profileData.available,
             }
@@ -189,7 +190,24 @@ const DoctorProfile = () => {
                                     />
                                 ) : (
                                     <p className='text-sm font-semibold text-gray-800 py-1.5'>
-                                        {currency} {profileData.fees}
+                                        {profileData.currency || 'EGP'} {profileData.fees}
+                                    </p>
+                                )}
+                            </div>
+
+                            <div>
+                                <label className='block text-xs font-medium text-gray-600 mb-1'>{t('settings.currencyLabel')}</label>
+                                {isEdit ? (
+                                    <input
+                                        type='text'
+                                        maxLength={12}
+                                        className='w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-primary'
+                                        value={profileData.currency || 'EGP'}
+                                        onChange={(e) => setProfileData((prev) => ({ ...prev, currency: e.target.value }))}
+                                    />
+                                ) : (
+                                    <p className='text-sm font-semibold text-gray-800 py-1.5'>
+                                        {profileData.currency || 'EGP'}
                                     </p>
                                 )}
                             </div>
