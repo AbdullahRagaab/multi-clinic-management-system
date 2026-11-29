@@ -1,3 +1,4 @@
+import { cleanPaymentMethods } from '../utils/paymentMethods.js'
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import doctorModel from "../models/doctorModel.js";
@@ -93,7 +94,7 @@ const appointmentComplete = async (req, res) => {
 const doctorList = async (req, res) => {
     try {
 
-        const doctors = await doctorModel.find({}).select(['-password', '-email'])
+        const doctors = await doctorModel.find({}).select(['-password', '-email', '-paymentMethods'])
         res.json({ success: true, doctors })
 
     } catch (error) {
@@ -138,7 +139,7 @@ const doctorProfile = async (req, res) => {
 const updateDoctorProfile = async (req, res) => {
     try {
         const docId = req.user?.id || req.body?.docId;
-        const { name, email, password, fees, address, available, about, phone, image, currency } = req.body;
+        const { name, email, password, fees, address, available, about, phone, image, currency, paymentMethods } = req.body;
 
         const updateData = {};
         if (fees !== undefined) updateData.fees = fees;
@@ -147,6 +148,11 @@ const updateDoctorProfile = async (req, res) => {
                 return res.json({ success: false, message: "Invalid currency" });
             }
             updateData.currency = currency.trim();
+        }
+        if (paymentMethods !== undefined) {
+            const clean = cleanPaymentMethods(paymentMethods);
+            if (!clean) return res.json({ success: false, message: "Invalid payment methods" });
+            updateData.paymentMethods = clean;
         }
         if (address !== undefined) updateData.address = address;
         if (available !== undefined) updateData.available = available;
