@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { useTranslation } from 'react-i18next'
+import { toastApiError, translateApiMessage } from '../../utils/apiError'
 
 const StaffLogin = () => {
     const navigate = useNavigate()
@@ -34,7 +35,7 @@ const StaffLogin = () => {
                 toast.success(t('staffLogin.welcome', { name: data.name }))
                 navigate('/staff/dashboard')
             } else {
-                toast.error(data.message || t('staffLogin.failed'))
+                toast.error(data.message ? translateApiMessage(data.message) : t('staffLogin.failed'))
             }
         } catch (error) {
             console.log(error)
