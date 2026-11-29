@@ -3,6 +3,7 @@ import React, { useContext, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AppContext } from '../context/AppContext';
 import { toast } from 'react-toastify';
+import { toastApiError, translateApiMessage } from '../utils/apiError'
 
 const Verify = () => {
 
@@ -25,13 +26,13 @@ const Verify = () => {
             if (data.success) {
                 toast.success(data.message)
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
 
             navigate("/my-appointments")
 
         } catch (error) {
-            toast.error(error.message)
+            toastApiError(error)
             console.log(error)
         }
 

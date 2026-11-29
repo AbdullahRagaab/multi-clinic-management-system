@@ -5,6 +5,7 @@ import axios from 'axios'
 import { toast } from 'react-toastify'
 import { assets } from '../assets/assets'
 import { useTranslation } from 'react-i18next'
+import { toastApiError, translateApiMessage } from '../utils/apiError'
 
 const MyProfile = () => {
 
@@ -39,12 +40,12 @@ const MyProfile = () => {
                 setIsEdit(false)
                 setImage(false)
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
 
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
 
     }
