@@ -8,6 +8,7 @@ import { v2 as cloudinary } from 'cloudinary'
 import stripe from "stripe";
 import razorpay from 'razorpay';
 import { sendError } from '../utils/httpError.js'
+import { getClinicCurrency } from '../utils/clinicSettings.js'
 
 // Gateway Initialize
 const stripeInstance = new stripe(process.env.STRIPE_SECRET_KEY)
@@ -172,6 +173,10 @@ const bookAppointment = async (req, res) => {
         const docInfo = docData.toObject()
         delete docInfo.slots_booked
 
+        // freeze the clinic's currency on the booking, so a later currency change
+        // never re-labels what this appointment was actually priced in
+        const bookedCurrency = await getClinicCurrency()
+
         try {
             const newAppointment = new appointmentModel({
                 userId,
@@ -179,6 +184,7 @@ const bookAppointment = async (req, res) => {
                 userData,
                 docData: docInfo,
                 amount: docData.fees,
+                currency: bookedCurrency,
                 slotTime,
                 slotDate,
                 date: Date.now()

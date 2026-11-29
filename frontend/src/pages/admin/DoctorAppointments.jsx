@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next'
 const DoctorAppointments = () => {
     const { dToken, appointments, getAppointments, cancelAppointment, completeAppointment } = useContext(DoctorContext)
     const { t } = useTranslation()
-    const { slotDateFormat, calculateAge, currency } = useContext(AppContext)
+    const { slotDateFormat, calculateAge } = useContext(AppContext)
 
     useEffect(() => {
         if (dToken) {
@@ -96,9 +96,9 @@ const DoctorAppointments = () => {
                                     <p className='text-gray-500 mt-0.5'>{item.slotTime}</p>
                                 </div>
 
-                                {/* Fees */}
+                                {/* Fees - currency frozen on the record at booking time; old records fall back to EGP */}
                                 <p className='text-xs font-semibold text-gray-800'>
-                                    {currency}{item.amount}
+                                    {item.currency || 'EGP'}{item.amount}
                                 </p>
 
                                 {/* Action */}
