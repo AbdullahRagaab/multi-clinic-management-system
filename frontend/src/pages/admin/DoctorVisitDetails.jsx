@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { DoctorContext } from '../../context/DoctorContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
-import { FiPlus, FiX, FiArrowLeft, FiEye, FiCalendar, FiCheckCircle, FiUser, FiPhone, FiMapPin } from 'react-icons/fi'
+import { FiPlus, FiX, FiArrowLeft, FiEye, FiCalendar, FiCheckCircle, FiUser, FiPhone, FiMapPin, FiPrinter } from 'react-icons/fi'
 import { TbEyeglass } from 'react-icons/tb'
 import { useTranslation } from 'react-i18next'
 import { toastApiError, translateApiMessage } from '../../utils/apiError'
@@ -65,6 +65,7 @@ const DoctorVisitDetails = () => {
     // Submitting states
     const [submittingExam, setSubmittingExam] = useState(false)
     const [submittingRx, setSubmittingRx] = useState(false)
+    const [savedRx, setSavedRx] = useState([])
     const [submittingFollowUp, setSubmittingFollowUp] = useState(false)
     const [submittingClose, setSubmittingClose] = useState(false)
 
@@ -73,6 +74,17 @@ const DoctorVisitDetails = () => {
         return {
             dToken: token,
             Authorization: `Bearer ${token}`,
+        }
+    }
+
+    const fetchSavedRx = async () => {
+        try {
+            const { data } = await axios.get(backendUrl + `/api/visit/${visitId}/prescriptions`, {
+                headers: getAuthHeaders(),
+            })
+            if (data.success) setSavedRx(data.prescriptions || [])
+        } catch (error) {
+            console.log(error)
         }
     }
 
@@ -85,6 +97,7 @@ const DoctorVisitDetails = () => {
 
             if (data.success) {
                 setVisitData(data.visit)
+                fetchSavedRx()
                 if (data.visit.diagnosisSummary) setDiagnosisSummary(data.visit.diagnosisSummary)
                 if (data.visit.doctorNotes) setDoctorNotes(data.visit.doctorNotes)
 
@@ -178,6 +191,7 @@ const DoctorVisitDetails = () => {
 
             if (data.success) {
                 toast.success(t('visit.rxSaved'))
+                fetchSavedRx()
             } else {
                 toast.error(translateApiMessage(data.message))
             }
@@ -509,6 +523,7 @@ const DoctorVisitDetails = () => {
 
             {/* Tab 2: Prescription */}
             {activeTab === 'prescription' && (
+                <>
                 <form onSubmit={handleSavePrescription} className='bg-white border border-t-0 border-gray-200 rounded-b-xl p-6 sm:p-8 shadow-sm space-y-6'>
                     <p className='text-base font-semibold text-gray-800 border-b pb-2'>{t('visit.rxDetails')}</p>
 
@@ -649,6 +664,30 @@ const DoctorVisitDetails = () => {
                         {submittingRx ? t('visit.savingRx') : t('visit.saveRx')}
                     </button>
                 </form>
+
+                <div className='bg-white border border-t-0 border-gray-200 rounded-b-xl p-6 sm:p-8 shadow-sm space-y-3 text-xs'>
+                    <p className='text-base font-semibold text-gray-800 border-b pb-2'>{t('rx.savedRx')}</p>
+                    {savedRx.length === 0 ? (
+                        <p className='text-gray-500'>{t('rx.noSavedRx')}</p>
+                    ) : (
+                        savedRx.map((rx, i) => (
+                            <div key={rx._id} className='flex items-center justify-between bg-gray-50 border rounded-lg p-3'>
+                                <div className='text-gray-700'>
+                                    <p className='font-semibold'>#{savedRx.length - i} - {(rx.medications || []).map((m) => m.name).filter(Boolean).join(', ') || '-'}</p>
+                                    <p className='text-gray-500'>{new Date(rx.prescriptionDate || rx.createdAt).toLocaleDateString(i18n.language, { year: 'numeric', month: 'short', day: 'numeric' })}</p>
+                                </div>
+                                <button
+                                    type='button'
+                                    onClick={() => window.open(`/prescription/${rx._id}`, '_blank')}
+                                    className='inline-flex items-center gap-1.5 text-xs font-medium text-white bg-primary px-3 py-1.5 rounded-md cursor-pointer'
+                                >
+                                    <FiPrinter /> {t('rx.print')}
+                                </button>
+                            </div>
+                        ))
+                    )}
+                </div>
+                </>
             )}
 
             {/* Tab 3: Follow-Up */}

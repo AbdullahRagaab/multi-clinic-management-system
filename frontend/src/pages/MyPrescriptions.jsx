@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
-import { FiArrowLeft } from 'react-icons/fi'
+import { FiArrowLeft, FiPrinter } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
 import { toastApiError, translateApiMessage } from '../utils/apiError'
 
@@ -102,6 +102,12 @@ const MyPrescriptions = () => {
                                     {item.validUntil && (
                                         <p className='text-blue-600 font-medium'>{t('prescriptions.validUntil', { date: formatDate(item.validUntil) })}</p>
                                     )}
+                                    <button
+                                        onClick={() => window.open(`/prescription/${item._id}`, '_blank')}
+                                        className='mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-white bg-primary px-3 py-1.5 rounded-md cursor-pointer'
+                                    >
+                                        <FiPrinter /> {t('rx.print')}
+                                    </button>
                                 </div>
                             </div>
 

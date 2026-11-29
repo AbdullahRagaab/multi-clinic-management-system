@@ -10,6 +10,7 @@ import {
     getFollowUpsForBranch,
     getMyPrescriptions,
     getMyOpenVisits,
+    getPrescriptionDocument,
 } from "../controllers/visitController.js";
 import { authenticate, requireRole } from "../middleware/authRole.js";
 
@@ -42,6 +43,13 @@ visitRouter.get(
     authenticate,
     requireRole("patient"),
     getMyPrescriptions
+);
+
+visitRouter.get(
+    "/prescription/:prescriptionId/document",
+    authenticate,
+    requireRole("doctor", "receptionist", "patient"),
+    getPrescriptionDocument
 );
 
 visitRouter.post(
