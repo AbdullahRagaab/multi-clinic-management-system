@@ -31,6 +31,7 @@ const Footer = () => {
         <div>
           <p className='text-xl font-medium mb-5'>GET IN TOUCH</p>
           <ul className='flex flex-col gap-2 text-gray-600'>
+            <li><a href='mailto:abdullahragab460@gmail.com' className='hover:text-primary'>abdullahragab460@gmail.com</a></li>
             <li><Link to='/contact' className='hover:text-primary'>Branch addresses and phone numbers</Link></li>
           </ul>
         </div>
