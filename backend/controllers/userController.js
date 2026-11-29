@@ -173,9 +173,9 @@ const bookAppointment = async (req, res) => {
         const docInfo = docData.toObject()
         delete docInfo.slots_booked
 
-        // freeze the clinic's currency on the booking, so a later currency change
-        // never re-labels what this appointment was actually priced in
-        const bookedCurrency = await getClinicCurrency()
+        // freeze the doctor's currency on the booking, so a later currency change
+        // (on the doctor or the clinic) never re-labels what this appointment was priced in
+        const bookedCurrency = docData.currency || await getClinicCurrency()
 
         try {
             const newAppointment = new appointmentModel({

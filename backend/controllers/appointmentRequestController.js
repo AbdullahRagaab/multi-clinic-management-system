@@ -161,7 +161,7 @@ export const reviewAppointmentRequest = async (req, res) => {
             const docData = await doctorModel.findById(request.doctorId).select("-password");
 
             // Create Appointment document, freezing the currency it was booked in
-            const bookedCurrency = await getClinicCurrency()
+            const bookedCurrency = (docData && docData.currency) || await getClinicCurrency()
             const newAppointment = new appointmentModel({
                 userId: request.patientId.toString(),
                 docId: request.doctorId.toString(),

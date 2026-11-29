@@ -138,10 +138,16 @@ const doctorProfile = async (req, res) => {
 const updateDoctorProfile = async (req, res) => {
     try {
         const docId = req.user?.id || req.body?.docId;
-        const { name, email, password, fees, address, available, about, phone, image } = req.body;
+        const { name, email, password, fees, address, available, about, phone, image, currency } = req.body;
 
         const updateData = {};
         if (fees !== undefined) updateData.fees = fees;
+        if (currency !== undefined) {
+            if (typeof currency !== "string" || currency.trim().length === 0 || currency.trim().length > 12) {
+                return res.json({ success: false, message: "Invalid currency" });
+            }
+            updateData.currency = currency.trim();
+        }
         if (address !== undefined) updateData.address = address;
         if (available !== undefined) updateData.available = available;
         if (name !== undefined) updateData.name = name;
@@ -179,6 +185,7 @@ const doctorDashboard = async (req, res) => {
         const { docId } = req.body
 
         const appointments = await appointmentModel.find({ docId })
+        const docCur = await doctorModel.findById(docId).select('currency')
 
         let earnings = 0
 
@@ -200,6 +207,7 @@ const doctorDashboard = async (req, res) => {
 
         const dashData = {
             earnings,
+            currency: (docCur && docCur.currency) || 'EGP',
             appointments: appointments.length,
             patients: patients.length,
             latestAppointments: appointments.reverse()
