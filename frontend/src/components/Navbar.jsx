@@ -23,7 +23,7 @@ const Navbar = () => {
 
   return (
     <div className='flex items-center justify-between text-sm py-4 mb-5 border-b border-b-[#ADADAD]'>
-      <img onClick={() => navigate('/')} className='w-44 h-10 cursor-pointer' src={assets.clinovaLogo} alt="" />
+      <img onClick={() => navigate('/')} className='w-32 sm:w-44 h-10 object-contain object-left shrink min-w-0 cursor-pointer' src={assets.clinovaLogo} alt="" />
 
       {/* Main Navigation Links */}
       <ul className='lg:flex items-center gap-4 font-medium hidden'>
@@ -49,7 +49,7 @@ const Navbar = () => {
         </NavLink>
       </ul>
 
-      <div className='flex items-center gap-4'>
+      <div className='flex items-center gap-2 sm:gap-4 shrink-0'>
         <LanguageSwitcher />
 
         {/* Unified Portals Dropdown */}
