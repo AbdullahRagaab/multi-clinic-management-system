@@ -14,10 +14,14 @@ import { PAYMENT_METHOD_KEYS, effectivePaymentMethods } from '../utils/paymentMe
 
 // Gateway Initialize
 const stripeInstance = new stripe(process.env.STRIPE_SECRET_KEY)
-const razorpayInstance = new razorpay({
-    key_id: process.env.RAZORPAY_KEY_ID,
-    key_secret: process.env.RAZORPAY_KEY_SECRET,
-})
+// Razorpay throws at startup when the keys are missing, so only create it when they are set.
+// The API can then start without online payment keys (for example in docker compose).
+const razorpayInstance = process.env.RAZORPAY_KEY_ID
+    ? new razorpay({
+        key_id: process.env.RAZORPAY_KEY_ID,
+        key_secret: process.env.RAZORPAY_KEY_SECRET,
+    })
+    : null
 
 // API to register user
 const registerUser = async (req, res) => {

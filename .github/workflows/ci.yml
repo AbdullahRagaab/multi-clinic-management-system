@@ -72,7 +72,7 @@ jobs:
           curl -fsS http://localhost:4000/api/branch/list
           docker compose logs backend | grep -q "Database Connected"
       - if: always()
-        run: docker compose ps && docker compose logs --tail=50
+        run: docker compose ps && docker compose logs --tail=60 backend frontend
       - if: always()
         run: docker compose down -v
 
