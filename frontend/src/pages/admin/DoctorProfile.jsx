@@ -5,6 +5,7 @@ import { toast } from 'react-toastify'
 import axios from 'axios'
 import { FiEdit2, FiCheck, FiX, FiMail, FiLock, FiDollarSign, FiMapPin, FiInfo } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
+import { toastApiError, translateApiMessage } from '../../utils/apiError'
 
 const DoctorProfile = () => {
     const { dToken, profileData, setProfileData, getProfileData } = useContext(DoctorContext)
@@ -42,10 +43,10 @@ const DoctorProfile = () => {
                 setPassword('')
                 getProfileData()
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
-            toast.error(error.response?.data?.message || error.message)
+            toastApiError(error)
             console.log(error)
         }
     }

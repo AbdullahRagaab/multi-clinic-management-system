@@ -4,6 +4,7 @@ import axios from 'axios'
 import { toast } from 'react-toastify'
 import ReceptionistNavbar from '../../components/staff/ReceptionistNavbar'
 import { useTranslation } from 'react-i18next'
+import { toastApiError, translateApiMessage } from '../../utils/apiError'
 import { formatSlotDate as formatSlotDateUtil } from '../../utils/formatDate'
 
 const ConfirmedAppointments = () => {
@@ -37,7 +38,7 @@ const ConfirmedAppointments = () => {
             if (data.success) {
                 setAppointments(data.appointments || [])
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
@@ -45,7 +46,7 @@ const ConfirmedAppointments = () => {
                 toast.error(t('staffDash.sessionExpired'))
                 handleLogout()
             } else {
-                toast.error(error.response?.data?.message || error.message)
+                toastApiError(error)
             }
         } finally {
             setLoading(false)
@@ -73,11 +74,11 @@ const ConfirmedAppointments = () => {
                 toast.success(data.message || t('confirmed.checkedIn'))
                 setAppointments(prev => prev.filter(a => a._id.toString() !== appointmentId.toString()))
             } else {
-                toast.error(data.message || t('confirmed.failed'))
+                toast.error(data.message ? translateApiMessage(data.message) : t('confirmed.failed'))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.response?.data?.message || t('confirmed.failed2'))
+            toastApiError(error, 'confirmed.failed2')
         } finally {
             setCheckingIn(prev => ({ ...prev, [appointmentId]: false }))
         }
