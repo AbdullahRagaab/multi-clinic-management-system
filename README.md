@@ -1,17 +1,53 @@
-# Clinova: Multi-Branch Eye Clinic Management System
+# Clinova: Multi-Branch Clinic Management System
 
-A web app for an eye clinic with several branches. Patients request appointments, receptionists approve them per branch, doctors run the visit (eye exam, prescription, follow-up), and the admin manages doctors and branches.
+[![CI](https://github.com/AbdullahRagaab/multi-clinic-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/AbdullahRagaab/multi-clinic-management-system/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 
-Built with the MERN stack: MongoDB, Express, React (Vite, Tailwind) and Node.js.
+A full-stack web app for clinics with several branches and several specialties. A patient requests an appointment at a branch, the receptionist approves it, the doctor runs the visit and writes a prescription, and the patient gets it as a PDF. The admin manages doctors, branches and settings.
+
+**Live demo:** https://multi-clinic-management-system.vercel.app
+The API runs on a free Render plan, so the first request after a quiet period can take up to a minute.
+
+<!-- Demo video: add the link here once it is uploaded -->
+
+![Home page](docs/screenshots/01-home.jpg)
+
+## Features
+
+- **Appointments per branch.** Patients pick a branch, a doctor and a time. Receptionists approve or reject requests for their own branch only. Slots are reserved atomically, so a doctor cannot be double booked.
+- **Visits and prescriptions per specialty.** Six prescription layouts (ophthalmology, dental, pediatrics, dermatology, cardiology, gynecology). Doctors and patients can download a prescription as a PDF.
+- **Doctor profiles with photos.** Photo upload with a crop and zoom tool, so every face fits the doctor card.
+- **Six languages with RTL.** English, Arabic (right to left), French, German, Italian and Spanish.
+- **Patient area.** Requests, appointments, prescriptions, follow-ups and a medical profile.
+- **Manual payments.** The patient opens the clinic's payment app (InstaPay, Vodafone Cash and similar), pays outside the site and sends a payment claim. The receptionist confirms or rejects it. No card data touches the app.
+- **Roles and privacy.** Patient, receptionist, doctor and admin. Medical records are checked per patient and per branch.
+
+| Doctors | Request an appointment |
+| --- | --- |
+| ![Doctors](docs/screenshots/02-doctors.jpg) | ![Request an appointment](docs/screenshots/03-request-appointment.jpg) |
+| **Admin: doctors and photo crop** | **Prescription PDF** |
+| ![Admin doctors](docs/screenshots/04-admin-doctors.jpg) | ![Prescription](docs/screenshots/06-prescription-pdf.jpg) |
+| **Crop and zoom tool** | **Arabic, right to left** |
+| ![Photo crop](docs/screenshots/05-photo-crop.jpg) | ![Arabic prescriptions](docs/screenshots/07-arabic-rtl-prescriptions.jpg) |
+
+All data in the screenshots is test data.
+
+## Tech stack
+
+- **Frontend:** React 18, Vite, Tailwind CSS, React Router, react-i18next
+- **Backend:** Node.js, Express, MongoDB with Mongoose, JWT auth, bcrypt, Helmet, rate limiting
+- **Images:** Cloudinary
+- **Quality:** Node test runner, an end-to-end suite on an in-memory MongoDB, GitHub Actions CI
+- **Delivery:** Docker and Docker Compose, images on GitHub Container Registry, Vercel (frontend), Render (API)
 
 ## Roles
 
 | Role | What they can do |
 | --- | --- |
-| Patient | Register and log in, request an appointment at a branch, see requests, appointments, prescriptions and follow-ups, keep a medical profile, pay online (Stripe) |
-| Receptionist | Log in to the receptionist portal, see and approve or reject appointment requests for their own branch(es), check patients in (opens a visit) |
-| Doctor | Log in, see appointments and open visits, record the eye exam, write prescriptions, schedule follow-ups, close the visit |
-| Admin | Log in, add doctors, see all appointments and the dashboard, create receptionist accounts |
+| Patient | Register and log in, request an appointment at a branch, see requests, appointments, prescriptions and follow-ups, keep a medical profile, pay through the clinic's payment app and send a payment claim |
+| Receptionist | Log in to the receptionist portal, see and approve or reject appointment requests for their own branch(es), confirm payments, check patients in (opens a visit) |
+| Doctor | Log in, see appointments and open visits, record the exam, write prescriptions, schedule follow-ups, close the visit |
+| Admin | Log in, add doctors and change their photos, see all appointments and the dashboard, create receptionist accounts, set the clinic currency and payment apps |
 
 Receptionists and doctors only see patients they have a visit or request with (receptionists: only in their own branches).
 
@@ -20,7 +56,7 @@ Receptionists and doctors only see patients they have a visit or request with (r
 ```
 backend/    Express API (controllers, routes, models, middleware, tests)
 frontend/   React app (patient site, receptionist portal, doctor and admin portal)
-.github/    CI workflow (backend tests, frontend build)
+.github/    CI workflow (backend tests, frontend build, Docker smoke test, image publish)
 ```
 
 Main URLs in the frontend: `/` (patients), `/staff/login` (receptionist), `/admin/login` (admin and doctor).
