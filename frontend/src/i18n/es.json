@@ -699,5 +699,33 @@
     "myTitle": "Apps de pago para mis pacientes",
     "myHint": "Los pacientes te pagan a estos números. Deja todo vacío para usar los de la clínica.",
     "usingDefault": "Se usan los números de la clínica"
+  },
+  "rx": {
+    "patient": "Paciente",
+    "patientId": "N.º de paciente",
+    "age": "Edad",
+    "gender": "Sexo",
+    "date": "Fecha",
+    "visitNo": "N.º de visita",
+    "diagnosis": "Diagnóstico",
+    "signature": "Firma del médico",
+    "stamp": "Sello",
+    "experience": "Experiencia",
+    "footer": "Emitida electrónicamente por Clinova. Siga las indicaciones anteriores y conserve esta receta.",
+    "print": "Imprimir / Guardar como PDF",
+    "back": "Volver",
+    "loading": "Cargando receta...",
+    "notFound": "Receta no encontrada o sin acceso.",
+    "loginNeeded": "Inicie sesión para ver esta receta.",
+    "savedRx": "Recetas guardadas",
+    "noSavedRx": "Aún no hay recetas guardadas para esta visita.",
+    "printHint": "En la ventana de impresión elija Guardar como PDF.",
+    "title": {
+      "default": "Receta médica",
+      "eye": "Receta oftalmológica",
+      "dental": "Receta dental",
+      "pediatric": "Receta pediátrica",
+      "dermatology": "Receta dermatológica"
+    }
   }
 }

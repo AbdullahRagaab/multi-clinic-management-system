@@ -225,6 +225,76 @@ export const getPrescriptionsForVisit = async (req, res) => {
     }
 };
 
+// getPrescriptionDocument - everything needed to print one prescription (doctor, patient, branch, visit)
+export const getPrescriptionDocument = async (req, res) => {
+    try {
+        const { prescriptionId } = req.params;
+        if (!/^[a-f\d]{24}$/i.test(prescriptionId)) {
+            return res.status(404).json({ success: false, message: "Prescription not found" });
+        }
+
+        const prescription = await PrescriptionModel.findById(prescriptionId)
+            .populate("doctorId", "name speciality degree experience")
+            .populate("patientId", "name patientId gender dob phone")
+            .populate({ path: "visitId", select: "visitNo visitDate diagnosisSummary branchId", populate: { path: "branchId", select: "name code address phone email" } });
+
+        if (!prescription || !prescription.visitId || !prescription.doctorId || !prescription.patientId) {
+            return res.status(404).json({ success: false, message: "Prescription not found" });
+        }
+
+        const user = req.user;
+        const doctorId = (prescription.doctorId._id || prescription.doctorId).toString();
+        const patientId = (prescription.patientId._id || prescription.patientId).toString();
+        const branch = prescription.visitId.branchId;
+        const branchId = branch ? (branch._id || branch) : null;
+
+        let allowed = false;
+        if (user.role === "doctor") allowed = user.id === doctorId;
+        else if (user.role === "patient") allowed = user.id === patientId;
+        else if (user.role === "receptionist") allowed = !!branchId && isBranchAllowed(user, branchId);
+        if (!allowed) {
+            return res.status(403).json({ success: false, message: "Access Denied" });
+        }
+
+        const visit = prescription.visitId;
+        res.json({
+            success: true,
+            document: {
+                _id: prescription._id,
+                prescriptionDate: prescription.prescriptionDate || prescription.createdAt,
+                validUntil: prescription.validUntil,
+                medications: prescription.medications || [],
+                spectacleRx: prescription.spectacleRx || {},
+                instructions: prescription.instructions || "",
+                doctor: {
+                    name: prescription.doctorId.name,
+                    speciality: prescription.doctorId.speciality,
+                    degree: prescription.doctorId.degree,
+                    experience: prescription.doctorId.experience,
+                },
+                patient: {
+                    name: prescription.patientId.name,
+                    patientId: prescription.patientId.patientId,
+                    gender: prescription.patientId.gender,
+                    dob: prescription.patientId.dob,
+                    phone: prescription.patientId.phone,
+                },
+                visit: {
+                    visitNo: visit.visitNo,
+                    visitDate: visit.visitDate,
+                    diagnosisSummary: visit.diagnosisSummary || "",
+                },
+                branch: branch
+                    ? { name: branch.name, code: branch.code, address: branch.address, phone: branch.phone, email: branch.email }
+                    : null,
+            },
+        });
+    } catch (error) {
+        console.log(error);
+        return sendError(res, error);
+    }
+};
+
 // addFollowUp - doctor creates a FollowUp linked to a Visit
 export const addFollowUp = async (req, res) => {
     try {

@@ -21,3 +21,10 @@
 ::-webkit-scrollbar {
     @apply hidden
 }
+/* Prescription print: A4, no browser header/footer margins */
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background: #fff !important; }
+  .rx-page { width: 210mm !important; min-height: 297mm !important; }
+  .Toastify { display: none !important; }
+}
