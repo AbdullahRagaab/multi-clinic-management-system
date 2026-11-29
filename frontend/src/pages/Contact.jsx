@@ -60,6 +60,11 @@ const Contact = () => {
           )}
 
           <p className='text-gray-500'>
+            You can also email us at{' '}
+            <a href='mailto:abdullahragab460@gmail.com' className='text-primary hover:underline'>abdullahragab460@gmail.com</a>
+          </p>
+
+          <p className='text-gray-500'>
             To book a visit, use the Request Appointment page, pick the branch and the doctor, and send your preferred date and time.
           </p>
 
