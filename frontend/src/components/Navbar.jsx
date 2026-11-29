@@ -26,25 +26,25 @@ const Navbar = () => {
       <img onClick={() => navigate('/')} className='w-44 h-10 cursor-pointer' src={assets.clinovaLogo} alt="" />
 
       {/* Main Navigation Links */}
-      <ul className='md:flex items-start gap-5 font-medium hidden'>
+      <ul className='lg:flex items-center gap-4 font-medium hidden'>
         <NavLink to='/' >
-          <li className='py-1'>{t('nav.home')}</li>
+          <li className='py-1 whitespace-nowrap'>{t('nav.home')}</li>
           <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
         </NavLink>
         <NavLink to='/our-doctor' >
-          <li className='py-1'>{t('nav.doctors')}</li>
+          <li className='py-1 whitespace-nowrap'>{t('nav.doctors')}</li>
           <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
         </NavLink>
         <NavLink to='/book-appointment-request' >
-          <li className='py-1'>{t('nav.request')}</li>
+          <li className='py-1 whitespace-nowrap'>{t('nav.request')}</li>
           <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
         </NavLink>
         <NavLink to='/about' >
-          <li className='py-1'>{t('nav.about')}</li>
+          <li className='py-1 whitespace-nowrap'>{t('nav.about')}</li>
           <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
         </NavLink>
         <NavLink to='/contact' >
-          <li className='py-1'>{t('nav.contact')}</li>
+          <li className='py-1 whitespace-nowrap'>{t('nav.contact')}</li>
           <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
         </NavLink>
       </ul>
@@ -93,12 +93,12 @@ const Navbar = () => {
                 </div>
               </div>
             </div>
-            : <button onClick={() => navigate('/login')} className='bg-primary text-white px-6 py-2 rounded-full font-light text-xs hidden md:block'>{t('nav.createAccount')}</button>
+            : <button onClick={() => navigate('/login')} className='bg-primary text-white px-6 py-2 rounded-full font-light text-xs whitespace-nowrap hidden lg:block'>{t('nav.createAccount')}</button>
         }
-        <img onClick={() => setShowMenu(true)} className='w-6 md:hidden' src={assets.menu_icon} alt="" />
+        <img onClick={() => setShowMenu(true)} className='w-6 lg:hidden' src={assets.menu_icon} alt="" />
 
         {/* Mobile Menu */}
-        <div className={`md:hidden ${showMenu ? 'fixed w-full' : 'h-0 w-0'} right-0 top-0 bottom-0 z-20 overflow-hidden bg-white transition-all`}>
+        <div className={`lg:hidden ${showMenu ? 'fixed w-full' : 'h-0 w-0'} right-0 top-0 bottom-0 z-20 overflow-hidden bg-white transition-all`}>
           <div className='flex items-center justify-between px-5 py-6'>
             <img src={assets.clinovaLogo} className='w-36' alt="" />
             <img onClick={() => setShowMenu(false)} src={assets.cross_icon} className='w-7 cursor-pointer' alt="" />

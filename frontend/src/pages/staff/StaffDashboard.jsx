@@ -4,6 +4,7 @@ import axios from 'axios'
 import { toast } from 'react-toastify'
 import ReceptionistNavbar from '../../components/staff/ReceptionistNavbar'
 import { useTranslation } from 'react-i18next'
+import { toastApiError, translateApiMessage } from '../../utils/apiError'
 
 const StaffDashboard = () => {
     const navigate = useNavigate()
@@ -39,7 +40,7 @@ const StaffDashboard = () => {
             if (data.success) {
                 setRequests(data.requests || [])
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
@@ -47,7 +48,7 @@ const StaffDashboard = () => {
                 toast.error(t('staffDash.sessionExpired'))
                 handleLogout()
             } else {
-                toast.error(error.response?.data?.message || error.message)
+                toastApiError(error)
             }
         } finally {
             setLoading(false)
@@ -81,11 +82,11 @@ const StaffDashboard = () => {
                 toast.success(t('staffDash.approved'))
                 setRequests(prev => prev.filter(r => r._id !== id))
             } else {
-                toast.error(data.message || t('staffDash.approveFailed'))
+                toast.error(data.message ? translateApiMessage(data.message) : t('staffDash.approveFailed'))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.response?.data?.message || t('staffDash.approveFailed2'))
+            toastApiError(error, 'staffDash.approveFailed2')
         } finally {
             setSubmitting(prev => ({ ...prev, [id]: false }))
         }
@@ -121,11 +122,11 @@ const StaffDashboard = () => {
                 setRejectingId(null)
                 setRejectionReason('')
             } else {
-                toast.error(data.message || t('staffDash.rejectFailed'))
+                toast.error(data.message ? translateApiMessage(data.message) : t('staffDash.rejectFailed'))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.response?.data?.message || t('staffDash.rejectFailed2'))
+            toastApiError(error, 'staffDash.rejectFailed2')
         } finally {
             setSubmitting(prev => ({ ...prev, [id]: false }))
         }

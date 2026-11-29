@@ -1,6 +1,7 @@
 import axios from "axios";
 import { createContext, useState } from "react";
 import { toast } from "react-toastify";
+import { toastApiError, translateApiMessage } from '../utils/apiError'
 
 export const AdminContext = createContext()
 
@@ -23,11 +24,11 @@ const AdminContextProvider = (props) => {
             if (data.success) {
                 setDoctors(data.doctors)
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
 
         } catch (error) {
-            toast.error(error.message)
+            toastApiError(error)
         }
 
     }
@@ -41,12 +42,12 @@ const AdminContextProvider = (props) => {
                 toast.success(data.message)
                 getAllDoctors()
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
 
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
     }
 
@@ -60,11 +61,11 @@ const AdminContextProvider = (props) => {
             if (data.success) {
                 setAppointments(data.appointments.reverse())
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
 
         } catch (error) {
-            toast.error(error.message)
+            toastApiError(error)
             console.log(error)
         }
 
@@ -81,11 +82,11 @@ const AdminContextProvider = (props) => {
                 toast.success(data.message)
                 getAllAppointments()
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
 
         } catch (error) {
-            toast.error(error.message)
+            toastApiError(error)
             console.log(error)
         }
 
@@ -100,12 +101,12 @@ const AdminContextProvider = (props) => {
             if (data.success) {
                 setDashData(data.dashData)
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
 
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
 
     }

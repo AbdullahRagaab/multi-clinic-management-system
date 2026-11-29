@@ -2,6 +2,8 @@ import { createContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import axios from 'axios'
 import i18n from '../i18n'
+import { toastApiError, translateApiMessage } from '../utils/apiError'
+import { formatSlotDate as formatSlotDateUtil } from '../utils/formatDate'
 
 export const AppContext = createContext()
 
@@ -16,13 +18,8 @@ const AppContextProvider = (props) => {
     const monthKeys = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     const months = monthKeys.map((m) => i18n.t('months.' + m))
 
-    // Function to format the date eg. ( 20_01_2000 => 20 Jan 2000 )
-    const slotDateFormat = (slotDate) => {
-        if (!slotDate) return ''
-        const dateArray = slotDate.split('_')
-        if (dateArray.length < 3) return slotDate
-        return dateArray[0] + " " + months[Number(dateArray[1])] + " " + dateArray[2]
-    }
+    // Formats both stored slot date formats (d_m_y and ISO yyyy-mm-dd)
+    const slotDateFormat = (slotDate) => formatSlotDateUtil(slotDate, months)
 
     // Function to calculate the age eg. ( 20_01_2000 => 24 )
     const calculateAge = (dob) => {
@@ -44,11 +41,11 @@ const AppContextProvider = (props) => {
             if (data.success) {
                 setDoctors(data.doctors)
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
     }
 
@@ -60,11 +57,11 @@ const AppContextProvider = (props) => {
             if (data.success) {
                 setUserData(data.userData)
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
     }
 

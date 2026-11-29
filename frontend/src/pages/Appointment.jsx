@@ -7,6 +7,7 @@ import axios from 'axios'
 import { toast } from 'react-toastify'
 import { useTranslation } from 'react-i18next'
 import { dbLabel } from '../i18n/helpers'
+import { toastApiError, translateApiMessage } from '../utils/apiError'
 
 const Appointment = () => {
 
@@ -111,12 +112,12 @@ const Appointment = () => {
                 getDoctosData()
                 navigate('/my-appointments')
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
 
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
 
     }
@@ -165,7 +166,7 @@ const Appointment = () => {
             {/* Booking slots */}
             <div className='sm:ml-72 sm:pl-4 mt-8 font-medium text-[#565656]'>
                 <p >{t('appointment.bookingSlots')}</p>
-                <div className='flex gap-3 items-center w-full overflow-x-scroll mt-4'>
+                <div className='flex flex-wrap gap-3 items-center w-full mt-4'>
                     {docSlots.length && docSlots.map((item, index) => (
                         <div onClick={() => setSlotIndex(index)} key={index} className={`text-center py-6 min-w-16 rounded-full cursor-pointer ${slotIndex === index ? 'bg-primary text-white' : 'border border-[#DDDDDD]'}`}>
                             <p>{item[0] && daysOfWeek[item[0].datetime.getDay()]}</p>
@@ -174,7 +175,7 @@ const Appointment = () => {
                     ))}
                 </div>
 
-                <div className='flex items-center gap-3 w-full overflow-x-scroll mt-4'>
+                <div className='flex flex-wrap items-center gap-3 w-full mt-4'>
                     {docSlots.length && docSlots[slotIndex].map((item, index) => (
                         <p onClick={() => setSlotTime(item.time)} key={index} className={`text-sm font-light  flex-shrink-0 px-5 py-2 rounded-full cursor-pointer ${item.time === slotTime ? 'bg-primary text-white' : 'text-[#949494] border border-[#B4B4B4]'}`}>{item.time.toLowerCase()}</p>
                     ))}

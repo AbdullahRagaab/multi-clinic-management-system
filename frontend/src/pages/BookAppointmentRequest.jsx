@@ -4,6 +4,7 @@ import { AppContext } from '../context/AppContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { useTranslation } from 'react-i18next'
+import { toastApiError, translateApiMessage } from '../utils/apiError'
 
 const BookAppointmentRequest = () => {
     const { backendUrl, token } = useContext(AppContext)
@@ -29,11 +30,11 @@ const BookAppointmentRequest = () => {
                     setBranchId(data.branches[0]._id)
                 }
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.response?.data?.message || error.message)
+            toastApiError(error)
         }
     }
 
@@ -84,11 +85,11 @@ const BookAppointmentRequest = () => {
                 toast.success(data.message || t('book.submitted'))
                 navigate('/my-appointment-requests')
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.response?.data?.message || error.message)
+            toastApiError(error)
         } finally {
             setLoading(false)
         }
