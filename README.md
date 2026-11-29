@@ -8,7 +8,7 @@ Built with the MERN stack: MongoDB, Express, React (Vite, Tailwind) and Node.js.
 
 | Role | What they can do |
 | --- | --- |
-| Patient | Register and log in, request an appointment at a branch, see requests, appointments, prescriptions and follow-ups, keep a medical profile, pay online (Razorpay or Stripe) |
+| Patient | Register and log in, request an appointment at a branch, see requests, appointments, prescriptions and follow-ups, keep a medical profile, pay online (Stripe) |
 | Receptionist | Log in to the receptionist portal, see and approve or reject appointment requests for their own branch(es), check patients in (opens a visit) |
 | Doctor | Log in, see appointments and open visits, record the eye exam, write prescriptions, schedule follow-ups, close the visit |
 | Admin | Log in, add doctors, see all appointments and the dashboard, create receptionist accounts |
@@ -75,7 +75,7 @@ See `backend/.env.example` for the full list. The important ones:
   `node -e "console.log(require('bcrypt').hashSync('YOUR_PASSWORD',10))"`.
   `ADMIN_PASSWORD` (plain text) still works as a fallback, but the hash is preferred.
 - `CLOUDINARY_*`: image uploads (doctor photos, patient photos).
-- `RAZORPAY_*`, `STRIPE_SECRET_KEY`: online payment, optional.
+- `STRIPE_SECRET_KEY`: online payment, optional.
 
 ## Creating the first receptionist
 

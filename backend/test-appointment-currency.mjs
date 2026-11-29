@@ -21,8 +21,6 @@ const server = spawn(process.execPath, ['server.js'], {
         MONGODB_URI: mongoBase,
         DB_NAME,
         JWT_SECRET,
-        RAZORPAY_KEY_ID: 'dummy',
-        RAZORPAY_KEY_SECRET: 'dummy',
         PORT: String(PORT),
         NODE_ENV: 'test',
         FRONTEND_URL: 'http://127.0.0.1:3000',

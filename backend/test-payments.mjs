@@ -6,7 +6,7 @@ import jwt from 'jsonwebtoken'
 const JWT_SECRET = 't', PORT = 5794, BASE = `http://127.0.0.1:${PORT}`, DB = 'paytest'
 const mongod = await MongoMemoryServer.create()
 const mongoBase = mongod.getUri().replace(/\/$/, '')
-const server = spawn(process.execPath, ['server.js'], { env: { ...process.env, MONGODB_URI: mongoBase, DB_NAME: DB, JWT_SECRET, RAZORPAY_KEY_ID: 'd', RAZORPAY_KEY_SECRET: 'd', PORT: String(PORT) }, stdio: ['ignore', 'pipe', 'pipe'] })
+const server = spawn(process.execPath, ['server.js'], { env: { ...process.env, MONGODB_URI: mongoBase, DB_NAME: DB, JWT_SECRET, PORT: String(PORT) }, stdio: ['ignore', 'pipe', 'pipe'] })
 server.stderr.on('data', d => process.stderr.write('[srv] ' + d))
 for (let i = 0; i < 60; i++) { try { if ((await fetch(BASE + '/api/settings/public')).ok) break } catch {} await new Promise(r => setTimeout(r, 500)) }
 await mongoose.connect(`${mongoBase}/${DB}`)
