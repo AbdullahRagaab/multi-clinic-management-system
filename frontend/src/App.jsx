@@ -46,6 +46,7 @@ import DoctorProfile from './pages/admin/DoctorProfile'
 import DoctorOpenVisits from './pages/admin/DoctorOpenVisits'
 import DoctorVisitDetails from './pages/admin/DoctorVisitDetails'
 import ForDoctors from './pages/ForDoctors'
+import PrescriptionPrint from './pages/PrescriptionPrint'
 
 // Layout wrapper that adds Navbar + Footer for patient-facing pages
 const PatientLayout = ({ children }) => (
@@ -88,6 +89,9 @@ const App = () => {
         <Route path='/staff/dashboard' element={<StaffDashboard />} />
         <Route path='/staff/confirmed-appointments' element={<ConfirmedAppointments />} />
         <Route path='/staff/payments' element={<StaffPayments />} />
+
+        {/* ── Printable prescription (doctor or patient) — standalone page ── */}
+        <Route path='/prescription/:prescriptionId' element={<PrescriptionPrint />} />
 
         {/* ── Admin & Doctor routes ── */}
         <Route path='/admin/login' element={<AdminLogin />} />

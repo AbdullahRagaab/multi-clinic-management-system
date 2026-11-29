@@ -699,5 +699,33 @@
     "myTitle": "Applications de paiement pour mes patients",
     "myHint": "Les patients vous paient sur ces numéros. Laissez tout vide pour utiliser ceux de la clinique.",
     "usingDefault": "Numéros de la clinique utilisés"
+  },
+  "rx": {
+    "patient": "Patient",
+    "patientId": "N° patient",
+    "age": "Âge",
+    "gender": "Sexe",
+    "date": "Date",
+    "visitNo": "N° de visite",
+    "diagnosis": "Diagnostic",
+    "signature": "Signature du médecin",
+    "stamp": "Cachet",
+    "experience": "Expérience",
+    "footer": "Émise électroniquement par Clinova. Suivez les instructions ci-dessus et conservez cette ordonnance.",
+    "print": "Imprimer / Enregistrer en PDF",
+    "back": "Retour",
+    "loading": "Chargement de l'ordonnance...",
+    "notFound": "Ordonnance introuvable ou accès refusé.",
+    "loginNeeded": "Connectez-vous pour voir cette ordonnance.",
+    "savedRx": "Ordonnances enregistrées",
+    "noSavedRx": "Aucune ordonnance enregistrée pour cette visite.",
+    "printHint": "Dans la fenêtre d'impression, choisissez Enregistrer en PDF.",
+    "title": {
+      "default": "Ordonnance médicale",
+      "eye": "Ordonnance ophtalmologique",
+      "dental": "Ordonnance dentaire",
+      "pediatric": "Ordonnance pédiatrique",
+      "dermatology": "Ordonnance dermatologique"
+    }
   }
 }

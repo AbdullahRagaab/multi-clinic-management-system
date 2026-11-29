@@ -699,5 +699,33 @@
     "myTitle": "Payment apps for my patients",
     "myHint": "Patients pay you on these numbers. Leave all empty to use the clinic numbers.",
     "usingDefault": "Using the clinic numbers"
+  },
+  "rx": {
+    "patient": "Patient",
+    "patientId": "Patient ID",
+    "age": "Age",
+    "gender": "Gender",
+    "date": "Date",
+    "visitNo": "Visit No",
+    "diagnosis": "Diagnosis",
+    "signature": "Doctor's signature",
+    "stamp": "Stamp",
+    "experience": "Experience",
+    "footer": "Issued electronically by Clinova. Follow the instructions above and keep this prescription for your records.",
+    "print": "Print / Save as PDF",
+    "back": "Back",
+    "loading": "Loading prescription...",
+    "notFound": "Prescription not found, or you do not have access to it.",
+    "loginNeeded": "Please log in to view this prescription.",
+    "savedRx": "Saved prescriptions",
+    "noSavedRx": "No saved prescriptions for this visit yet.",
+    "printHint": "In the print window, choose Save as PDF.",
+    "title": {
+      "default": "Medical Prescription",
+      "eye": "Eye Prescription",
+      "dental": "Dental Prescription",
+      "pediatric": "Pediatric Prescription",
+      "dermatology": "Dermatology Prescription"
+    }
   }
 }

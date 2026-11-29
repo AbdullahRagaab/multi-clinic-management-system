@@ -699,5 +699,33 @@
     "myTitle": "Zahlungs-Apps für meine Patienten",
     "myHint": "Patienten zahlen an diese Nummern. Alles leer lassen, um die Nummern der Klinik zu nutzen.",
     "usingDefault": "Klinik-Nummern werden verwendet"
+  },
+  "rx": {
+    "patient": "Patient",
+    "patientId": "Patienten-Nr.",
+    "age": "Alter",
+    "gender": "Geschlecht",
+    "date": "Datum",
+    "visitNo": "Besuchs-Nr.",
+    "diagnosis": "Diagnose",
+    "signature": "Unterschrift des Arztes",
+    "stamp": "Stempel",
+    "experience": "Erfahrung",
+    "footer": "Elektronisch von Clinova ausgestellt. Befolgen Sie die obigen Hinweise und bewahren Sie dieses Rezept auf.",
+    "print": "Drucken / Als PDF speichern",
+    "back": "Zurück",
+    "loading": "Rezept wird geladen...",
+    "notFound": "Rezept nicht gefunden oder kein Zugriff.",
+    "loginNeeded": "Bitte melden Sie sich an, um dieses Rezept zu sehen.",
+    "savedRx": "Gespeicherte Rezepte",
+    "noSavedRx": "Für diesen Besuch sind noch keine Rezepte gespeichert.",
+    "printHint": "Wählen Sie im Druckfenster Als PDF speichern.",
+    "title": {
+      "default": "Ärztliches Rezept",
+      "eye": "Augenrezept",
+      "dental": "Zahnärztliches Rezept",
+      "pediatric": "Kinderärztliches Rezept",
+      "dermatology": "Dermatologisches Rezept"
+    }
   }
 }
