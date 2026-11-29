@@ -52,7 +52,8 @@
     "company": "COMPANY",
     "getInTouch": "GET IN TOUCH",
     "branchInfo": "Branch addresses and phone numbers",
-    "copyright": "Copyright {{year}} @ Clinova - All Rights Reserved."
+    "copyright": "Copyright {{year}} @ Clinova - All Rights Reserved.",
+    "forDoctors": "For doctors"
   },
   "home": {
     "header": {
