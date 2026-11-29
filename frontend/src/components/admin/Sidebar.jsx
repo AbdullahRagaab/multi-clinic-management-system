@@ -3,9 +3,11 @@ import { NavLink } from 'react-router-dom'
 import { DoctorContext } from '../../context/DoctorContext'
 import { AdminContext } from '../../context/AdminContext'
 import { FiGrid, FiCalendar, FiActivity, FiUser, FiUserPlus, FiUsers } from 'react-icons/fi'
+import { useTranslation } from 'react-i18next'
 
 const Sidebar = () => {
     const { dToken } = useContext(DoctorContext)
+    const { t } = useTranslation()
     const { aToken } = useContext(AdminContext)
 
     const navItemClass = ({ isActive }) =>
@@ -21,23 +23,23 @@ const Sidebar = () => {
                 <ul className='space-y-1'>
                     <NavLink to='/admin-dashboard' className={navItemClass}>
                         <FiGrid className='text-lg shrink-0' />
-                        <p className='hidden md:block'>Dashboard</p>
+                        <p className='hidden md:block'>{t('sidebar.dashboard')}</p>
                     </NavLink>
                     <NavLink to='/all-appointments' className={navItemClass}>
                         <FiCalendar className='text-lg shrink-0' />
-                        <p className='hidden md:block'>Appointments</p>
+                        <p className='hidden md:block'>{t('sidebar.appointments')}</p>
                     </NavLink>
                     <NavLink to='/add-doctor' className={navItemClass}>
                         <FiUserPlus className='text-lg shrink-0' />
-                        <p className='hidden md:block'>Add Doctor</p>
+                        <p className='hidden md:block'>{t('sidebar.addDoctor')}</p>
                     </NavLink>
                     <NavLink to='/add-receptionist' className={navItemClass}>
                         <FiUserPlus className='text-lg shrink-0' />
-                        <p className='hidden md:block'>Add Receptionist</p>
+                        <p className='hidden md:block'>{t('sidebar.addReceptionist')}</p>
                     </NavLink>
                     <NavLink to='/doctor-list' className={navItemClass}>
                         <FiUsers className='text-lg shrink-0' />
-                        <p className='hidden md:block'>Doctors List</p>
+                        <p className='hidden md:block'>{t('sidebar.doctorsList')}</p>
                     </NavLink>
                 </ul>
             )}
@@ -46,19 +48,19 @@ const Sidebar = () => {
                 <ul className='space-y-1'>
                     <NavLink to='/doctor-dashboard' className={navItemClass}>
                         <FiGrid className='text-lg shrink-0' />
-                        <p className='hidden md:block'>Dashboard</p>
+                        <p className='hidden md:block'>{t('sidebar.dashboard')}</p>
                     </NavLink>
                     <NavLink to='/doctor-appointments' className={navItemClass}>
                         <FiCalendar className='text-lg shrink-0' />
-                        <p className='hidden md:block'>Appointments</p>
+                        <p className='hidden md:block'>{t('sidebar.appointments')}</p>
                     </NavLink>
                     <NavLink to='/doctor-open-visits' className={navItemClass}>
                         <FiActivity className='text-lg shrink-0' />
-                        <p className='hidden md:block'>Open Visits</p>
+                        <p className='hidden md:block'>{t('sidebar.openVisits')}</p>
                     </NavLink>
                     <NavLink to='/doctor-profile' className={navItemClass}>
                         <FiUser className='text-lg shrink-0' />
-                        <p className='hidden md:block'>Profile</p>
+                        <p className='hidden md:block'>{t('sidebar.profile')}</p>
                     </NavLink>
                 </ul>
             )}

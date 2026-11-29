@@ -4,6 +4,7 @@ import { AppContext } from '../context/AppContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { assets } from '../assets/assets'
+import { useTranslation } from 'react-i18next'
 
 const MyProfile = () => {
 
@@ -13,6 +14,7 @@ const MyProfile = () => {
     const [image, setImage] = useState(false)
 
     const { token, backendUrl, userData, setUserData, loadUserProfileData } = useContext(AppContext)
+    const { t } = useTranslation()
 
     // Function to update user profile data using API
     const updateUserProfileData = async () => {
@@ -69,18 +71,18 @@ const MyProfile = () => {
             <hr className='bg-[#ADADAD] h-[1px] border-none' />
 
             <div>
-                <p className='text-gray-600 underline mt-3'>CONTACT INFORMATION</p>
+                <p className='text-gray-600 underline mt-3'>{t('profile.contactInfo')}</p>
                 <div className='grid grid-cols-[1fr_3fr] gap-y-2.5 mt-3 text-[#363636]'>
-                    <p className='font-medium'>Email id:</p>
+                    <p className='font-medium'>{t('profile.emailId')}</p>
                     <p className='text-blue-500'>{userData.email}</p>
-                    <p className='font-medium'>Phone:</p>
+                    <p className='font-medium'>{t('profile.phone')}</p>
 
                     {isEdit
                         ? <input className='bg-gray-50 max-w-52' type="text" onChange={(e) => setUserData(prev => ({ ...prev, phone: e.target.value }))} value={userData.phone} />
                         : <p className='text-blue-500'>{userData.phone}</p>
                     }
 
-                    <p className='font-medium'>Address:</p>
+                    <p className='font-medium'>{t('profile.address')}</p>
 
                     {isEdit
                         ? <p>
@@ -93,20 +95,20 @@ const MyProfile = () => {
                 </div>
             </div>
             <div>
-                <p className='text-[#797979] underline mt-3'>BASIC INFORMATION</p>
+                <p className='text-[#797979] underline mt-3'>{t('profile.basicInfo')}</p>
                 <div className='grid grid-cols-[1fr_3fr] gap-y-2.5 mt-3 text-gray-600'>
-                    <p className='font-medium'>Gender:</p>
+                    <p className='font-medium'>{t('profile.gender')}</p>
 
                     {isEdit
                         ? <select className='max-w-20 bg-gray-50' onChange={(e) => setUserData(prev => ({ ...prev, gender: e.target.value }))} value={userData.gender} >
-                            <option value="Not Selected">Not Selected</option>
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
+                            <option value="Not Selected">{t('profile.notSelected')}</option>
+                            <option value="Male">{t('profile.male')}</option>
+                            <option value="Female">{t('profile.female')}</option>
                         </select>
                         : <p className='text-gray-500'>{userData.gender}</p>
                     }
 
-                    <p className='font-medium'>Birthday:</p>
+                    <p className='font-medium'>{t('profile.birthday')}</p>
 
                     {isEdit
                         ? <input className='max-w-28 bg-gray-50' type='date' onChange={(e) => setUserData(prev => ({ ...prev, dob: e.target.value }))} value={userData.dob} />
@@ -118,10 +120,10 @@ const MyProfile = () => {
             <div className='mt-10 flex gap-4 flex-wrap'>
 
                 {isEdit
-                    ? <button onClick={updateUserProfileData} className='border border-primary px-8 py-2 rounded-full hover:bg-primary hover:text-white transition-all'>Save information</button>
-                    : <button onClick={() => setIsEdit(true)} className='border border-primary px-8 py-2 rounded-full hover:bg-primary hover:text-white transition-all'>Edit</button>
+                    ? <button onClick={updateUserProfileData} className='border border-primary px-8 py-2 rounded-full hover:bg-primary hover:text-white transition-all'>{t('profile.save')}</button>
+                    : <button onClick={() => setIsEdit(true)} className='border border-primary px-8 py-2 rounded-full hover:bg-primary hover:text-white transition-all'>{t('profile.edit')}</button>
                 }
-                <button onClick={() => navigate('/my-medical-profile')} className='border border-gray-400 text-gray-700 px-8 py-2 rounded-full hover:bg-gray-100 transition-all'>View Medical Profile</button>
+                <button onClick={() => navigate('/my-medical-profile')} className='border border-gray-400 text-gray-700 px-8 py-2 rounded-full hover:bg-gray-100 transition-all'>{t('profile.viewMedical')}</button>
 
             </div>
         </div>

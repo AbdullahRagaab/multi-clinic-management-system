@@ -1,18 +1,21 @@
 import React, { useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { AppContext } from '../context/AppContext'
+import { dbLabel } from '../i18n/helpers'
 
 const TopDoctors = () => {
     const navigate = useNavigate()
     const { doctors } = useContext(AppContext)
+    const { t } = useTranslation()
 
     const list = (doctors || []).slice(0, 3)
 
     return (
         <div className='flex flex-col items-center gap-4 my-16 text-[#262626] md:mx-10'>
-            <h1 className='text-3xl font-medium'>Our Doctors</h1>
+            <h1 className='text-3xl font-medium'>{t('home.topDoctors.heading')}</h1>
             <p className='sm:w-1/3 text-center text-sm text-gray-600'>
-                Meet the specialists available at Clinova and book the doctor you need.
+                {t('home.topDoctors.subheading')}
             </p>
 
             {list.length > 0 ? (
@@ -36,21 +39,21 @@ const TopDoctors = () => {
                             <div className='text-center space-y-1.5'>
                                 <p className='text-lg font-bold text-[#262626]'>{doctor.name}</p>
                                 <p className='text-sm text-primary font-medium'>
-                                    {doctor.speciality} {doctor.degree ? `· ${doctor.degree}` : ''}
+                                    {dbLabel(t, doctor.speciality)} {doctor.degree ? `· ${doctor.degree}` : ''}
                                 </p>
                                 {doctor.experience && (
-                                    <p className='text-xs text-gray-500'>{doctor.experience} experience</p>
+                                    <p className='text-xs text-gray-500'>{t('common.yearsExperience', { experience: doctor.experience })}</p>
                                 )}
                             </div>
                             <button className='mt-2 bg-primary text-white text-xs px-5 py-2 rounded-full font-medium hover:bg-primary/90 transition-all'>
-                                Book Appointment
+                                {t('common.bookAppointment')}
                             </button>
                         </div>
                     ))}
                 </div>
             ) : (
                 <div className='text-center py-8 text-gray-400 text-sm'>
-                    Loading doctors...
+                    {t('common.loadingDoctors')}
                 </div>
             )}
 
@@ -58,7 +61,7 @@ const TopDoctors = () => {
                 onClick={() => { navigate('/doctors'); scrollTo(0, 0) }}
                 className='bg-[#EAEFFF] text-gray-700 px-10 py-3 rounded-full mt-4 cursor-pointer font-medium hover:bg-primary hover:text-white transition-all text-sm'
             >
-                View All Doctors
+                {t('home.topDoctors.viewAll')}
             </button>
         </div>
     )

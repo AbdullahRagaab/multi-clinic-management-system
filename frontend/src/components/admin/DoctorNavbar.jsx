@@ -3,9 +3,12 @@ import { assets } from '../../assets/assets'
 import { DoctorContext } from '../../context/DoctorContext'
 import { useNavigate } from 'react-router-dom'
 import { FiLogOut, FiUser } from 'react-icons/fi'
+import { useTranslation } from 'react-i18next'
+import LanguageSwitcher from '../LanguageSwitcher'
 
 const DoctorNavbar = () => {
     const { dToken, setDToken, profileData, getProfileData } = useContext(DoctorContext)
+    const { t } = useTranslation()
     const navigate = useNavigate()
 
     useEffect(() => {
@@ -33,12 +36,13 @@ const DoctorNavbar = () => {
                     alt='Clinova Logo'
                 />
                 <span className='px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide border bg-blue-50 text-primary border-blue-200 capitalize'>
-                    Doctor Portal
+                    {t('navbar.doctorPortal')}
                 </span>
             </div>
 
             {/* Right: Profile & Logout */}
             <div className='flex items-center gap-2.5 sm:gap-4'>
+                <LanguageSwitcher />
                 <div className='flex items-center gap-2 text-left'>
                     {profileData && profileData.image ? (
                         <img
@@ -53,10 +57,10 @@ const DoctorNavbar = () => {
                     )}
                     <div className='hidden sm:block leading-tight'>
                         <p className='text-xs font-semibold text-gray-800 truncate max-w-[130px]'>
-                            {profileData?.name || 'Doctor'}
+                            {profileData?.name || t('navbar.doctorFallback')}
                         </p>
                         <p className='text-[10px] text-gray-500 truncate max-w-[130px]'>
-                            {profileData?.speciality || 'Specialist'}
+                            {profileData?.speciality || t('navbar.specialistFallback')}
                         </p>
                     </div>
                 </div>
@@ -66,7 +70,7 @@ const DoctorNavbar = () => {
                     className='flex items-center gap-1.5 bg-primary hover:bg-primary/90 text-white text-xs font-medium px-3.5 sm:px-5 py-2 rounded-full transition-all shadow-xs cursor-pointer'
                 >
                     <FiLogOut className='text-sm' />
-                    <span className='hidden sm:inline'>Logout</span>
+                    <span className='hidden sm:inline'>{t('navbar.logout')}</span>
                 </button>
             </div>
         </header>
