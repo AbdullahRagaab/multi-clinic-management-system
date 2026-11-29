@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next'
 const DoctorDashboard = () => {
     const { dToken, dashData, getDashData, cancelAppointment, completeAppointment } = useContext(DoctorContext)
     const { t } = useTranslation()
-    const { slotDateFormat, currency } = useContext(AppContext)
+    const { slotDateFormat } = useContext(AppContext)
 
     useEffect(() => {
         if (dToken) {
@@ -39,7 +39,7 @@ const DoctorDashboard = () => {
                         <FiDollarSign />
                     </div>
                     <div>
-                        <p className='text-2xl font-bold text-gray-800'>{currency} {dashData.earnings}</p>
+                        <p className='text-2xl font-bold text-gray-800'>{dashData.currency || 'EGP'} {dashData.earnings}</p>
                         <p className='text-xs font-semibold text-gray-500 uppercase tracking-wider mt-0.5'>{t('docDash.earnings')}</p>
                     </div>
                 </div>
