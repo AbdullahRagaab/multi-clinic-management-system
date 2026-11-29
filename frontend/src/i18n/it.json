@@ -52,7 +52,8 @@
     "company": "AZIENDA",
     "getInTouch": "CONTATTACI",
     "branchInfo": "Indirizzi e telefoni delle cliniche",
-    "copyright": "Copyright {{year}} @ Clinova - Tutti i diritti riservati."
+    "copyright": "Copyright {{year}} @ Clinova - Tutti i diritti riservati.",
+    "forDoctors": "Per i medici"
   },
   "home": {
     "header": {
