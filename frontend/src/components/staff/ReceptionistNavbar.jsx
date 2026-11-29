@@ -2,13 +2,16 @@ import React from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { assets } from '../../assets/assets'
 import { FiLogOut, FiClock, FiCheckCircle } from 'react-icons/fi'
+import { useTranslation } from 'react-i18next'
+import LanguageSwitcher from '../LanguageSwitcher'
 
 const ReceptionistNavbar = () => {
     const navigate = useNavigate()
+    const { t } = useTranslation()
     const location = useLocation()
 
-    const staffName = localStorage.getItem('staffName') || 'Staff'
-    const staffRole = localStorage.getItem('staffRole') || 'receptionist'
+    const staffName = localStorage.getItem('staffName') || t('staff.staffFallback')
+    const staffRole = localStorage.getItem('staffRole') || t('staff.receptionistFallback')
 
     const handleLogout = () => {
         localStorage.removeItem('staffToken')
@@ -31,7 +34,7 @@ const ReceptionistNavbar = () => {
                     alt='Clinova Logo'
                 />
                 <span className='px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide border bg-teal-50 text-teal-700 border-teal-200 capitalize'>
-                    {staffRole || 'Receptionist'}
+                    {staffRole || t('staff.receptionistFallback')}
                 </span>
             </div>
 
@@ -44,11 +47,11 @@ const ReceptionistNavbar = () => {
                             ? 'bg-white text-primary shadow-xs font-semibold'
                             : 'text-gray-600 hover:text-gray-900 hover:bg-white/60'
                     }`}
-                    title='Pending Requests'
+                    title={t('staff.pendingRequests')}
                 >
                     <FiClock className='text-xs shrink-0' />
-                    <span className='hidden md:inline'>Pending Requests</span>
-                    <span className='md:hidden text-[11px]'>Pending</span>
+                    <span className='hidden md:inline'>{t('staff.pendingRequests')}</span>
+                    <span className='md:hidden text-[11px]'>{t('staff.pendingShort')}</span>
                 </button>
                 <button
                     onClick={() => navigate('/staff/confirmed-appointments')}
@@ -57,16 +60,17 @@ const ReceptionistNavbar = () => {
                             ? 'bg-white text-primary shadow-xs font-semibold'
                             : 'text-gray-600 hover:text-gray-900 hover:bg-white/60'
                     }`}
-                    title='Confirmed Appointments'
+                    title={t('staff.confirmedAppointments')}
                 >
                     <FiCheckCircle className='text-xs shrink-0' />
-                    <span className='hidden md:inline'>Confirmed Appointments</span>
-                    <span className='md:hidden text-[11px]'>Confirmed</span>
+                    <span className='hidden md:inline'>{t('staff.confirmedAppointments')}</span>
+                    <span className='md:hidden text-[11px]'>{t('staff.confirmedShort')}</span>
                 </button>
             </nav>
 
             {/* Right: Staff Profile & Logout */}
             <div className='flex items-center gap-2.5 sm:gap-4'>
+                <LanguageSwitcher />
                 <div className='flex items-center gap-2 text-left'>
                     <div className='w-8 h-8 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center border border-teal-200 font-semibold text-xs shadow-xs shrink-0'>
                         {staffName.charAt(0).toUpperCase()}
@@ -82,7 +86,7 @@ const ReceptionistNavbar = () => {
                     className='flex items-center gap-1.5 bg-primary hover:bg-primary/90 text-white text-xs font-medium px-3.5 sm:px-5 py-2 rounded-full transition-all shadow-xs cursor-pointer'
                 >
                     <FiLogOut className='text-sm' />
-                    <span className='hidden sm:inline'>Logout</span>
+                    <span className='hidden sm:inline'>{t('navbar.logout')}</span>
                 </button>
             </div>
         </header>

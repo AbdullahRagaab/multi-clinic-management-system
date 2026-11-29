@@ -1,9 +1,11 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { assets } from '../assets/assets'
 
 const Footer = () => {
   const year = new Date().getFullYear()
+  const { t } = useTranslation()
 
   return (
     <div className='md:mx-10'>
@@ -12,27 +14,26 @@ const Footer = () => {
         <div>
           <img className='mb-5 w-40' src={assets.clinovaLogo} alt="Clinova" />
           <p className='w-full md:w-2/3 text-gray-600 leading-6'>
-            Clinova brings our clinic branches, doctors and appointments together in one place: request an appointment,
-            keep your visit records, and follow up with the right doctor.
+            {t('footer.tagline')}
           </p>
         </div>
 
         <div>
-          <p className='text-xl font-medium mb-5'>COMPANY</p>
+          <p className='text-xl font-medium mb-5'>{t('footer.company')}</p>
           <ul className='flex flex-col gap-2 text-gray-600'>
-            <li><Link to='/' className='hover:text-primary'>Home</Link></li>
-            <li><Link to='/our-doctor' className='hover:text-primary'>Our Doctors</Link></li>
-            <li><Link to='/book-appointment-request' className='hover:text-primary'>Request Appointment</Link></li>
-            <li><Link to='/about' className='hover:text-primary'>About</Link></li>
-            <li><Link to='/contact' className='hover:text-primary'>Contact</Link></li>
+            <li><Link to='/' className='hover:text-primary'>{t('nav.home')}</Link></li>
+            <li><Link to='/our-doctor' className='hover:text-primary'>{t('nav.doctors')}</Link></li>
+            <li><Link to='/book-appointment-request' className='hover:text-primary'>{t('nav.request')}</Link></li>
+            <li><Link to='/about' className='hover:text-primary'>{t('nav.about')}</Link></li>
+            <li><Link to='/contact' className='hover:text-primary'>{t('nav.contact')}</Link></li>
           </ul>
         </div>
 
         <div>
-          <p className='text-xl font-medium mb-5'>GET IN TOUCH</p>
+          <p className='text-xl font-medium mb-5'>{t('footer.getInTouch')}</p>
           <ul className='flex flex-col gap-2 text-gray-600'>
             <li><a href='mailto:abdullahragab460@gmail.com' className='hover:text-primary'>abdullahragab460@gmail.com</a></li>
-            <li><Link to='/contact' className='hover:text-primary'>Branch addresses and phone numbers</Link></li>
+            <li><Link to='/contact' className='hover:text-primary'>{t('footer.branchInfo')}</Link></li>
           </ul>
         </div>
 
@@ -41,7 +42,7 @@ const Footer = () => {
       <div>
         <hr />
         <p className="py-5 text-sm text-center">
-          Copyright {year} @ Clinova - All Rights Reserved.
+          {t('footer.copyright', { year })}
         </p>
       </div>
 

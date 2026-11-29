@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { DoctorContext } from '../../context/DoctorContext'
 import { AdminContext } from '../../context/AdminContext'
 import { toast } from 'react-toastify'
+import { useTranslation } from 'react-i18next'
 
 const AdminLogin = () => {
 
@@ -15,6 +16,7 @@ const AdminLogin = () => {
     const backendUrl = import.meta.env.VITE_BACKEND_URL
 
     const { setDToken } = useContext(DoctorContext)
+    const { t } = useTranslation()
     const { setAToken } = useContext(AdminContext)
 
     const onSubmitHandler = async (event) => {
@@ -25,7 +27,7 @@ const AdminLogin = () => {
             if (data.success) {
                 setAToken(data.token)
                 localStorage.setItem('aToken', data.token)
-                toast.success('Admin login successful')
+                toast.success(t('adminLogin.adminSuccess'))
                 navigate('/admin-dashboard')
             } else {
                 toast.error(data.message)
@@ -35,7 +37,7 @@ const AdminLogin = () => {
             if (data.success) {
                 setDToken(data.token)
                 localStorage.setItem('dToken', data.token)
-                toast.success('Doctor login successful')
+                toast.success(t('adminLogin.doctorSuccess'))
                 navigate('/doctor-dashboard')
             } else {
                 toast.error(data.message)
@@ -46,20 +48,20 @@ const AdminLogin = () => {
     return (
         <form onSubmit={onSubmitHandler} className='min-h-[80vh] flex items-center justify-center py-10'>
             <div className='flex flex-col gap-3 m-auto items-start p-8 min-w-[340px] sm:min-w-96 border rounded-xl text-[#5E5E5E] text-sm shadow-lg bg-white'>
-                <p className='text-2xl font-semibold m-auto'><span className='text-primary'>{state}</span> Login</p>
+                <p className='text-2xl font-semibold m-auto'>{state === 'Admin' ? t('adminLogin.adminLogin') : t('adminLogin.doctorLogin')}</p>
                 <div className='w-full '>
-                    <p>Email</p>
+                    <p>{t('login.email')}</p>
                     <input onChange={(e) => setEmail(e.target.value)} value={email} className='border border-[#DADADA] rounded w-full p-2 mt-1' type="email" required />
                 </div>
                 <div className='w-full '>
-                    <p>Password</p>
+                    <p>{t('login.password')}</p>
                     <input onChange={(e) => setPassword(e.target.value)} value={password} className='border border-[#DADADA] rounded w-full p-2 mt-1' type="password" required />
                 </div>
-                <button className='bg-primary text-white w-full py-2 rounded-md text-base cursor-pointer'>Login</button>
+                <button className='bg-primary text-white w-full py-2 rounded-md text-base cursor-pointer'>{t('adminLogin.loginBtn')}</button>
                 {
                     state === 'Admin'
-                        ? <p>Doctor Login? <span onClick={() => setState('Doctor')} className='text-primary underline cursor-pointer'>Click here</span></p>
-                        : <p>Admin Login? <span onClick={() => setState('Admin')} className='text-primary underline cursor-pointer'>Click here</span></p>
+                        ? <p>{t('adminLogin.doctorLoginQ')} <span onClick={() => setState('Doctor')} className='text-primary underline cursor-pointer'>{t('login.clickHere')}</span></p>
+                        : <p>{t('adminLogin.adminLoginQ')} <span onClick={() => setState('Admin')} className='text-primary underline cursor-pointer'>{t('login.clickHere')}</span></p>
                 }
             </div>
         </form>

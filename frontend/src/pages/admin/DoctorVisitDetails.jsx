@@ -5,11 +5,13 @@ import axios from 'axios'
 import { toast } from 'react-toastify'
 import { FiPlus, FiX, FiArrowLeft, FiEye, FiCalendar, FiCheckCircle, FiUser, FiPhone, FiMapPin } from 'react-icons/fi'
 import { TbEyeglass } from 'react-icons/tb'
+import { useTranslation } from 'react-i18next'
 
 const DoctorVisitDetails = () => {
     const { visitId } = useParams()
     const navigate = useNavigate()
     const { dToken, backendUrl } = useContext(DoctorContext)
+    const { t, i18n } = useTranslation()
 
     const [visitData, setVisitData] = useState(null)
     const [loading, setLoading] = useState(true)
@@ -144,7 +146,7 @@ const DoctorVisitDetails = () => {
             )
 
             if (data.success) {
-                toast.success('Eye examination saved successfully')
+                toast.success(t('visit.examSaved'))
             } else {
                 toast.error(data.message)
             }
@@ -174,7 +176,7 @@ const DoctorVisitDetails = () => {
             )
 
             if (data.success) {
-                toast.success('Prescription saved successfully')
+                toast.success(t('visit.rxSaved'))
             } else {
                 toast.error(data.message)
             }
@@ -189,7 +191,7 @@ const DoctorVisitDetails = () => {
     const handleSaveFollowUp = async (e) => {
         e.preventDefault()
         if (!followUp.dueDate) {
-            return toast.error('Due date is required for follow-up')
+            return toast.error(t('visit.dueDateRequired'))
         }
 
         try {
@@ -201,7 +203,7 @@ const DoctorVisitDetails = () => {
             )
 
             if (data.success) {
-                toast.success('Follow-up scheduled successfully')
+                toast.success(t('visit.followUpSaved'))
             } else {
                 toast.error(data.message)
             }
@@ -224,7 +226,7 @@ const DoctorVisitDetails = () => {
             )
 
             if (data.success) {
-                toast.success('Visit closed successfully')
+                toast.success(t('visit.closed'))
                 navigate('/doctor-open-visits')
             } else {
                 toast.error(data.message)
@@ -238,17 +240,17 @@ const DoctorVisitDetails = () => {
     }
 
     const formatDate = (dateStr) => {
-        if (!dateStr) return 'N/A'
+        if (!dateStr) return t('common.na')
         const d = new Date(dateStr)
-        return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+        return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString(i18n.language, { year: 'numeric', month: 'short', day: 'numeric' })
     }
 
     if (loading) {
-        return <div className='w-full max-w-6xl m-5 p-8 text-center text-gray-500'>Loading visit details...</div>
+        return <div className='w-full max-w-6xl m-5 p-8 text-center text-gray-500'>{t('visit.loading')}</div>
     }
 
     if (!visitData) {
-        return <div className='w-full max-w-6xl m-5 p-8 text-center text-red-500'>Visit not found.</div>
+        return <div className='w-full max-w-6xl m-5 p-8 text-center text-red-500'>{t('visit.notFound')}</div>
     }
 
     return (
@@ -259,7 +261,7 @@ const DoctorVisitDetails = () => {
                     onClick={() => navigate('/doctor-open-visits')}
                     className='text-xs text-primary hover:text-primary/80 font-medium flex items-center gap-1.5 transition-colors cursor-pointer mb-1'
                 >
-                    <FiArrowLeft /> Back to Open Visits
+                    <FiArrowLeft /> {t('visit.back')}
                 </button>
             </div>
 
@@ -269,19 +271,19 @@ const DoctorVisitDetails = () => {
                     <div>
                         <div className='flex items-center gap-3 flex-wrap'>
                             <h2 className='text-2xl font-bold text-gray-800'>
-                                {visitData.patientId?.name || 'Unknown Patient'}
+                                {visitData.patientId?.name || t('openVisits.unknownPatient')}
                             </h2>
                             <span className='px-3 py-0.5 text-xs font-bold rounded-full bg-blue-50 text-primary border border-blue-200'>
-                                {visitData.visitNo || 'Visit'}
+                                {visitData.visitNo || t('openVisits.visitFallback')}
                             </span>
                             <span className={`px-2.5 py-0.5 text-xs font-semibold rounded-full border ${visitData.status === 'open' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-gray-100 text-gray-700 border-gray-200'}`}>
-                                Status: {visitData.status}
+                                {t('visit.status', { status: visitData.status })}
                             </span>
                         </div>
                         <div className='flex items-center gap-4 text-xs text-gray-500 mt-2 flex-wrap'>
                             {visitData.patientId?.patientId && (
                                 <span className='flex items-center gap-1'>
-                                    <FiUser className='text-gray-400' /> ID: <strong className='text-gray-700'>{visitData.patientId.patientId}</strong>
+                                    <FiUser className='text-gray-400' /> {t('openVisits.id')} <strong className='text-gray-700'>{visitData.patientId.patientId}</strong>
                                 </span>
                             )}
                             {visitData.patientId?.phone && (
@@ -290,25 +292,25 @@ const DoctorVisitDetails = () => {
                                 </span>
                             )}
                             {visitData.patientId?.gender && (
-                                <span>Gender: <strong className='text-gray-700 capitalize'>{visitData.patientId.gender}</strong></span>
+                                <span>{t('visit.gender')} <strong className='text-gray-700 capitalize'>{visitData.patientId.gender}</strong></span>
                             )}
                         </div>
                     </div>
                     <div className='text-xs text-gray-600 sm:text-right space-y-1'>
                         <p className='flex sm:justify-end items-center gap-1.5'>
                             <FiMapPin className='text-gray-400' />
-                            <span>Branch: <strong className='text-gray-800'>{visitData.branchId?.name || 'N/A'}</strong></span>
+                            <span>{t('openVisits.branch')} <strong className='text-gray-800'>{visitData.branchId?.name || t('common.na')}</strong></span>
                         </p>
                         <p className='flex sm:justify-end items-center gap-1.5'>
                             <FiCalendar className='text-gray-400' />
-                            <span>Date: {formatDate(visitData.visitDate)}</span>
+                            <span>{t('visit.date', { date: formatDate(visitData.visitDate) })}</span>
                         </p>
                     </div>
                 </div>
 
                 {visitData.chiefComplaint && (
                     <div className='text-xs text-gray-700 bg-amber-50/70 border border-amber-200 p-3 rounded-lg'>
-                        <span className='font-semibold text-amber-900'>Chief Complaint:</span> <span className='text-amber-800'>{visitData.chiefComplaint}</span>
+                        <span className='font-semibold text-amber-900'>{t('openVisits.chiefComplaint')}</span> <span className='text-amber-800'>{visitData.chiefComplaint}</span>
                     </div>
                 )}
             </div>
@@ -321,7 +323,7 @@ const DoctorVisitDetails = () => {
                         className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'exam' ? 'border-primary text-primary bg-blue-50/40' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50/50'}`}
                     >
                         <FiEye className='text-sm' />
-                        <span>1. Eye Examination</span>
+                        <span>{t('visit.tabExam')}</span>
                     </button>
                 )}
                 <button
@@ -329,37 +331,37 @@ const DoctorVisitDetails = () => {
                     className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'prescription' ? 'border-primary text-primary bg-blue-50/40' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50/50'}`}
                 >
                     <TbEyeglass className='text-base' />
-                    <span>{isEyeSpecialist ? '2.' : '1.'} Prescription</span>
+                    <span>{isEyeSpecialist ? '2.' : '1.'} {t('visit.tabPrescription')}</span>
                 </button>
                 <button
                     onClick={() => setActiveTab('followup')}
                     className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'followup' ? 'border-primary text-primary bg-blue-50/40' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50/50'}`}
                 >
                     <FiCalendar className='text-sm' />
-                    <span>{isEyeSpecialist ? '3.' : '2.'} Follow-Up</span>
+                    <span>{isEyeSpecialist ? '3.' : '2.'} {t('visit.tabFollowUp')}</span>
                 </button>
                 <button
                     onClick={() => setActiveTab('close')}
                     className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'close' ? 'border-primary text-primary bg-blue-50/40' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50/50'}`}
                 >
                     <FiCheckCircle className='text-sm' />
-                    <span>{isEyeSpecialist ? '4.' : '3.'} Diagnosis & Close Visit</span>
+                    <span>{isEyeSpecialist ? '4.' : '3.'} {t('visit.tabClose')}</span>
                 </button>
             </div>
 
             {/* Tab 1: Eye Examination */}
             {isEyeSpecialist && activeTab === 'exam' && (
                 <form onSubmit={handleSaveExam} className='bg-white border border-t-0 border-gray-200 rounded-b-xl p-6 sm:p-8 shadow-sm space-y-6'>
-                    <p className='text-base font-semibold text-gray-800 border-b pb-2'>Eye Examination Details</p>
+                    <p className='text-base font-semibold text-gray-800 border-b pb-2'>{t('visit.examDetails')}</p>
 
                     {/* Visual Acuity & IOP */}
                     <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
                         {/* Visual Acuity */}
                         <div className='space-y-3 p-4 bg-gray-50 rounded-lg border'>
-                            <p className='text-xs font-bold text-gray-700 uppercase tracking-wider'>Visual Acuity</p>
+                            <p className='text-xs font-bold text-gray-700 uppercase tracking-wider'>{t('visit.visualAcuity')}</p>
                             <div className='grid grid-cols-2 gap-3'>
                                 <div>
-                                    <label className='block text-xs font-medium text-gray-600 mb-1'>OD (Right Eye)</label>
+                                    <label className='block text-xs font-medium text-gray-600 mb-1'>{t('visit.odRight')}</label>
                                     <input
                                         type='text'
                                         value={exam.visualAcuity?.OD || ''}
@@ -369,7 +371,7 @@ const DoctorVisitDetails = () => {
                                     />
                                 </div>
                                 <div>
-                                    <label className='block text-xs font-medium text-gray-600 mb-1'>OS (Left Eye)</label>
+                                    <label className='block text-xs font-medium text-gray-600 mb-1'>{t('visit.osLeft')}</label>
                                     <input
                                         type='text'
                                         value={exam.visualAcuity?.OS || ''}
@@ -383,10 +385,10 @@ const DoctorVisitDetails = () => {
 
                         {/* IOP */}
                         <div className='space-y-3 p-4 bg-gray-50 rounded-lg border'>
-                            <p className='text-xs font-bold text-gray-700 uppercase tracking-wider'>Intraocular Pressure (IOP)</p>
+                            <p className='text-xs font-bold text-gray-700 uppercase tracking-wider'>{t('visit.iop')}</p>
                             <div className='grid grid-cols-2 gap-3'>
                                 <div>
-                                    <label className='block text-xs font-medium text-gray-600 mb-1'>OD (mmHg)</label>
+                                    <label className='block text-xs font-medium text-gray-600 mb-1'>{t('visit.odMmhg')}</label>
                                     <input
                                         type='number'
                                         step='any'
@@ -397,7 +399,7 @@ const DoctorVisitDetails = () => {
                                     />
                                 </div>
                                 <div>
-                                    <label className='block text-xs font-medium text-gray-600 mb-1'>OS (mmHg)</label>
+                                    <label className='block text-xs font-medium text-gray-600 mb-1'>{t('visit.osMmhg')}</label>
                                     <input
                                         type='number'
                                         step='any'
@@ -413,21 +415,21 @@ const DoctorVisitDetails = () => {
 
                     {/* Refraction */}
                     <div className='p-4 bg-gray-50 rounded-lg border space-y-3'>
-                        <p className='text-xs font-bold text-gray-700 uppercase tracking-wider'>Refraction</p>
+                        <p className='text-xs font-bold text-gray-700 uppercase tracking-wider'>{t('visit.refraction')}</p>
                         <div className='overflow-x-auto'>
                             <table className='w-full text-xs text-center border-collapse'>
                                 <thead>
                                     <tr className='bg-gray-200 text-gray-700'>
-                                        <th className='p-2 text-left'>Eye</th>
-                                        <th className='p-2'>Sphere (SPH)</th>
-                                        <th className='p-2'>Cylinder (CYL)</th>
-                                        <th className='p-2'>Axis</th>
-                                        <th className='p-2'>Add</th>
+                                        <th className='p-2 text-left'>{t('prescriptions.eye')}</th>
+                                        <th className='p-2'>{t('prescriptions.sphere')}</th>
+                                        <th className='p-2'>{t('prescriptions.cylinder')}</th>
+                                        <th className='p-2'>{t('prescriptions.axis')}</th>
+                                        <th className='p-2'>{t('visit.add')}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr className='border-b'>
-                                        <td className='p-2 font-semibold text-left'>Right Eye (OD)</td>
+                                        <td className='p-2 font-semibold text-left'>{t('prescriptions.rightEye')}</td>
                                         <td className='p-1'>
                                             <input type='number' step='any' value={exam.refraction?.OD?.sphere || ''} onChange={(e) => setExam({ ...exam, refraction: { ...exam.refraction, OD: { ...exam.refraction.OD, sphere: e.target.value } } })} className='w-full border rounded px-2 py-1 text-center text-xs' />
                                         </td>
@@ -442,7 +444,7 @@ const DoctorVisitDetails = () => {
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td className='p-2 font-semibold text-left'>Left Eye (OS)</td>
+                                        <td className='p-2 font-semibold text-left'>{t('prescriptions.leftEye')}</td>
                                         <td className='p-1'>
                                             <input type='number' step='any' value={exam.refraction?.OS?.sphere || ''} onChange={(e) => setExam({ ...exam, refraction: { ...exam.refraction, OS: { ...exam.refraction.OS, sphere: e.target.value } } })} className='w-full border rounded px-2 py-1 text-center text-xs' />
                                         </td>
@@ -464,34 +466,34 @@ const DoctorVisitDetails = () => {
                     {/* Examination Text Fields */}
                     <div className='grid grid-cols-1 md:grid-cols-2 gap-4 text-xs'>
                         <div>
-                            <label className='block font-medium text-gray-700 mb-1'>Pupil Reaction</label>
-                            <textarea rows='2' value={exam.pupilReaction} onChange={(e) => setExam({ ...exam, pupilReaction: e.target.value })} className='w-full border rounded p-2 focus:outline-none focus:border-primary' placeholder='Normal, sluggish, PERRLA...' />
+                            <label className='block font-medium text-gray-700 mb-1'>{t('visit.pupil')}</label>
+                            <textarea rows='2' value={exam.pupilReaction} onChange={(e) => setExam({ ...exam, pupilReaction: e.target.value })} className='w-full border rounded p-2 focus:outline-none focus:border-primary' placeholder={t('visit.pupilPh')} />
                         </div>
                         <div>
-                            <label className='block font-medium text-gray-700 mb-1'>Slit Lamp Findings</label>
-                            <textarea rows='2' value={exam.slitLampFindings} onChange={(e) => setExam({ ...exam, slitLampFindings: e.target.value })} className='w-full border rounded p-2 focus:outline-none focus:border-primary' placeholder='Cornea, lens, anterior chamber...' />
+                            <label className='block font-medium text-gray-700 mb-1'>{t('visit.slitLamp')}</label>
+                            <textarea rows='2' value={exam.slitLampFindings} onChange={(e) => setExam({ ...exam, slitLampFindings: e.target.value })} className='w-full border rounded p-2 focus:outline-none focus:border-primary' placeholder={t('visit.slitLampPh')} />
                         </div>
                         <div>
-                            <label className='block font-medium text-gray-700 mb-1'>Fundus Findings</label>
-                            <textarea rows='2' value={exam.fundusFindings} onChange={(e) => setExam({ ...exam, fundusFindings: e.target.value })} className='w-full border rounded p-2 focus:outline-none focus:border-primary' placeholder='Optic disc, macula, vessels...' />
+                            <label className='block font-medium text-gray-700 mb-1'>{t('visit.fundus')}</label>
+                            <textarea rows='2' value={exam.fundusFindings} onChange={(e) => setExam({ ...exam, fundusFindings: e.target.value })} className='w-full border rounded p-2 focus:outline-none focus:border-primary' placeholder={t('visit.fundusPh')} />
                         </div>
                         <div>
-                            <label className='block font-medium text-gray-700 mb-1'>OCT Notes</label>
-                            <textarea rows='2' value={exam.octNotes} onChange={(e) => setExam({ ...exam, octNotes: e.target.value })} className='w-full border rounded p-2 focus:outline-none focus:border-primary' placeholder='Retinal thickness, RNFL...' />
+                            <label className='block font-medium text-gray-700 mb-1'>{t('visit.oct')}</label>
+                            <textarea rows='2' value={exam.octNotes} onChange={(e) => setExam({ ...exam, octNotes: e.target.value })} className='w-full border rounded p-2 focus:outline-none focus:border-primary' placeholder={t('visit.octPh')} />
                         </div>
                         <div>
-                            <label className='block font-medium text-gray-700 mb-1'>Other Tests</label>
-                            <textarea rows='2' value={exam.otherTests} onChange={(e) => setExam({ ...exam, otherTests: e.target.value })} className='w-full border rounded p-2 focus:outline-none focus:border-primary' placeholder='Visual field, topography...' />
+                            <label className='block font-medium text-gray-700 mb-1'>{t('visit.otherTests')}</label>
+                            <textarea rows='2' value={exam.otherTests} onChange={(e) => setExam({ ...exam, otherTests: e.target.value })} className='w-full border rounded p-2 focus:outline-none focus:border-primary' placeholder={t('visit.otherTestsPh')} />
                         </div>
                         <div>
-                            <label className='block font-medium text-gray-700 mb-1'>Clinical Impression</label>
-                            <textarea rows='2' value={exam.clinicalImpression} onChange={(e) => setExam({ ...exam, clinicalImpression: e.target.value })} className='w-full border rounded p-2 focus:outline-none focus:border-primary' placeholder='Diagnosis impression...' />
+                            <label className='block font-medium text-gray-700 mb-1'>{t('visit.impression')}</label>
+                            <textarea rows='2' value={exam.clinicalImpression} onChange={(e) => setExam({ ...exam, clinicalImpression: e.target.value })} className='w-full border rounded p-2 focus:outline-none focus:border-primary' placeholder={t('visit.impressionPh')} />
                         </div>
                     </div>
 
                     <div>
-                        <label className='block text-xs font-medium text-gray-700 mb-1'>Recommendations</label>
-                        <textarea rows='2' value={exam.recommendations} onChange={(e) => setExam({ ...exam, recommendations: e.target.value })} className='w-full border rounded p-2 text-xs focus:outline-none focus:border-primary' placeholder='Patient guidance, lifestyle advice...' />
+                        <label className='block text-xs font-medium text-gray-700 mb-1'>{t('visit.recommendations')}</label>
+                        <textarea rows='2' value={exam.recommendations} onChange={(e) => setExam({ ...exam, recommendations: e.target.value })} className='w-full border rounded p-2 text-xs focus:outline-none focus:border-primary' placeholder={t('visit.recommendationsPh')} />
                     </div>
 
                     <button
@@ -499,7 +501,7 @@ const DoctorVisitDetails = () => {
                         disabled={submittingExam}
                         className='bg-primary text-white px-8 py-2.5 rounded-lg text-xs font-semibold hover:bg-primary/90 transition-all disabled:opacity-60 cursor-pointer'
                     >
-                        {submittingExam ? 'Saving Exam...' : 'Save Eye Examination'}
+                        {submittingExam ? t('visit.savingExam') : t('visit.saveExam')}
                     </button>
                 </form>
             )}
@@ -507,19 +509,19 @@ const DoctorVisitDetails = () => {
             {/* Tab 2: Prescription */}
             {activeTab === 'prescription' && (
                 <form onSubmit={handleSavePrescription} className='bg-white border border-t-0 border-gray-200 rounded-b-xl p-6 sm:p-8 shadow-sm space-y-6'>
-                    <p className='text-base font-semibold text-gray-800 border-b pb-2'>Prescription Details</p>
+                    <p className='text-base font-semibold text-gray-800 border-b pb-2'>{t('visit.rxDetails')}</p>
 
                     {/* Dynamic Medications List */}
                     <div className='space-y-3'>
                         <div className='flex items-center justify-between'>
-                            <p className='text-xs font-bold text-gray-700 uppercase tracking-wider'>Medications</p>
+                            <p className='text-xs font-bold text-gray-700 uppercase tracking-wider'>{t('prescriptions.medications')}</p>
                             <button
                                 type='button'
                                 onClick={handleAddMedication}
                                 className='text-xs px-3 py-1 bg-blue-50 text-primary border border-blue-200 rounded hover:bg-blue-100 transition-all cursor-pointer font-medium flex items-center gap-1'
                             >
                                 <FiPlus className='text-sm' />
-                                <span>Add Medication</span>
+                                <span>{t('visit.addMedication')}</span>
                             </button>
                         </div>
 
@@ -527,21 +529,21 @@ const DoctorVisitDetails = () => {
                             <div key={index} className='grid grid-cols-1 sm:grid-cols-4 gap-2 items-center bg-gray-50 p-3 rounded border'>
                                 <input
                                     type='text'
-                                    placeholder='Medication Name'
+                                    placeholder={t('visit.medNamePh')}
                                     value={med.name}
                                     onChange={(e) => handleMedicationChange(index, 'name', e.target.value)}
                                     className='border rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-primary'
                                 />
                                 <input
                                     type='text'
-                                    placeholder='Dose (e.g. 1 drop)'
+                                    placeholder={t('visit.dosePh')}
                                     value={med.dose}
                                     onChange={(e) => handleMedicationChange(index, 'dose', e.target.value)}
                                     className='border rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-primary'
                                 />
                                 <input
                                     type='text'
-                                    placeholder='Frequency (e.g. 3x daily)'
+                                    placeholder={t('visit.frequencyPh')}
                                     value={med.frequency}
                                     onChange={(e) => handleMedicationChange(index, 'frequency', e.target.value)}
                                     className='border rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-primary'
@@ -549,7 +551,7 @@ const DoctorVisitDetails = () => {
                                 <div className='flex items-center gap-2'>
                                     <input
                                         type='text'
-                                        placeholder='Duration (e.g. 7 days)'
+                                        placeholder={t('visit.durationPh')}
                                         value={med.duration}
                                         onChange={(e) => handleMedicationChange(index, 'duration', e.target.value)}
                                         className='w-full border rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-primary'
@@ -559,7 +561,7 @@ const DoctorVisitDetails = () => {
                                             type='button'
                                             onClick={() => handleRemoveMedication(index)}
                                             className='text-red-500 hover:text-red-700 text-xs p-1 rounded hover:bg-red-50 transition-colors'
-                                            title='Remove medication'
+                                            title={t('visit.removeMedication')}
                                         >
                                             <FiX className='w-4 h-4' />
                                         </button>
@@ -572,20 +574,20 @@ const DoctorVisitDetails = () => {
                     {/* Spectacle Rx */}
                     {isEyeSpecialist && (
                     <div className='p-4 bg-gray-50 rounded-lg border space-y-3'>
-                        <p className='text-xs font-bold text-gray-700 uppercase tracking-wider'>Spectacle Prescription (Optional)</p>
+                        <p className='text-xs font-bold text-gray-700 uppercase tracking-wider'>{t('visit.spectacleOptional')}</p>
                         <div className='overflow-x-auto'>
                             <table className='w-full text-xs text-center border-collapse'>
                                 <thead>
                                     <tr className='bg-gray-200 text-gray-700'>
-                                        <th className='p-2 text-left'>Eye</th>
-                                        <th className='p-2'>Sphere (SPH)</th>
-                                        <th className='p-2'>Cylinder (CYL)</th>
-                                        <th className='p-2'>Axis</th>
+                                        <th className='p-2 text-left'>{t('prescriptions.eye')}</th>
+                                        <th className='p-2'>{t('prescriptions.sphere')}</th>
+                                        <th className='p-2'>{t('prescriptions.cylinder')}</th>
+                                        <th className='p-2'>{t('prescriptions.axis')}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr className='border-b'>
-                                        <td className='p-2 font-semibold text-left'>Right Eye (OD)</td>
+                                        <td className='p-2 font-semibold text-left'>{t('prescriptions.rightEye')}</td>
                                         <td className='p-1'>
                                             <input type='number' step='any' value={spectacleRx.OD?.sphere || ''} onChange={(e) => setSpectacleRx({ ...spectacleRx, OD: { ...spectacleRx.OD, sphere: e.target.value } })} className='w-full border rounded px-2 py-1 text-center text-xs' />
                                         </td>
@@ -597,7 +599,7 @@ const DoctorVisitDetails = () => {
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td className='p-2 font-semibold text-left'>Left Eye (OS)</td>
+                                        <td className='p-2 font-semibold text-left'>{t('prescriptions.leftEye')}</td>
                                         <td className='p-1'>
                                             <input type='number' step='any' value={spectacleRx.OS?.sphere || ''} onChange={(e) => setSpectacleRx({ ...spectacleRx, OS: { ...spectacleRx.OS, sphere: e.target.value } })} className='w-full border rounded px-2 py-1 text-center text-xs' />
                                         </td>
@@ -618,17 +620,17 @@ const DoctorVisitDetails = () => {
                     {/* Instructions & Valid Until */}
                     <div className='grid grid-cols-1 md:grid-cols-2 gap-4 text-xs'>
                         <div>
-                            <label className='block font-medium text-gray-700 mb-1'>Special Instructions</label>
+                            <label className='block font-medium text-gray-700 mb-1'>{t('visit.instructions')}</label>
                             <textarea
                                 rows='2'
                                 value={instructions}
                                 onChange={(e) => setInstructions(e.target.value)}
-                                placeholder='Take after food, avoid bright sunlight...'
+                                placeholder={t('visit.instructionsPh')}
                                 className='w-full border rounded p-2 focus:outline-none focus:border-primary'
                             />
                         </div>
                         <div>
-                            <label className='block font-medium text-gray-700 mb-1'>Valid Until Date</label>
+                            <label className='block font-medium text-gray-700 mb-1'>{t('visit.validUntil')}</label>
                             <input
                                 type='date'
                                 value={validUntil}
@@ -643,7 +645,7 @@ const DoctorVisitDetails = () => {
                         disabled={submittingRx}
                         className='bg-primary text-white px-8 py-2.5 rounded-lg text-xs font-semibold hover:bg-primary/90 transition-all disabled:opacity-60 cursor-pointer'
                     >
-                        {submittingRx ? 'Saving Prescription...' : 'Save Prescription'}
+                        {submittingRx ? t('visit.savingRx') : t('visit.saveRx')}
                     </button>
                 </form>
             )}
@@ -651,11 +653,11 @@ const DoctorVisitDetails = () => {
             {/* Tab 3: Follow-Up */}
             {activeTab === 'followup' && (
                 <form onSubmit={handleSaveFollowUp} className='bg-white border border-t-0 border-gray-200 rounded-b-xl p-6 sm:p-8 shadow-sm space-y-4 text-xs'>
-                    <p className='text-base font-semibold text-gray-800 border-b pb-2'>Schedule Follow-Up Visit</p>
+                    <p className='text-base font-semibold text-gray-800 border-b pb-2'>{t('visit.scheduleFollowUp')}</p>
 
                     <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                         <div>
-                            <label className='block font-medium text-gray-700 mb-1'>Due Date (Required)</label>
+                            <label className='block font-medium text-gray-700 mb-1'>{t('visit.dueDate')}</label>
                             <input
                                 type='date'
                                 value={followUp.dueDate}
@@ -665,37 +667,37 @@ const DoctorVisitDetails = () => {
                             />
                         </div>
                         <div>
-                            <label className='block font-medium text-gray-700 mb-1'>Priority Level</label>
+                            <label className='block font-medium text-gray-700 mb-1'>{t('visit.priority')}</label>
                             <select
                                 value={followUp.priority}
                                 onChange={(e) => setFollowUp({ ...followUp, priority: e.target.value })}
                                 className='w-full border rounded p-2 focus:outline-none focus:border-primary'
                             >
-                                <option value='low'>Low</option>
-                                <option value='normal'>Normal</option>
-                                <option value='high'>High</option>
+                                <option value='low'>{t('followups.low2')}</option>
+                                <option value='normal'>{t('followups.normal2')}</option>
+                                <option value='high'>{t('followups.high2')}</option>
                             </select>
                         </div>
                     </div>
 
                     <div>
-                        <label className='block font-medium text-gray-700 mb-1'>Reason for Follow-Up</label>
+                        <label className='block font-medium text-gray-700 mb-1'>{t('visit.followUpReason')}</label>
                         <input
                             type='text'
                             value={followUp.reason}
                             onChange={(e) => setFollowUp({ ...followUp, reason: e.target.value })}
-                            placeholder='e.g. IOP re-check, Fundus evaluation'
+                            placeholder={t('visit.followUpReasonPh')}
                             className='w-full border rounded p-2 focus:outline-none focus:border-primary'
                         />
                     </div>
 
                     <div>
-                        <label className='block font-medium text-gray-700 mb-1'>Additional Notes</label>
+                        <label className='block font-medium text-gray-700 mb-1'>{t('visit.additionalNotes')}</label>
                         <textarea
                             rows='3'
                             value={followUp.notes}
                             onChange={(e) => setFollowUp({ ...followUp, notes: e.target.value })}
-                            placeholder='Instructions for receptionist or patient...'
+                            placeholder={t('visit.additionalNotesPh')}
                             className='w-full border rounded p-2 focus:outline-none focus:border-primary'
                         />
                     </div>
@@ -705,7 +707,7 @@ const DoctorVisitDetails = () => {
                         disabled={submittingFollowUp}
                         className='bg-primary text-white px-8 py-2.5 rounded-lg text-xs font-semibold hover:bg-primary/90 transition-all disabled:opacity-60 cursor-pointer'
                     >
-                        {submittingFollowUp ? 'Scheduling...' : 'Schedule Follow-Up'}
+                        {submittingFollowUp ? t('visit.scheduling') : t('visit.scheduleBtn')}
                     </button>
                 </form>
             )}
@@ -713,26 +715,26 @@ const DoctorVisitDetails = () => {
             {/* Tab 4: Diagnosis & Close Visit */}
             {activeTab === 'close' && (
                 <form onSubmit={handleCloseVisit} className='bg-white border border-t-0 border-gray-200 rounded-b-xl p-6 sm:p-8 shadow-sm space-y-4 text-xs'>
-                    <p className='text-base font-semibold text-gray-800 border-b pb-2'>Final Diagnosis & Close Visit</p>
+                    <p className='text-base font-semibold text-gray-800 border-b pb-2'>{t('visit.closeHeading')}</p>
 
                     <div>
-                        <label className='block font-medium text-gray-700 mb-1'>Diagnosis Summary</label>
+                        <label className='block font-medium text-gray-700 mb-1'>{t('visit.diagnosisSummary')}</label>
                         <textarea
                             rows='3'
                             value={diagnosisSummary}
                             onChange={(e) => setDiagnosisSummary(e.target.value)}
-                            placeholder='Final clinical diagnosis (e.g. Myopia with Astigmatism)...'
+                            placeholder={t('visit.diagnosisPh')}
                             className='w-full border rounded p-2 focus:outline-none focus:border-primary'
                         />
                     </div>
 
                     <div>
-                        <label className='block font-medium text-gray-700 mb-1'>Doctor Notes</label>
+                        <label className='block font-medium text-gray-700 mb-1'>{t('visit.doctorNotes')}</label>
                         <textarea
                             rows='3'
                             value={doctorNotes}
                             onChange={(e) => setDoctorNotes(e.target.value)}
-                            placeholder='Internal clinical notes...'
+                            placeholder={t('visit.doctorNotesPh')}
                             className='w-full border rounded p-2 focus:outline-none focus:border-primary'
                         />
                     </div>
@@ -743,7 +745,7 @@ const DoctorVisitDetails = () => {
                             disabled={submittingClose || visitData.status === 'closed'}
                             className='bg-green-600 text-white px-8 py-2.5 rounded-lg text-xs font-semibold hover:bg-green-700 transition-all disabled:opacity-60 cursor-pointer'
                         >
-                            {submittingClose ? 'Closing Visit...' : visitData.status === 'closed' ? 'Visit Already Closed' : 'Close Visit & Finish'}
+                            {submittingClose ? t('visit.closing') : visitData.status === 'closed' ? t('visit.alreadyClosed') : t('visit.closeBtn')}
                         </button>
                     </div>
                 </form>

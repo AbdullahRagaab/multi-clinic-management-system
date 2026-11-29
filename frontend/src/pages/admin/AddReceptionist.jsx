@@ -3,12 +3,14 @@ import axios from 'axios'
 import { toast } from 'react-toastify'
 import { AdminContext } from '../../context/AdminContext'
 import { AppContext } from '../../context/AppContext'
+import { useTranslation } from 'react-i18next'
 
 const AddReceptionist = () => {
     const { backendUrl } = useContext(AppContext)
     const { aToken } = useContext(AdminContext)
 
     const [loading, setLoading] = useState(false)
+    const { t } = useTranslation()
     const [branches, setBranches] = useState([])
     const [name, setName] = useState('')
     const [email, setEmail] = useState('')
@@ -34,7 +36,7 @@ const AddReceptionist = () => {
     const handleSubmit = async (e) => {
         e.preventDefault()
         if (!name || !email || !password || !branchId) {
-            toast.error('Please fill in all required fields (Name, Email, Password, Branch)')
+            toast.error(t('addRec.fillRequired'))
             return
         }
         try {
@@ -45,13 +47,13 @@ const AddReceptionist = () => {
                 { headers: { aToken } }
             )
             if (data.success) {
-                toast.success('Receptionist account created')
+                toast.success(t('addRec.created'))
                 setName(''); setEmail(''); setPassword(''); setPhone('')
             } else {
-                toast.error(data.message || 'Registration failed')
+                toast.error(data.message || t('addRec.failed'))
             }
         } catch (error) {
-            toast.error(error.response?.data?.message || error.message || 'Registration failed')
+            toast.error(error.response?.data?.message || error.message || t('addRec.failed'))
         } finally {
             setLoading(false)
         }
@@ -59,19 +61,19 @@ const AddReceptionist = () => {
 
     return (
         <div className='m-5 w-full max-w-md'>
-            <p className='mb-3 text-lg font-medium'>Add Receptionist</p>
+            <p className='mb-3 text-lg font-medium'>{t('addRec.heading')}</p>
             <div className='bg-white border rounded-xl p-6'>
         <form onSubmit={handleSubmit} className='flex flex-col gap-3 text-xs'>
                         <div>
                             <label className='block font-medium text-gray-700 mb-1' htmlFor='signup-name'>
-                                Full Name
+                                {t('addRec.fullName')}
                             </label>
                             <input
                                 id='signup-name'
                                 type='text'
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                placeholder='Full name'
+                                placeholder={t('addRec.fullNamePh')}
                                 className='w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-primary'
                                 required
                             />
@@ -79,7 +81,7 @@ const AddReceptionist = () => {
 
                         <div>
                             <label className='block font-medium text-gray-700 mb-1' htmlFor='signup-email'>
-                                Email Address
+                                {t('addRec.email')}
                             </label>
                             <input
                                 id='signup-email'
@@ -94,7 +96,7 @@ const AddReceptionist = () => {
 
                         <div>
                             <label className='block font-medium text-gray-700 mb-1' htmlFor='signup-password'>
-                                Password
+                                {t('login.password')}
                             </label>
                             <input
                                 id='signup-password'
@@ -109,7 +111,7 @@ const AddReceptionist = () => {
 
                         <div>
                             <label className='block font-medium text-gray-700 mb-1' htmlFor='signup-phone'>
-                                Phone Number (Optional)
+                                {t('addRec.phone')}
                             </label>
                             <input
                                 id='signup-phone'
@@ -123,7 +125,7 @@ const AddReceptionist = () => {
 
                         <div>
                             <label className='block font-medium text-gray-700 mb-1' htmlFor='signup-branch'>
-                                Assigned Clinic Branch
+                                {t('addRec.branch')}
                             </label>
                             <select
                                 id='signup-branch'
@@ -133,7 +135,7 @@ const AddReceptionist = () => {
                                 required
                             >
                                 {branches.length === 0 ? (
-                                    <option value=''>Loading branches...</option>
+                                    <option value=''>{t('branches.loading')}</option>
                                 ) : (
                                     branches.map((b) => (
                                         <option key={b._id} value={b._id}>
@@ -149,7 +151,7 @@ const AddReceptionist = () => {
                             disabled={loading}
                             className='w-full bg-primary text-white py-2.5 rounded-lg text-xs font-semibold hover:bg-primary/90 transition-all disabled:opacity-60 disabled:cursor-not-allowed mt-3 cursor-pointer'
                         >
-                            {loading ? 'Creating Account...' : 'Create Account'}
+                            {loading ? t('addRec.creating') : t('addRec.create')}
                         </button>
         </form>
             </div>
