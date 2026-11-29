@@ -9,7 +9,7 @@ import { toastApiError, translateApiMessage } from '../../utils/apiError'
 
 const DoctorProfile = () => {
     const { dToken, profileData, setProfileData, getProfileData } = useContext(DoctorContext)
-    const { currency, backendUrl } = useContext(AppContext)
+    const { backendUrl } = useContext(AppContext)
     const [isEdit, setIsEdit] = useState(false)
     const [password, setPassword] = useState('')
     const { t } = useTranslation()
@@ -22,6 +22,7 @@ const DoctorProfile = () => {
                 email: profileData.email,
                 address: profileData.address,
                 fees: profileData.fees,
+                currency: profileData.currency || 'EGP',
                 about: profileData.about,
                 available: profileData.available,
             }
@@ -108,11 +109,21 @@ const DoctorProfile = () => {
                 {/* Left Column: Avatar & Summary Card */}
                 <div className='bg-white border border-[#C9D8FF] rounded-xl p-6 shadow-sm flex flex-col items-center text-center space-y-4'>
                     <div className='relative'>
-                        <img
-                            className='w-36 h-36 rounded-full object-cover border-4 border-primary/10 shadow-sm bg-[#EAEFFF]'
-                            src={profileData.image}
-                            alt={profileData.name}
-                        />
+                        {profileData.image ? (
+                            <img
+                                className='w-36 h-36 rounded-full object-cover border-4 border-primary/10 shadow-sm bg-[#EAEFFF]'
+                                src={profileData.image}
+                                alt={profileData.name}
+                            />
+                        ) : (
+                            // no photo: show the doctor's initial, centered in the circle
+                            <div
+                                aria-label={profileData.name}
+                                className='w-36 h-36 rounded-full border-4 border-primary/10 shadow-sm bg-[#EAEFFF] flex items-center justify-center text-5xl font-semibold text-primary select-none'
+                            >
+                                {(profileData.name || '?').trim().charAt(0).toUpperCase()}
+                            </div>
+                        )}
                     </div>
 
                     <div>
@@ -189,7 +200,24 @@ const DoctorProfile = () => {
                                     />
                                 ) : (
                                     <p className='text-sm font-semibold text-gray-800 py-1.5'>
-                                        {currency} {profileData.fees}
+                                        {profileData.currency || 'EGP'} {profileData.fees}
+                                    </p>
+                                )}
+                            </div>
+
+                            <div>
+                                <label className='block text-xs font-medium text-gray-600 mb-1'>{t('settings.currencyLabel')}</label>
+                                {isEdit ? (
+                                    <input
+                                        type='text'
+                                        maxLength={12}
+                                        className='w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-primary'
+                                        value={profileData.currency || 'EGP'}
+                                        onChange={(e) => setProfileData((prev) => ({ ...prev, currency: e.target.value }))}
+                                    />
+                                ) : (
+                                    <p className='text-sm font-semibold text-gray-800 py-1.5'>
+                                        {profileData.currency || 'EGP'}
                                     </p>
                                 )}
                             </div>

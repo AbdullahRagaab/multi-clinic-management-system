@@ -12,7 +12,7 @@ import { toastApiError, translateApiMessage } from '../utils/apiError'
 const Appointment = () => {
 
     const { docId } = useParams()
-    const { doctors, currencySymbol, backendUrl, token, getDoctosData } = useContext(AppContext)
+    const { doctors, backendUrl, token, getDoctosData } = useContext(AppContext)
     const { t } = useTranslation()
     const daysOfWeek = [t('daysShort.SUN'), t('daysShort.MON'), t('daysShort.TUE'), t('daysShort.WED'), t('daysShort.THU'), t('daysShort.FRI'), t('daysShort.SAT')]
 
@@ -159,7 +159,7 @@ const Appointment = () => {
                         <p className='text-sm text-gray-600 max-w-[700px] mt-1'>{docInfo.about}</p>
                     </div>
 
-                    <p className='text-gray-600 font-medium mt-4'>{t('appointment.fee')} <span className='text-gray-800'>{currencySymbol}{docInfo.fees}</span> </p>
+                    <p className='text-gray-600 font-medium mt-4'>{t('appointment.fee')} <span className='text-gray-800'>{(docInfo.currency || 'EGP') + ' '}{docInfo.fees}</span> </p>
                 </div>
             </div>
 

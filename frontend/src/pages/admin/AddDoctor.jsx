@@ -23,7 +23,8 @@ const AddDoctor = () => {
     const [address1, setAddress1] = useState('')
     const [address2, setAddress2] = useState('')
 
-    const { backendUrl } = useContext(AppContext)
+    const { backendUrl, currency: clinicCurrency } = useContext(AppContext)
+    const [docCurrency, setDocCurrency] = useState('')
     const { t } = useTranslation()
     const { aToken } = useContext(AdminContext)
 
@@ -44,6 +45,7 @@ const AddDoctor = () => {
             formData.append('password', password)
             formData.append('experience', experience)
             formData.append('fees', Number(fees))
+            formData.append('currency', (docCurrency || clinicCurrency || 'EGP').trim())
             formData.append('about', about)
             formData.append('speciality', speciality)
             formData.append('degree', degree)
@@ -123,6 +125,11 @@ const AddDoctor = () => {
                         <div className='flex-1 flex flex-col gap-1'>
                             <p>{t('addDoctor.fees')}</p>
                             <input onChange={e => setFees(e.target.value)} value={fees} className='border rounded px-3 py-2' type="number" placeholder={t('addDoctor.feesPh')} required />
+                        </div>
+
+                        <div className='flex-1 flex flex-col gap-1'>
+                            <p>{t('settings.currencyLabel')}</p>
+                            <input onChange={e => setDocCurrency(e.target.value)} value={docCurrency} maxLength={12} className='border rounded px-3 py-2' type="text" placeholder={clinicCurrency || 'EGP'} />
                         </div>
 
                     </div>
