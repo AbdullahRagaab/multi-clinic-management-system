@@ -5,6 +5,7 @@ import axios from 'axios'
 import { toast } from 'react-toastify'
 import { useTranslation } from 'react-i18next'
 import { dbLabel } from '../i18n/helpers'
+import { toastApiError, translateApiMessage } from '../utils/apiError'
 import { formatSlotDate as formatSlotDateUtil } from '../utils/formatDate'
 
 const MyAppointments = () => {
@@ -28,7 +29,7 @@ const MyAppointments = () => {
 
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
     }
 
@@ -43,12 +44,12 @@ const MyAppointments = () => {
                 toast.success(data.message)
                 getUserAppointments()
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }   
 
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
 
     }

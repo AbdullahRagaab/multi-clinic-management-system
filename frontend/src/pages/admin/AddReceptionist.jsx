@@ -4,6 +4,7 @@ import { toast } from 'react-toastify'
 import { AdminContext } from '../../context/AdminContext'
 import { AppContext } from '../../context/AppContext'
 import { useTranslation } from 'react-i18next'
+import { toastApiError, translateApiMessage } from '../../utils/apiError'
 
 const AddReceptionist = () => {
     const { backendUrl } = useContext(AppContext)
@@ -27,7 +28,7 @@ const AddReceptionist = () => {
                     if (data.branches.length > 0) setBranchId(data.branches[0]._id)
                 }
             } catch (error) {
-                toast.error(error.response?.data?.message || error.message)
+                toastApiError(error)
             }
         }
         load()
@@ -50,10 +51,10 @@ const AddReceptionist = () => {
                 toast.success(t('addRec.created'))
                 setName(''); setEmail(''); setPassword(''); setPhone('')
             } else {
-                toast.error(data.message || t('addRec.failed'))
+                toast.error(data.message ? translateApiMessage(data.message) : t('addRec.failed'))
             }
         } catch (error) {
-            toast.error(error.response?.data?.message || error.message || t('addRec.failed'))
+            toastApiError(error, 'addRec.failed')
         } finally {
             setLoading(false)
         }
