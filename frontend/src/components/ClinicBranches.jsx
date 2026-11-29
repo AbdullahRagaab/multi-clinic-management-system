@@ -51,7 +51,7 @@ const ClinicBranches = () => {
             <div className='text-center space-y-2'>
                 <h2 className='text-3xl font-medium'>Our Clinic Branches</h2>
                 <p className='sm:w-1/2 mx-auto text-center text-sm text-gray-600'>
-                    Visit us at any of our convenient locations equipped with modern ophthalmic diagnostic equipment.
+                    Visit us at any of our branches. Each branch lists its address, phone number and working hours.
                 </p>
             </div>
 
