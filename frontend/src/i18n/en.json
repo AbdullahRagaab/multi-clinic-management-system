@@ -44,7 +44,8 @@
     "addReceptionist": "Add Receptionist",
     "doctorsList": "Doctors List",
     "openVisits": "Open Visits",
-    "profile": "Profile"
+    "profile": "Profile",
+    "settings": "Settings"
   },
   "footer": {
     "tagline": "Clinova brings our clinic branches, doctors and appointments together in one place: request an appointment, keep your visit records, and follow up with the right doctor.",
@@ -106,11 +107,27 @@
     "Saturday": "Saturday"
   },
   "daysShort": {
-    "SUN": "SUN", "MON": "MON", "TUE": "TUE", "WED": "WED", "THU": "THU", "FRI": "FRI", "SAT": "SAT"
+    "SUN": "SUN",
+    "MON": "MON",
+    "TUE": "TUE",
+    "WED": "WED",
+    "THU": "THU",
+    "FRI": "FRI",
+    "SAT": "SAT"
   },
   "months": {
-    "Jan": "Jan", "Feb": "Feb", "Mar": "Mar", "Apr": "Apr", "May": "May", "Jun": "Jun",
-    "Jul": "Jul", "Aug": "Aug", "Sep": "Sep", "Oct": "Oct", "Nov": "Nov", "Dec": "Dec"
+    "Jan": "Jan",
+    "Feb": "Feb",
+    "Mar": "Mar",
+    "Apr": "Apr",
+    "May": "May",
+    "Jun": "Jun",
+    "Jul": "Jul",
+    "Aug": "Aug",
+    "Sep": "Sep",
+    "Oct": "Oct",
+    "Nov": "Nov",
+    "Dec": "Dec"
   },
   "specialities": {
     "General physician": "General physician",
@@ -590,5 +607,14 @@
     "checkedIn": "Patient checked in successfully",
     "failed": "Check-in failed",
     "failed2": "Could not check in — appointment may already be checked in."
+  },
+  "settings": {
+    "title": "Clinic Settings",
+    "currencyLabel": "Currency symbol / code",
+    "currencyHint": "Shown next to every fee, e.g. {{currency}} 100",
+    "save": "Save",
+    "saving": "Saving...",
+    "saved": "Settings saved",
+    "failed": "Failed to save settings"
   }
 }

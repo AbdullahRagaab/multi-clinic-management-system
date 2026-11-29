@@ -44,7 +44,8 @@
     "addReceptionist": "Ajouter un réceptionniste",
     "doctorsList": "Liste des médecins",
     "openVisits": "Visites ouvertes",
-    "profile": "Profil"
+    "profile": "Profil",
+    "settings": "Paramètres"
   },
   "footer": {
     "tagline": "Clinova réunit nos cliniques, nos médecins et vos rendez-vous en un seul endroit : demandez un rendez-vous, gardez vos visites et suivez avec le bon médecin.",
@@ -106,11 +107,27 @@
     "Saturday": "Samedi"
   },
   "daysShort": {
-    "SUN": "DIM", "MON": "LUN", "TUE": "MAR", "WED": "MER", "THU": "JEU", "FRI": "VEN", "SAT": "SAM"
+    "SUN": "DIM",
+    "MON": "LUN",
+    "TUE": "MAR",
+    "WED": "MER",
+    "THU": "JEU",
+    "FRI": "VEN",
+    "SAT": "SAM"
   },
   "months": {
-    "Jan": "janv.", "Feb": "févr.", "Mar": "mars", "Apr": "avr.", "May": "mai", "Jun": "juin",
-    "Jul": "juil.", "Aug": "août", "Sep": "sept.", "Oct": "oct.", "Nov": "nov.", "Dec": "déc."
+    "Jan": "janv.",
+    "Feb": "févr.",
+    "Mar": "mars",
+    "Apr": "avr.",
+    "May": "mai",
+    "Jun": "juin",
+    "Jul": "juil.",
+    "Aug": "août",
+    "Sep": "sept.",
+    "Oct": "oct.",
+    "Nov": "nov.",
+    "Dec": "déc."
   },
   "specialities": {
     "General physician": "Médecin généraliste",
@@ -590,5 +607,14 @@
     "checkedIn": "Patient enregistré avec succès",
     "failed": "Échec de l'enregistrement",
     "failed2": "Impossible d'enregistrer — le rendez-vous est peut-être déjà enregistré."
+  },
+  "settings": {
+    "title": "Paramètres de la clinique",
+    "currencyLabel": "Symbole ou code de la devise",
+    "currencyHint": "Affiché à côté de chaque tarif, ex. {{currency}} 100",
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "saved": "Paramètres enregistrés",
+    "failed": "Échec de l'enregistrement"
   }
 }
