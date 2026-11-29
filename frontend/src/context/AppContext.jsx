@@ -6,8 +6,8 @@ export const AppContext = createContext()
 
 const AppContextProvider = (props) => {
 
-    const currencySymbol = '₹'
-    const currency = import.meta.env.VITE_CURRENCY || '₹'
+    const currencySymbol = 'EGP '
+    const currency = import.meta.env.VITE_CURRENCY || 'EGP'
     const backendUrl = import.meta.env.VITE_BACKEND_URL
 
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]

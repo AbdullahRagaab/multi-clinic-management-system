@@ -15,6 +15,9 @@ const DoctorVisitDetails = () => {
     const [loading, setLoading] = useState(true)
     const [activeTab, setActiveTab] = useState('exam') // 'exam' | 'prescription' | 'followup' | 'close'
 
+    // The eye examination workflow only applies to ophthalmology doctors
+    const isEyeSpecialist = /ophthalm/i.test(visitData?.doctorId?.speciality || '')
+
     // Form states
     // 1. Eye Exam
     const [exam, setExam] = useState({
@@ -101,6 +104,12 @@ const DoctorVisitDetails = () => {
             setLoading(false)
         }
     }
+
+    useEffect(() => {
+        if (visitData && !isEyeSpecialist && activeTab === 'exam') {
+            setActiveTab('prescription')
+        }
+    }, [visitData, isEyeSpecialist, activeTab])
 
     useEffect(() => {
         if (visitId) {
@@ -306,38 +315,40 @@ const DoctorVisitDetails = () => {
 
             {/* Navigation Tabs */}
             <div className='flex border-b border-gray-200 bg-white rounded-t-xl overflow-x-auto shadow-2xs'>
-                <button
-                    onClick={() => setActiveTab('exam')}
-                    className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'exam' ? 'border-primary text-primary bg-blue-50/40' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50/50'}`}
-                >
-                    <FiEye className='text-sm' />
-                    <span>1. Eye Examination</span>
-                </button>
+                {isEyeSpecialist && (
+                    <button
+                        onClick={() => setActiveTab('exam')}
+                        className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'exam' ? 'border-primary text-primary bg-blue-50/40' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50/50'}`}
+                    >
+                        <FiEye className='text-sm' />
+                        <span>1. Eye Examination</span>
+                    </button>
+                )}
                 <button
                     onClick={() => setActiveTab('prescription')}
                     className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'prescription' ? 'border-primary text-primary bg-blue-50/40' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50/50'}`}
                 >
                     <TbEyeglass className='text-base' />
-                    <span>2. Prescription</span>
+                    <span>{isEyeSpecialist ? '2.' : '1.'} Prescription</span>
                 </button>
                 <button
                     onClick={() => setActiveTab('followup')}
                     className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'followup' ? 'border-primary text-primary bg-blue-50/40' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50/50'}`}
                 >
                     <FiCalendar className='text-sm' />
-                    <span>3. Follow-Up</span>
+                    <span>{isEyeSpecialist ? '3.' : '2.'} Follow-Up</span>
                 </button>
                 <button
                     onClick={() => setActiveTab('close')}
                     className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold border-b-2 cursor-pointer transition-all whitespace-nowrap ${activeTab === 'close' ? 'border-primary text-primary bg-blue-50/40' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50/50'}`}
                 >
                     <FiCheckCircle className='text-sm' />
-                    <span>4. Diagnosis & Close Visit</span>
+                    <span>{isEyeSpecialist ? '4.' : '3.'} Diagnosis & Close Visit</span>
                 </button>
             </div>
 
             {/* Tab 1: Eye Examination */}
-            {activeTab === 'exam' && (
+            {isEyeSpecialist && activeTab === 'exam' && (
                 <form onSubmit={handleSaveExam} className='bg-white border border-t-0 border-gray-200 rounded-b-xl p-6 sm:p-8 shadow-sm space-y-6'>
                     <p className='text-base font-semibold text-gray-800 border-b pb-2'>Eye Examination Details</p>
 
@@ -559,6 +570,7 @@ const DoctorVisitDetails = () => {
                     </div>
 
                     {/* Spectacle Rx */}
+                    {isEyeSpecialist && (
                     <div className='p-4 bg-gray-50 rounded-lg border space-y-3'>
                         <p className='text-xs font-bold text-gray-700 uppercase tracking-wider'>Spectacle Prescription (Optional)</p>
                         <div className='overflow-x-auto'>
@@ -600,6 +612,8 @@ const DoctorVisitDetails = () => {
                             </table>
                         </div>
                     </div>
+
+                    )}
 
                     {/* Instructions & Valid Until */}
                     <div className='grid grid-cols-1 md:grid-cols-2 gap-4 text-xs'>

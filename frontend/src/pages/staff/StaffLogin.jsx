@@ -94,7 +94,6 @@ const StaffLogin = () => {
                             {loading ? 'Signing in...' : 'Sign In'}
                         </button>
                     </form>
-                )}
 
             </div>
         </div>
