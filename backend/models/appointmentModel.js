@@ -12,7 +12,10 @@ const appointmentSchema = new mongoose.Schema({
     cancelled: { type: Boolean, default: false },
     payment: { type: Boolean, default: false },
     isCompleted: { type: Boolean, default: false },
-    branchId: { type: String, required: false }
+    branchId: { type: String, required: false },
+    // currency code/symbol the appointment was booked in (free text, e.g. "EGP", "USD", "$").
+    // Records created before this field existed have no value here; display falls back to "EGP".
+    currency: { type: String, default: "EGP", maxlength: 12 }
 })
 
 // indexes for the most common lookups

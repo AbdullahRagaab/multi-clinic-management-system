@@ -6,6 +6,7 @@ import appointmentModel from "../models/appointmentModel.js";
 import BookedSlotModel from "../models/BookedSlotModel.js";
 import VisitModel from "../models/VisitModel.js";
 import { sendError } from '../utils/httpError.js'
+import { getClinicCurrency } from '../utils/clinicSettings.js'
 
 // createAppointmentRequest - patient submits a request
 export const createAppointmentRequest = async (req, res) => {
@@ -159,7 +160,8 @@ export const reviewAppointmentRequest = async (req, res) => {
             const userData = await patientModel.findById(request.patientId).select("-password");
             const docData = await doctorModel.findById(request.doctorId).select("-password");
 
-            // Create Appointment document
+            // Create Appointment document, freezing the currency it was booked in
+            const bookedCurrency = await getClinicCurrency()
             const newAppointment = new appointmentModel({
                 userId: request.patientId.toString(),
                 docId: request.doctorId.toString(),
@@ -169,6 +171,7 @@ export const reviewAppointmentRequest = async (req, res) => {
                 userData: userData || {},
                 docData: docData || {},
                 amount: docData ? docData.fees : 0,
+                currency: bookedCurrency,
                 date: Date.now(),
             });
             await newAppointment.save();
