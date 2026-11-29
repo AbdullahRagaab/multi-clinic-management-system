@@ -15,6 +15,9 @@ const appointmentSchema = new mongoose.Schema({
     branchId: { type: String, required: false },
     // currency code/symbol the appointment was booked in (free text, e.g. "EGP", "USD", "$").
     // Records created before this field existed have no value here; display falls back to "EGP".
+    // a patient's "I paid" claim, reviewed by a receptionist:
+    // { method, handle, amount, currency, receipt?, status: pending|confirmed|rejected, at, reviewedAt? }
+    paymentClaim: { type: Object, default: null },
     currency: { type: String, default: "EGP", maxlength: 12 }
 })
 

@@ -11,6 +11,7 @@ const AppContextProvider = (props) => {
 
     // Clinic-wide currency, editable by the admin (stored in backend settings)
     const [currency, setCurrency] = useState(import.meta.env.VITE_CURRENCY || 'EGP')
+    const [paymentMethods, setPaymentMethods] = useState([])
     const currencySymbol = currency + ' '
     const backendUrl = import.meta.env.VITE_BACKEND_URL
 
@@ -69,6 +70,7 @@ const AppContextProvider = (props) => {
         try {
             const { data } = await axios.get(backendUrl + '/api/settings/public')
             if (data.success && data.settings && data.settings.currency) setCurrency(data.settings.currency)
+            if (data.success && data.settings) setPaymentMethods(data.settings.paymentMethods || [])
         } catch (error) { /* keep the default currency */ }
     }
 
@@ -86,7 +88,7 @@ const AppContextProvider = (props) => {
     const value = {
         doctors, getDoctosData, getSettings,
         currencySymbol,
-        currency,
+        currency, paymentMethods,
         backendUrl,
         token, setToken,
         userData, setUserData, loadUserProfileData,

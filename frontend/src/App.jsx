@@ -25,6 +25,7 @@ import MyFollowUps from './pages/MyFollowUps'
 import StaffLogin from './pages/staff/StaffLogin'
 import StaffDashboard from './pages/staff/StaffDashboard'
 import ConfirmedAppointments from './pages/staff/ConfirmedAppointments'
+import StaffPayments from './pages/staff/StaffPayments'
 
 // Admin / Doctor Layout, Contexts & Pages
 import AdminNavbar from './components/admin/AdminNavbar'
@@ -85,6 +86,7 @@ const App = () => {
         <Route path='/staff/login' element={<StaffLogin />} />
         <Route path='/staff/dashboard' element={<StaffDashboard />} />
         <Route path='/staff/confirmed-appointments' element={<ConfirmedAppointments />} />
+        <Route path='/staff/payments' element={<StaffPayments />} />
 
         {/* ── Admin & Doctor routes ── */}
         <Route path='/admin/login' element={<AdminLogin />} />

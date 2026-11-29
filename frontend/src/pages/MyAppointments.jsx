@@ -5,6 +5,7 @@ import axios from 'axios'
 import { toast } from 'react-toastify'
 import { useTranslation } from 'react-i18next'
 import { dbLabel } from '../i18n/helpers'
+import PaymentPanel from '../components/PaymentPanel'
 import { toastApiError, translateApiMessage } from '../utils/apiError'
 import { formatSlotDate as formatSlotDateUtil } from '../utils/formatDate'
 
@@ -79,7 +80,8 @@ const MyAppointments = () => {
                         </div>
                         <div></div>
                         <div className='flex flex-col gap-2 justify-end text-sm text-center'>
-                            {!item.cancelled && !item.isCompleted && <p className='sm:min-w-48 py-2 text-xs text-gray-500'>{t('myAppointments.paymentAtClinic')}</p>}
+                            {!item.cancelled && !item.isCompleted && !item.payment && <PaymentPanel item={item} onChanged={getUserAppointments} />}
+                            {!item.cancelled && !item.isCompleted && item.payment && <p className='sm:min-w-48 py-2 text-xs text-gray-500'>{t('myAppointments.paymentAtClinic')}</p>}
                             {item.payment && !item.isCompleted && <button className='sm:min-w-48 py-2 border rounded text-[#696969] bg-[#EAEFFF]'>{t('myAppointments.paid')}</button>}
 
                             {item.isCompleted && <button className='sm:min-w-48 py-2 border border-green-500 rounded text-green-500'>{t('myAppointments.completed')}</button>}

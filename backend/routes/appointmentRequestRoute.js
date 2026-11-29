@@ -6,6 +6,8 @@ import {
     reviewAppointmentRequest,
     checkInAppointment,
     getConfirmedAppointmentsForBranch,
+    getPendingPayments,
+    reviewPayment,
 } from "../controllers/appointmentRequestController.js";
 import { authenticate, requireRole } from "../middleware/authRole.js";
 
@@ -33,6 +35,9 @@ appointmentRequestRouter.get(
 );
 
 // Specific named routes MUST come before parameterized /:id routes
+appointmentRequestRouter.get("/payments/pending", authenticate, requireRole("receptionist"), getPendingPayments);
+appointmentRequestRouter.patch("/payments/:appointmentId/review", authenticate, requireRole("receptionist"), reviewPayment);
+
 appointmentRequestRouter.get(
     "/appointments/confirmed",
     authenticate,

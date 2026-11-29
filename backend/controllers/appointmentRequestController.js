@@ -339,3 +339,51 @@ export const getConfirmedAppointmentsForBranch = async (req, res) => {
         return sendError(res, error);
     }
 };
+
+// receptionist: payment claims waiting for confirmation (own branches, plus direct bookings with no branch)
+export const getPendingPayments = async (req, res) => {
+    try {
+        const userBranchIds = (req.user.branchIds || []).map((b) => b.toString());
+        const appointments = await appointmentModel.find({
+            "paymentClaim.status": "pending",
+            cancelled: false,
+            $or: [{ branchId: { $in: userBranchIds } }, { branchId: { $exists: false } }, { branchId: null }],
+        }).sort({ "paymentClaim.at": 1 });
+        res.json({ success: true, appointments });
+    } catch (error) {
+        console.log(error);
+        return sendError(res, error);
+    }
+};
+
+// receptionist: confirm (marks the appointment paid) or reject a payment claim
+export const reviewPayment = async (req, res) => {
+    try {
+        const { appointmentId } = req.params;
+        const { status } = req.body;
+        if (!["confirmed", "rejected"].includes(status)) {
+            return res.status(400).json({ success: false, message: "Invalid status. Must be 'confirmed' or 'rejected'" });
+        }
+        const appointment = await appointmentModel.findById(appointmentId);
+        if (!appointment || !appointment.paymentClaim) {
+            return res.status(404).json({ success: false, message: "Payment claim not found" });
+        }
+        if (appointment.branchId) {
+            const userBranchIds = (req.user.branchIds || []).map((b) => b.toString());
+            if (req.user.role !== "admin" && !userBranchIds.includes(appointment.branchId.toString())) {
+                return res.status(403).json({ success: false, message: "Access Denied: Not authorized for this branch" });
+            }
+        }
+        if (appointment.paymentClaim.status !== "pending") {
+            return res.status(400).json({ success: false, message: "Payment was already reviewed" });
+        }
+        appointment.paymentClaim = { ...appointment.paymentClaim, status, reviewedAt: Date.now(), reviewedBy: String(req.user.id) };
+        appointment.markModified("paymentClaim");
+        if (status === "confirmed") appointment.payment = true;
+        await appointment.save();
+        res.json({ success: true, message: status === "confirmed" ? "Payment confirmed" : "Payment rejected" });
+    } catch (error) {
+        console.log(error);
+        return sendError(res, error);
+    }
+};
