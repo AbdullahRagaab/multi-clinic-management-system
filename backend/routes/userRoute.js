@@ -1,5 +1,5 @@
 import express from 'express';
-import { loginUser, registerUser, getProfile, updateProfile, bookAppointment, submitPaymentClaim, listAppointment, cancelAppointment, paymentRazorpay, verifyRazorpay, paymentStripe, verifyStripe } from '../controllers/userController.js';
+import { loginUser, registerUser, getProfile, updateProfile, bookAppointment, submitPaymentClaim, listAppointment, cancelAppointment, paymentStripe, verifyStripe } from '../controllers/userController.js';
 import upload from '../middleware/multer.js';
 import { authenticate, requireRole } from '../middleware/authRole.js';
 import { authLimiter } from '../middleware/rateLimit.js';
@@ -15,8 +15,6 @@ userRouter.post("/payment-claim", authenticate, requireRole('patient'), submitPa
 userRouter.post("/book-appointment", authenticate, requireRole('patient'), bookAppointment)
 userRouter.get("/appointments", authenticate, requireRole('patient'), listAppointment)
 userRouter.post("/cancel-appointment", authenticate, requireRole('patient'), cancelAppointment)
-userRouter.post("/payment-razorpay", authenticate, requireRole('patient'), paymentRazorpay)
-userRouter.post("/verifyRazorpay", authenticate, requireRole('patient'), verifyRazorpay)
 userRouter.post("/payment-stripe", authenticate, requireRole('patient'), paymentStripe)
 userRouter.post("/verifyStripe", authenticate, requireRole('patient'), verifyStripe)
 
