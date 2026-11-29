@@ -45,6 +45,7 @@ import DoctorDashboard from './pages/admin/DoctorDashboard'
 import DoctorProfile from './pages/admin/DoctorProfile'
 import DoctorOpenVisits from './pages/admin/DoctorOpenVisits'
 import DoctorVisitDetails from './pages/admin/DoctorVisitDetails'
+import ForDoctors from './pages/ForDoctors'
 
 // Layout wrapper that adds Navbar + Footer for patient-facing pages
 const PatientLayout = ({ children }) => (
@@ -108,6 +109,7 @@ const App = () => {
         <Route path='/doctors' element={<PatientLayout><Doctors /></PatientLayout>} />
         <Route path='/doctors/:speciality' element={<PatientLayout><Doctors /></PatientLayout>} />
         <Route path='/login' element={<PatientLayout><Login /></PatientLayout>} />
+        <Route path='/for-doctors' element={<PatientLayout><ForDoctors /></PatientLayout>} />
         <Route path='/about' element={<PatientLayout><About /></PatientLayout>} />
         <Route path='/contact' element={<PatientLayout><Contact /></PatientLayout>} />
         <Route path='/appointment/:docId' element={<PatientLayout><Appointment /></PatientLayout>} />
