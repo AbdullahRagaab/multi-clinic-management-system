@@ -125,9 +125,14 @@ export const reviewAppointmentRequest = async (req, res) => {
         }
 
         if (status === "approved") {
-            const formattedSlotDate = request.preferredDate instanceof Date
-                ? request.preferredDate.toISOString().split("T")[0]
-                : String(request.preferredDate).split("T")[0];
+            // Store d_m_y (1-based month), the same format direct bookings use,
+            // so display formatting and slot-booking keys stay consistent
+            const pd = request.preferredDate instanceof Date
+                ? request.preferredDate
+                : new Date(request.preferredDate);
+            const formattedSlotDate = isNaN(pd.getTime())
+                ? String(request.preferredDate).split("T")[0]
+                : `${pd.getUTCDate()}_${pd.getUTCMonth() + 1}_${pd.getUTCFullYear()}`;
 
             // the doctor must be free at that date and time
             const slotTaken = await BookedSlotModel.findOne({
