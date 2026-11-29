@@ -2,6 +2,7 @@ import { createContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import axios from 'axios'
 import i18n from '../i18n'
+import { toastApiError, translateApiMessage } from '../utils/apiError'
 
 export const AppContext = createContext()
 
@@ -43,11 +44,11 @@ const AppContextProvider = (props) => {
             if (data.success) {
                 setDoctors(data.doctors)
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
     }
 
@@ -59,11 +60,11 @@ const AppContextProvider = (props) => {
             if (data.success) {
                 setUserData(data.userData)
             } else {
-                toast.error(data.message)
+                toast.error(translateApiMessage(data.message))
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            toastApiError(error)
         }
     }
 
