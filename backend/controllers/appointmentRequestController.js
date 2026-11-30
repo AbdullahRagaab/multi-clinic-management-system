@@ -25,11 +25,11 @@ export const createAppointmentRequest = async (req, res) => {
                 return res.status(400).json({ success: false, message: "Invalid doctorId" });
             }
             doctor = await doctorModel.findById(req.body.doctorId);
-            if (!doctor) {
+            if (!doctor || doctor.hidden) {
                 return res.status(404).json({ success: false, message: "Doctor not found" });
             }
         } else {
-            const doctors = await doctorModel.find({}).select("_id").limit(2);
+            const doctors = await doctorModel.find({ hidden: { $ne: true } }).select("_id").limit(2);
             if (doctors.length === 0) {
                 return res.status(404).json({ success: false, message: "No doctor found in system" });
             }
