@@ -18,6 +18,8 @@ const doctorSchema = new mongoose.Schema({
     address: { type: Object, required: true },
     date: { type: Number, required: true },
     available: { type: Boolean, default: true },
+    // hidden doctors stay in the admin panel but do not appear on any public page and cannot be booked
+    hidden: { type: Boolean, default: false },
     slots_booked: { type: Object, default: {} },
 }, { minimize: false })
 
