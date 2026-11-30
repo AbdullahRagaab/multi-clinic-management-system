@@ -19,6 +19,13 @@ const PrescriptionPrint = () => {
     const [doc, setDoc] = useState(null)
     const [state, setState] = useState('loading') // loading | ready | error | login
 
+    // The prescription is a paper document: keep it light even when the app is in dark mode
+    useEffect(() => {
+        const wasDark = document.documentElement.classList.contains('dark')
+        document.documentElement.classList.remove('dark')
+        return () => { if (wasDark) document.documentElement.classList.add('dark') }
+    }, [])
+
     useEffect(() => {
         const load = async () => {
             const tokens = [localStorage.getItem('dToken'), localStorage.getItem('token')].filter(Boolean)

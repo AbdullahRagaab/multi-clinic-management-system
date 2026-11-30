@@ -7,6 +7,7 @@ import { FiLogOut, FiShield } from 'react-icons/fi'
 import DoctorNavbar from './DoctorNavbar'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from '../LanguageSwitcher'
+import ThemeToggle from '../ThemeToggle'
 
 const AdminNavbar = () => {
     const { dToken } = useContext(DoctorContext)
@@ -46,6 +47,7 @@ const AdminNavbar = () => {
             {/* Right: Admin Profile & Logout */}
             <div className='flex items-center gap-2.5 sm:gap-4'>
                 <LanguageSwitcher />
+                <ThemeToggle />
                 <div className='flex items-center gap-2 text-left'>
                     <div className='w-8 h-8 rounded-full bg-purple-50 text-purple-700 flex items-center justify-center border border-purple-200 font-semibold text-xs shadow-xs shrink-0'>
                         <FiShield className='text-xs' />

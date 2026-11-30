@@ -1,5 +1,7 @@
 {
   "common": {
+    "darkMode": "Dunkelmodus",
+    "lightMode": "Hellmodus",
     "language": "Sprache",
     "available": "Verfügbar",
     "notAvailable": "Nicht verfügbar",

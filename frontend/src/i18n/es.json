@@ -1,5 +1,7 @@
 {
   "common": {
+    "darkMode": "Modo oscuro",
+    "lightMode": "Modo claro",
     "language": "Idioma",
     "available": "Disponible",
     "notAvailable": "No Disponible",

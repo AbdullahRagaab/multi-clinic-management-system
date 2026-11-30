@@ -4,6 +4,7 @@ import { assets } from '../../assets/assets'
 import { FiLogOut, FiClock, FiCheckCircle, FiCreditCard } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from '../LanguageSwitcher'
+import ThemeToggle from '../ThemeToggle'
 
 const ReceptionistNavbar = () => {
     const navigate = useNavigate()
@@ -85,6 +86,7 @@ const ReceptionistNavbar = () => {
             {/* Right: Staff Profile & Logout */}
             <div className='flex items-center gap-2.5 sm:gap-4'>
                 <LanguageSwitcher />
+                <ThemeToggle />
                 <div className='flex items-center gap-2 text-left'>
                     <div className='w-8 h-8 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center border border-teal-200 font-semibold text-xs shadow-xs shrink-0'>
                         {staffName.charAt(0).toUpperCase()}
