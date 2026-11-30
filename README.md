@@ -17,6 +17,7 @@ The API runs on a free Render plan, so the first request after a quiet period ca
 - **Appointments per branch.** Patients pick a branch, a doctor and a time. Receptionists approve or reject requests for their own branch only. Slots are reserved atomically, so a doctor cannot be double booked.
 - **Visits and prescriptions per specialty.** Six prescription layouts (ophthalmology, dental, pediatrics, dermatology, cardiology, gynecology). Doctors and patients can download a prescription as a PDF.
 - **Doctor profiles with photos.** Photo upload with a crop and zoom tool, so every face fits the doctor card.
+- **Dark mode.** A sun/moon button in every top bar switches between light and dark. The choice is saved in the browser, and with no saved choice the app follows the device setting.
 - **Six languages with RTL.** English, Arabic (right to left), French, German, Italian and Spanish.
 - **Patient area.** Requests, appointments, prescriptions, follow-ups and a medical profile.
 - **Manual payments.** The patient opens the clinic's payment app (InstaPay, Vodafone Cash and similar), pays outside the site and sends a payment claim. The receptionist confirms or rejects it. No card data touches the app.
@@ -29,6 +30,10 @@ The API runs on a free Render plan, so the first request after a quiet period ca
 | ![Admin doctors](docs/screenshots/04-admin-doctors.jpg) | ![Prescription](docs/screenshots/06-prescription-pdf.jpg) |
 | **Crop and zoom tool** | **Arabic, right to left** |
 | ![Photo crop](docs/screenshots/05-photo-crop.jpg) | ![Arabic prescriptions](docs/screenshots/07-arabic-rtl-prescriptions.jpg) |
+
+| Light | Dark |
+| --- | --- |
+| ![Home, light mode](docs/screenshots/08-home-light.jpg) | ![Home, dark mode](docs/screenshots/08-home-dark.jpg) |
 
 All data in the screenshots is test data.
 
