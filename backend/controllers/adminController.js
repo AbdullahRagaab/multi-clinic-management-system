@@ -3,6 +3,13 @@ import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import appointmentModel from "../models/appointmentModel.js";
 import doctorModel from "../models/doctorModel.js";
+import BookedSlotModel from "../models/BookedSlotModel.js";
+import doctorBranchModel from "../models/doctorBranchModel.js";
+import appointmentRequestModel from "../models/AppointmentRequestModel.js";
+import VisitModel from "../models/VisitModel.js";
+import PrescriptionModel from "../models/PrescriptionModel.js";
+import FollowUpModel from "../models/FollowUpModel.js";
+import EyeExaminationModel from "../models/EyeExaminationModel.js";
 import bcrypt from "bcrypt";
 import validator from "validator";
 import { v2 as cloudinary } from "cloudinary";
@@ -187,6 +194,79 @@ const replaceDoctorPhoto = async (req, res) => {
     }
 }
 
+const isObjectId = (v) => typeof v === 'string' && /^[0-9a-fA-F]{24}$/.test(v)
+
+// admin: hide a doctor from every public page (or show them again). Nothing is deleted.
+const setDoctorHidden = async (req, res) => {
+    try {
+        const { docId, hidden } = req.body
+        if (!isObjectId(docId) || typeof hidden !== 'boolean') {
+            return res.json({ success: false, message: 'Invalid doctor' })
+        }
+        const doc = await doctorModel.findByIdAndUpdate(docId, { hidden }, { new: true }).select('_id hidden')
+        if (!doc) return res.json({ success: false, message: 'Doctor not found' })
+        res.json({ success: true, message: hidden ? 'Doctor hidden' : 'Doctor visible', hidden: doc.hidden })
+    } catch (error) {
+        console.log(error)
+        return sendError(res, error)
+    }
+}
+
+// what would be affected if this doctor were deleted (shown in the confirm dialog)
+const deleteImpact = async (docId) => {
+    const [appointments, activeAppointments, requests, visits, prescriptions, followUps, eyeExams] = await Promise.all([
+        appointmentModel.countDocuments({ docId }),
+        appointmentModel.countDocuments({ docId, cancelled: false, isCompleted: false }),
+        appointmentRequestModel.countDocuments({ doctorId: docId }),
+        VisitModel.countDocuments({ doctorId: docId }),
+        PrescriptionModel.countDocuments({ doctorId: docId }),
+        FollowUpModel.countDocuments({ doctorId: docId }),
+        EyeExaminationModel.countDocuments({ doctorId: docId }),
+    ])
+    const medicalRecords = visits + prescriptions + followUps + eyeExams
+    return { appointments, activeAppointments, requests, medicalRecords }
+}
+
+const doctorDeleteInfo = async (req, res) => {
+    try {
+        const { docId } = req.query
+        if (!isObjectId(docId)) return res.json({ success: false, message: 'Invalid doctor' })
+        const doc = await doctorModel.findById(docId).select('name')
+        if (!doc) return res.json({ success: false, message: 'Doctor not found' })
+        const impact = await deleteImpact(docId)
+        res.json({ success: true, name: doc.name, ...impact, canDelete: impact.medicalRecords === 0 })
+    } catch (error) {
+        console.log(error)
+        return sendError(res, error)
+    }
+}
+
+// admin: delete a doctor for good.
+// - A doctor with medical records (visits, prescriptions, follow-ups, eye exams) is refused: those belong to patients, hide the doctor instead.
+// - Upcoming appointments are cancelled, finished and cancelled ones stay as history (each keeps a copy of the doctor's details).
+// - The doctor's booking requests, reserved slots and branch assignments are removed so nothing points at a missing doctor.
+const deleteDoctor = async (req, res) => {
+    try {
+        const { docId } = req.body
+        if (!isObjectId(docId)) return res.json({ success: false, message: 'Invalid doctor' })
+        const doc = await doctorModel.findById(docId).select('_id')
+        if (!doc) return res.json({ success: false, message: 'Doctor not found' })
+        const impact = await deleteImpact(docId)
+        if (impact.medicalRecords > 0) {
+            return res.json({ success: false, message: 'Doctor has medical records and cannot be deleted. Hide the doctor instead' })
+        }
+        const cancelled = await appointmentModel.updateMany({ docId, cancelled: false, isCompleted: false }, { cancelled: true })
+        await BookedSlotModel.deleteMany({ doctorId: docId })
+        await appointmentRequestModel.deleteMany({ doctorId: docId })
+        await doctorBranchModel.deleteMany({ doctorId: docId })
+        await doctorModel.deleteOne({ _id: docId })
+        res.json({ success: true, message: 'Doctor deleted', cancelledAppointments: cancelled.modifiedCount ?? impact.activeAppointments })
+    } catch (error) {
+        console.log(error)
+        return sendError(res, error)
+    }
+}
+
 const allDoctors = async (req, res) => {
     try {
 
@@ -230,5 +310,8 @@ export {
     allDoctors,
     setDoctorPaymentMethods,
     replaceDoctorPhoto,
+    setDoctorHidden,
+    doctorDeleteInfo,
+    deleteDoctor,
     adminDashboard
 }

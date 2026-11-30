@@ -140,8 +140,8 @@ const bookAppointment = async (req, res) => {
             return res.status(400).json({ success: false, message: 'Invalid booking details' })
         }
 
-        const docCheck = await doctorModel.findById(docId).select("available")
-        if (!docCheck) {
+        const docCheck = await doctorModel.findById(docId).select("available hidden")
+        if (!docCheck || docCheck.hidden) {
             return res.status(404).json({ success: false, message: 'Doctor not found' })
         }
         if (!docCheck.available) {
@@ -157,7 +157,7 @@ const bookAppointment = async (req, res) => {
         // so two people booking the same slot at the same moment cannot both win
         const slotKey = `slots_booked.${slotDate}`
         const docData = await doctorModel.findOneAndUpdate(
-            { _id: docId, available: true, [slotKey]: { $ne: slotTime } },
+            { _id: docId, available: true, hidden: { $ne: true }, [slotKey]: { $ne: slotTime } },
             { $push: { [slotKey]: slotTime } },
             { new: true }
         ).select("-password")

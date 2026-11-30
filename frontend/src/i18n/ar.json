@@ -371,7 +371,23 @@
   "doctorsList": {
     "heading": "كل الأطباء",
     "changePhoto": "تغيير الصورة",
-    "photoUpdated": "تم تحديث الصورة"
+    "photoUpdated": "تم تحديث الصورة",
+    "hide": "إخفاء",
+    "show": "إظهار",
+    "hiddenBadge": "مخفي من الصفحات العامة",
+    "hiddenHint": "الطبيب المخفي مش بيظهر في الموقع ومينفعش حد يحجز عنده.",
+    "delete": "حذف",
+    "deleteTitle": "حذف {{name}}؟",
+    "deleteBody": "هيتحذف الطبيب نهائيا ومينفعش الرجوع في ده.",
+    "deleteUpcoming": "مواعيد جاية هتتلغي: {{count}}",
+    "deleteHistory": "مواعيد قديمة أو ملغية هتفضل كسجل: {{count}}",
+    "deleteRequests": "طلبات حجز هتتشال: {{count}}",
+    "deleteBlocked": "{{name}} عنده سجلات طبية (زيارات أو روشتات أو متابعات)، فمينفعش يتحذف. أخفيه بدل كده.",
+    "deleteConfirm": "حذف الطبيب",
+    "checking": "جاري الفحص...",
+    "deleted": "تم حذف الطبيب",
+    "hiddenDone": "تم إخفاء الطبيب",
+    "shownDone": "الطبيب ظاهر دلوقتي"
   },
   "addDoctor": {
     "heading": "إضافة طبيب",
@@ -660,7 +676,8 @@
     "doctorid_is_required_when_the_clinic_has_more_than_one_doctor": "من فضلك اختر الطبيب",
     "duedate_is_required": "التاريخ مطلوب",
     "network_error": "مشكلة في الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",
-    "generic": "حدث خطأ ما. حاول مرة أخرى."
+    "generic": "حدث خطأ ما. حاول مرة أخرى.",
+    "doctor_has_medical_records_and_cannot_be_deleted_hide_the_doctor_instead": "الطبيب عنده سجلات طبية ومينفعش يتحذف. أخفيه بدل كده"
   },
   "payments": {
     "title": "تطبيقات الدفع",

@@ -371,7 +371,23 @@
   "doctorsList": {
     "heading": "Tutti i Medici",
     "changePhoto": "Cambia foto",
-    "photoUpdated": "Foto aggiornata"
+    "photoUpdated": "Foto aggiornata",
+    "hide": "Nascondi",
+    "show": "Mostra",
+    "hiddenBadge": "Nascosto nelle pagine pubbliche",
+    "hiddenHint": "Un medico nascosto non compare sul sito e non può essere prenotato.",
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare {{name}}?",
+    "deleteBody": "Il medico viene eliminato definitivamente. Non si può annullare.",
+    "deleteUpcoming": "Appuntamenti futuri che verranno annullati: {{count}}",
+    "deleteHistory": "Appuntamenti passati o annullati conservati nello storico: {{count}}",
+    "deleteRequests": "Richieste di prenotazione che verranno rimosse: {{count}}",
+    "deleteBlocked": "{{name}} ha cartelle mediche (visite, prescrizioni o controlli), quindi non può essere eliminato. Nascondi il medico invece.",
+    "deleteConfirm": "Elimina medico",
+    "checking": "Controllo...",
+    "deleted": "Medico eliminato",
+    "hiddenDone": "Medico nascosto",
+    "shownDone": "Medico visibile"
   },
   "addDoctor": {
     "heading": "Aggiungi Medico",
@@ -660,7 +676,8 @@
     "doctorid_is_required_when_the_clinic_has_more_than_one_doctor": "Scegli un medico",
     "duedate_is_required": "La data è obbligatoria",
     "network_error": "Problema di rete. Controlla la connessione e riprova.",
-    "generic": "Qualcosa è andato storto. Riprova."
+    "generic": "Qualcosa è andato storto. Riprova.",
+    "doctor_has_medical_records_and_cannot_be_deleted_hide_the_doctor_instead": "Il medico ha cartelle mediche e non può essere eliminato. Nascondilo invece"
   },
   "payments": {
     "title": "App di pagamento",

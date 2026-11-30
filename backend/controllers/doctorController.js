@@ -94,7 +94,7 @@ const appointmentComplete = async (req, res) => {
 const doctorList = async (req, res) => {
     try {
 
-        const doctors = await doctorModel.find({}).select(['-password', '-email', '-paymentMethods'])
+        const doctors = await doctorModel.find({ hidden: { $ne: true } }).select(['-password', '-email', '-paymentMethods'])
         res.json({ success: true, doctors })
 
     } catch (error) {

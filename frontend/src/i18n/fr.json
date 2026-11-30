@@ -371,7 +371,23 @@
   "doctorsList": {
     "heading": "Tous les médecins",
     "changePhoto": "Changer la photo",
-    "photoUpdated": "Photo mise à jour"
+    "photoUpdated": "Photo mise à jour",
+    "hide": "Masquer",
+    "show": "Afficher",
+    "hiddenBadge": "Masqué sur les pages publiques",
+    "hiddenHint": "Un médecin masqué n'apparaît pas sur le site et ne peut pas être réservé.",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer {{name}} ?",
+    "deleteBody": "Le médecin sera supprimé définitivement. Cette action est irréversible.",
+    "deleteUpcoming": "Rendez-vous à venir qui seront annulés : {{count}}",
+    "deleteHistory": "Rendez-vous passés ou annulés conservés dans l'historique : {{count}}",
+    "deleteRequests": "Demandes de rendez-vous qui seront supprimées : {{count}}",
+    "deleteBlocked": "{{name}} a des dossiers médicaux (visites, ordonnances ou suivis) : ce médecin ne peut pas être supprimé. Masquez-le à la place.",
+    "deleteConfirm": "Supprimer le médecin",
+    "checking": "Vérification...",
+    "deleted": "Médecin supprimé",
+    "hiddenDone": "Médecin masqué",
+    "shownDone": "Médecin visible"
   },
   "addDoctor": {
     "heading": "Ajouter un médecin",
@@ -660,7 +676,8 @@
     "doctorid_is_required_when_the_clinic_has_more_than_one_doctor": "Veuillez choisir un médecin",
     "duedate_is_required": "Une date est requise",
     "network_error": "Problème de connexion. Vérifiez votre connexion et réessayez.",
-    "generic": "Une erreur s'est produite. Veuillez réessayer."
+    "generic": "Une erreur s'est produite. Veuillez réessayer.",
+    "doctor_has_medical_records_and_cannot_be_deleted_hide_the_doctor_instead": "Ce médecin a des dossiers médicaux et ne peut pas être supprimé. Masquez-le à la place"
   },
   "payments": {
     "title": "Applications de paiement",
