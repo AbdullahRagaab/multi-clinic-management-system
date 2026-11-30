@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import { FiLogOut, FiUser } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from '../LanguageSwitcher'
+import ThemeToggle from '../ThemeToggle'
 
 const DoctorNavbar = () => {
     const { dToken, setDToken, profileData, getProfileData } = useContext(DoctorContext)
@@ -43,6 +44,7 @@ const DoctorNavbar = () => {
             {/* Right: Profile & Logout */}
             <div className='flex items-center gap-2.5 sm:gap-4'>
                 <LanguageSwitcher />
+                <ThemeToggle />
                 <div className='flex items-center gap-2 text-left'>
                     {profileData && profileData.image ? (
                         <img

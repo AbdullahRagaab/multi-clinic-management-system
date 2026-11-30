@@ -2,6 +2,7 @@ import React, { useContext } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
+import { useTheme } from './utils/theme'
 
 // Patient Layout & Components
 import Navbar from './components/Navbar'
@@ -80,9 +81,10 @@ const AdminLayout = ({ children }) => {
 }
 
 const App = () => {
+  const [theme] = useTheme()
   return (
     <>
-      <ToastContainer />
+      <ToastContainer theme={theme} />
       <Routes>
         {/* ── Staff routes — standalone UI ── */}
         <Route path='/staff/login' element={<StaffLogin />} />

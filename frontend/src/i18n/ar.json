@@ -1,5 +1,7 @@
 {
   "common": {
+    "darkMode": "الوضع الداكن",
+    "lightMode": "الوضع الفاتح",
     "language": "اللغة",
     "available": "متاح",
     "notAvailable": "غير متاح",
