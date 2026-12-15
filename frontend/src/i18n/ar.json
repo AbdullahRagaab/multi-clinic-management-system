@@ -191,7 +191,8 @@
     "haveAccount": "لديك حساب بالفعل؟",
     "loginHere": "سجل الدخول من هنا",
     "noAccount": "تريد إنشاء حساب جديد؟",
-    "clickHere": "اضغط هنا"
+    "clickHere": "اضغط هنا",
+    "phone": "رقم الموبايل"
   },
   "appointment": {
     "about": "نبذة",
@@ -387,7 +388,16 @@
     "checking": "جاري الفحص...",
     "deleted": "تم حذف الطبيب",
     "hiddenDone": "تم إخفاء الطبيب",
-    "shownDone": "الطبيب ظاهر دلوقتي"
+    "shownDone": "الطبيب ظاهر دلوقتي",
+    "edit": "تعديل البيانات",
+    "editTitle": "تعديل {{name}}",
+    "editName": "الاسم",
+    "editDegree": "الدرجة العلمية",
+    "editFees": "سعر الكشف",
+    "editAbout": "نبذة",
+    "save": "حفظ",
+    "saving": "جاري الحفظ...",
+    "updated": "تم تحديث بيانات الدكتور"
   },
   "addDoctor": {
     "heading": "إضافة طبيب",
@@ -677,7 +687,17 @@
     "duedate_is_required": "التاريخ مطلوب",
     "network_error": "مشكلة في الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",
     "generic": "حدث خطأ ما. حاول مرة أخرى.",
-    "doctor_has_medical_records_and_cannot_be_deleted_hide_the_doctor_instead": "الطبيب عنده سجلات طبية ومينفعش يتحذف. أخفيه بدل كده"
+    "doctor_has_medical_records_and_cannot_be_deleted_hide_the_doctor_instead": "الطبيب عنده سجلات طبية ومينفعش يتحذف. أخفيه بدل كده",
+    "please_enter_your_phone_number": "من فضلك اكتب رقم الموبايل",
+    "please_enter_a_valid_phone_number": "من فضلك اكتب رقم موبايل صحيح",
+    "a_patient_with_this_email_already_exists": "في مريض مسجل بنفس الإيميل ده",
+    "please_enter_the_doctor_name": "من فضلك اكتب اسم الدكتور",
+    "please_enter_the_degree": "من فضلك اكتب الدرجة العلمية",
+    "please_enter_the_about_text": "من فضلك اكتب النبذة",
+    "please_enter_a_valid_fee": "من فضلك اكتب سعر كشف صحيح",
+    "doctor_details_updated": "تم تحديث بيانات الدكتور",
+    "patient_added": "تمت إضافة المريض",
+    "missing_required_fields_name_email_password_phone": "اكمل الاسم والإيميل وكلمة السر والموبايل"
   },
   "payments": {
     "title": "تطبيقات الدفع",
@@ -755,5 +775,23 @@
     "zoom": "تكبير",
     "apply": "استخدم الصورة",
     "cancel": "إلغاء"
+  },
+  "staffPatient": {
+    "addPatient": "إضافة مريض",
+    "heading": "إضافة مريض جديد",
+    "subheading": "سجّل بيانات مريض جه الاستقبال بنفسه.",
+    "name": "الاسم بالكامل",
+    "email": "الإيميل",
+    "phone": "الموبايل",
+    "password": "كلمة سر مؤقتة",
+    "gender": "النوع",
+    "male": "ذكر",
+    "female": "أنثى",
+    "dob": "تاريخ الميلاد",
+    "submit": "إضافة المريض",
+    "adding": "جاري الإضافة...",
+    "added": "تمت إضافة المريض",
+    "hint": "اعطي المريض كلمة السر عشان يقدر يدخل بيها.",
+    "done": "إضافة مريض آخر"
   }
 }

@@ -191,7 +191,8 @@
     "haveAccount": "Sie haben bereits ein Konto?",
     "loginHere": "Hier anmelden",
     "noAccount": "Neues Konto erstellen?",
-    "clickHere": "Hier klicken"
+    "clickHere": "Hier klicken",
+    "phone": "Telefonnummer"
   },
   "appointment": {
     "about": "Über",
@@ -387,7 +388,16 @@
     "checking": "Wird geprüft...",
     "deleted": "Arzt gelöscht",
     "hiddenDone": "Arzt ausgeblendet",
-    "shownDone": "Arzt sichtbar"
+    "shownDone": "Arzt sichtbar",
+    "edit": "Daten bearbeiten",
+    "editTitle": "{{name}} bearbeiten",
+    "editName": "Name",
+    "editDegree": "Abschluss",
+    "editFees": "Konsultationsgebühr",
+    "editAbout": "Über",
+    "save": "Speichern",
+    "saving": "Speichern...",
+    "updated": "Daten des Arztes aktualisiert"
   },
   "addDoctor": {
     "heading": "Arzt hinzufügen",
@@ -677,7 +687,17 @@
     "duedate_is_required": "Ein Datum ist erforderlich",
     "network_error": "Netzwerkproblem. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
-    "doctor_has_medical_records_and_cannot_be_deleted_hide_the_doctor_instead": "Der Arzt hat medizinische Aufzeichnungen und kann nicht gelöscht werden. Blenden Sie ihn stattdessen aus"
+    "doctor_has_medical_records_and_cannot_be_deleted_hide_the_doctor_instead": "Der Arzt hat medizinische Aufzeichnungen und kann nicht gelöscht werden. Blenden Sie ihn stattdessen aus",
+    "please_enter_your_phone_number": "Bitte geben Sie Ihre Telefonnummer ein",
+    "please_enter_a_valid_phone_number": "Bitte geben Sie eine gültige Telefonnummer ein",
+    "a_patient_with_this_email_already_exists": "Ein Patient mit dieser E-Mail existiert bereits",
+    "please_enter_the_doctor_name": "Bitte geben Sie den Namen des Arztes ein",
+    "please_enter_the_degree": "Bitte geben Sie den Abschluss ein",
+    "please_enter_the_about_text": "Bitte geben Sie die Beschreibung ein",
+    "please_enter_a_valid_fee": "Bitte geben Sie eine gültige Gebühr ein",
+    "doctor_details_updated": "Daten des Arztes aktualisiert",
+    "patient_added": "Patient hinzugefügt",
+    "missing_required_fields_name_email_password_phone": "Name, E-Mail, Passwort und Telefon ausfüllen"
   },
   "payments": {
     "title": "Zahlungs-Apps",
@@ -755,5 +775,23 @@
     "zoom": "Zoom",
     "apply": "Foto verwenden",
     "cancel": "Abbrechen"
+  },
+  "staffPatient": {
+    "addPatient": "Patient hinzufügen",
+    "heading": "Neuen Patienten anlegen",
+    "subheading": "Legen Sie die Akte für einen Patienten an, der zur Anmeldung kam.",
+    "name": "Vollständiger Name",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "password": "Vorläufiges Passwort",
+    "gender": "Geschlecht",
+    "male": "Männlich",
+    "female": "Weiblich",
+    "dob": "Geburtsdatum",
+    "submit": "Patient hinzufügen",
+    "adding": "Hinzufügen...",
+    "added": "Patient hinzugefügt",
+    "hint": "Geben Sie dem Patienten das Passwort, damit er sich anmelden kann.",
+    "done": "Weiteren hinzufügen"
   }
 }

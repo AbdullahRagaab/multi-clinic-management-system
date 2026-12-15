@@ -10,6 +10,8 @@ import { sendError } from '../utils/httpError.js'
 import { getClinicCurrency } from '../utils/clinicSettings.js'
 import settingsModel from '../models/settingsModel.js'
 import { PAYMENT_METHOD_KEYS, effectivePaymentMethods } from '../utils/paymentMethods.js'
+import doctorBranchModel from '../models/doctorBranchModel.js'
+import BookedSlotModel from '../models/BookedSlotModel.js'
 
 // Gateway Initialize
 const stripeInstance = new stripe(process.env.STRIPE_SECRET_KEY)
@@ -17,11 +19,20 @@ const stripeInstance = new stripe(process.env.STRIPE_SECRET_KEY)
 const registerUser = async (req, res) => {
 
     try {
-        const { name, email, password } = req.body;
+        const { name, email, password, phone } = req.body;
 
         // checking for all data to register user
         if (!name || !email || !password) {
             return res.json({ success: false, message: 'Missing Details' })
+        }
+
+        // the clinic calls the patient before the visit, so the phone is required and kept as typed
+        const cleanPhone = typeof phone === 'string' ? phone.trim() : ''
+        if (!cleanPhone) {
+            return res.json({ success: false, message: 'Please enter your phone number' })
+        }
+        if (!/^[+0-9][0-9\s()\-]{5,19}$/.test(cleanPhone)) {
+            return res.json({ success: false, message: 'Please enter a valid phone number' })
         }
 
         // validating email format
@@ -42,6 +53,7 @@ const registerUser = async (req, res) => {
             name,
             email,
             password: hashedPassword,
+            phone: cleanPhone,
         }
 
         const newUser = new userModel(userData)
@@ -169,6 +181,11 @@ const bookAppointment = async (req, res) => {
         const docInfo = docData.toObject()
         delete docInfo.slots_booked
 
+        // the branch the appointment belongs to: reception only sees appointments of its own
+        // branches, so a direct booking has to carry one. The doctor's first active branch is used.
+        const docBranch = await doctorBranchModel.findOne({ doctorId: docId, isActive: true }).sort({ _id: 1 })
+        const branchId = docBranch ? docBranch.branchId : undefined
+
         // freeze the doctor's currency on the booking, so a later currency change
         // (on the doctor or the clinic) never re-labels what this appointment was priced in
         const bookedCurrency = docData.currency || await getClinicCurrency()
@@ -183,9 +200,20 @@ const bookAppointment = async (req, res) => {
                 currency: bookedCurrency,
                 slotTime,
                 slotDate,
+                branchId,
                 date: Date.now()
             })
             await newAppointment.save()
+
+            // keep the slot table in step with the doctor's own slot list, so the same
+            // slot cannot be sold twice through the request flow
+            if (branchId) {
+                try {
+                    await BookedSlotModel.create({ doctorId: docId, branchId, slotDate, slotTime, appointmentId: newAppointment._id, isBlocked: true })
+                } catch (slotError) {
+                    // already recorded (or raced) - the doctor's slots_booked list is the source of truth
+                }
+            }
         } catch (saveError) {
             // give the slot back if the appointment could not be saved
             await doctorModel.updateOne({ _id: docId }, { $pull: { [slotKey]: slotTime } })

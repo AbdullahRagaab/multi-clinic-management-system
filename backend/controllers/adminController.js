@@ -302,6 +302,50 @@ const adminDashboard = async (req, res) => {
     }
 }
 
+// Admin edits the details a doctor cannot be trusted to leave blank forever: name, degree, fees, about.
+const updateDoctor = async (req, res) => {
+    try {
+        const { docId, name, degree, about, fees, speciality, experience, currency } = req.body
+
+        if (!docId) {
+            return res.json({ success: false, message: 'Missing Details' })
+        }
+
+        const doctor = await doctorModel.findById(docId)
+        if (!doctor) {
+            return res.status(404).json({ success: false, message: 'Doctor not found' })
+        }
+
+        if (name !== undefined) {
+            if (typeof name !== 'string' || !name.trim()) return res.json({ success: false, message: 'Please enter the doctor name' })
+            doctor.name = name.trim().slice(0, 120)
+        }
+        if (degree !== undefined) {
+            if (typeof degree !== 'string' || !degree.trim()) return res.json({ success: false, message: 'Please enter the degree' })
+            doctor.degree = degree.trim().slice(0, 120)
+        }
+        if (about !== undefined) {
+            if (typeof about !== 'string' || !about.trim()) return res.json({ success: false, message: 'Please enter the about text' })
+            doctor.about = about.trim().slice(0, 1000)
+        }
+        if (fees !== undefined && fees !== '') {
+            const feeValue = Number(fees)
+            if (!Number.isFinite(feeValue) || feeValue < 0) return res.json({ success: false, message: 'Please enter a valid fee' })
+            doctor.fees = feeValue
+        }
+        if (speciality !== undefined && typeof speciality === 'string' && speciality.trim()) doctor.speciality = speciality.trim()
+        if (experience !== undefined && typeof experience === 'string' && experience.trim()) doctor.experience = experience.trim().slice(0, 40)
+        if (currency !== undefined && typeof currency === 'string' && currency.trim()) doctor.currency = currency.trim().slice(0, 12)
+
+        await doctor.save()
+
+        res.json({ success: true, message: 'Doctor details updated' })
+    } catch (error) {
+        console.log(error)
+        return sendError(res, error)
+    }
+}
+
 export {
     loginAdmin,
     appointmentsAdmin,
@@ -310,6 +354,7 @@ export {
     allDoctors,
     setDoctorPaymentMethods,
     replaceDoctorPhoto,
+    updateDoctor,
     setDoctorHidden,
     doctorDeleteInfo,
     deleteDoctor,

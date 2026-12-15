@@ -1,7 +1,8 @@
 import React from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { assets } from '../../assets/assets'
-import { FiLogOut, FiClock, FiCheckCircle, FiCreditCard } from 'react-icons/fi'
+import BrandLogo from '../BrandLogo'
+import { FiLogOut, FiClock, FiCheckCircle, FiCreditCard, FiUserPlus } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from '../LanguageSwitcher'
 import ThemeToggle from '../ThemeToggle'
@@ -24,15 +25,15 @@ const ReceptionistNavbar = () => {
     const isPending = location.pathname === '/staff/dashboard'
     const isPayments = location.pathname === '/staff/payments'
     const isConfirmed = location.pathname === '/staff/confirmed-appointments'
+    const isAddPatient = location.pathname === '/staff/add-patient'
 
     return (
         <header className='sticky top-0 z-30 flex justify-between items-center px-4 sm:px-8 py-3.5 border-b border-gray-200 bg-white/95 backdrop-blur-md shadow-xs'>
             {/* Left: Logo & Portal Badge */}
             <div className='flex items-center gap-2.5 sm:gap-3.5'>
-                <img
+                <BrandLogo
                     onClick={() => navigate('/staff/dashboard')}
                     className='w-28 sm:w-36 h-auto cursor-pointer hover:opacity-90 transition-opacity'
-                    src={assets.clinovaLogo}
                     alt='Clinova Logo'
                 />
                 <span className='px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide border bg-teal-50 text-teal-700 border-teal-200 capitalize'>
@@ -41,7 +42,7 @@ const ReceptionistNavbar = () => {
             </div>
 
             {/* Center: Navigation Links / Segmented Tabs */}
-            <nav className='flex items-center gap-1 bg-gray-100/90 p-1 rounded-xl border border-gray-200/70'>
+            <nav className='flex items-center gap-1 bg-gray-100/90 p-1 rounded-xl border border-gray-200/70 max-w-full overflow-x-auto shrink min-w-0'>
                 <button
                     onClick={() => navigate('/staff/dashboard')}
                     className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
@@ -67,6 +68,18 @@ const ReceptionistNavbar = () => {
                     <FiCheckCircle className='text-xs shrink-0' />
                     <span className='hidden md:inline'>{t('staff.confirmedAppointments')}</span>
                     <span className='md:hidden text-[11px]'>{t('staff.confirmedShort')}</span>
+                </button>
+                <button
+                    onClick={() => navigate('/staff/add-patient')}
+                    className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+                        isAddPatient
+                            ? 'bg-white text-primary shadow-xs font-semibold'
+                            : 'text-gray-600 hover:text-gray-900 hover:bg-white/60'
+                    }`}
+                    title={t('staffPatient.addPatient')}
+                >
+                    <FiUserPlus className='text-xs shrink-0' />
+                    <span className='hidden md:inline'>{t('staffPatient.addPatient')}</span>
                 </button>
                 <button
                     onClick={() => navigate('/staff/payments')}

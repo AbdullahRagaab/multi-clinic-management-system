@@ -48,7 +48,7 @@ const Sidebar = () => {
                 </ul>
             )}
 
-            {dToken && (
+            {dToken && !aToken && (
                 <ul className='space-y-1'>
                     <NavLink to='/doctor-dashboard' className={navItemClass}>
                         <FiGrid className='text-lg shrink-0' />

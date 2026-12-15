@@ -4,6 +4,7 @@ import axios from 'axios'
 import { toast } from 'react-toastify'
 import { useTranslation } from 'react-i18next'
 import { toastApiError, translateApiMessage } from '../../utils/apiError'
+import BrandLogo from '../../components/BrandLogo'
 
 const StaffLogin = () => {
     const navigate = useNavigate()
@@ -51,6 +52,7 @@ const StaffLogin = () => {
             <div className='w-full max-w-md border rounded-xl p-8 shadow-sm bg-white'>
                 {/* Header */}
                 <div className='mb-6 text-center space-y-1'>
+                    <BrandLogo className='w-32 h-auto mx-auto mb-3' />
                     <p className='text-2xl font-semibold text-gray-800'>{t('staffLogin.heading')}</p>
                     <p className='text-xs text-gray-500'>
                         {t('staffLogin.subheading')}

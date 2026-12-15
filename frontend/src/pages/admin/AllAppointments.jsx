@@ -37,7 +37,7 @@ const AllAppointments = () => {
                         <div className='flex items-center gap-2'>
                             <img src={item.userData.image} className='w-8 rounded-full' alt="" /> <p>{item.userData.name}</p>
                         </div>
-                        <p className='max-sm:hidden'>{calculateAge(item.userData.dob)}</p>
+                        <p className='max-sm:hidden'>{calculateAge(item.userData.dob) || t('common.na')}</p>
                         <p>{slotDateFormat(item.slotDate)}, {item.slotTime}</p>
                         <div className='flex items-center gap-2'>
                             <img src={item.docData.image} className='w-8 rounded-full bg-gray-200' alt="" /> <p>{item.docData.name}</p>
