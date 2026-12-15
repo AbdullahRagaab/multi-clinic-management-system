@@ -77,11 +77,11 @@ const AddDoctor = () => {
     }
 
     return (
-        <form onSubmit={onSubmitHandler} className='m-5 w-full'>
+        <form onSubmit={onSubmitHandler} className='m-5 max-w-4xl'>
 
             <p className='mb-3 text-lg font-medium'>{t('addDoctor.heading')}</p>
 
-            <div className='bg-white px-8 py-8 border rounded w-full max-w-4xl max-h-[80vh] overflow-y-scroll'>
+            <div className='bg-white px-4 sm:px-8 py-8 border rounded w-full max-w-4xl max-h-[80vh] overflow-y-scroll'>
                 <div className='flex items-center gap-4 mb-8 text-gray-500'>
                     <label htmlFor="doc-img">
                         <img className='w-16 h-16 object-cover bg-gray-100 rounded-full cursor-pointer' src={docImg ? URL.createObjectURL(docImg) : assets.upload_area} alt="" />
@@ -90,28 +90,28 @@ const AddDoctor = () => {
                     <p>{t('addDoctor.upload1')} <br /> {t('addDoctor.upload2')}</p>
                 </div>
 
-                <div className='flex flex-col lg:flex-row items-start gap-10 text-gray-600'>
+                <div className='flex flex-col lg:flex-row items-start gap-6 lg:gap-10 w-full text-gray-600'>
 
-                    <div className='w-full lg:flex-1 flex flex-col gap-4'>
+                    <div className='w-full min-w-0 lg:flex-1 flex flex-col gap-4'>
 
                         <div className='flex-1 flex flex-col gap-1'>
                             <p>{t('addDoctor.name')}</p>
-                            <input onChange={e => setName(e.target.value)} value={name} className='border rounded px-3 py-2' type="text" placeholder={t('addDoctor.namePh')} required />
+                            <input onChange={e => setName(e.target.value)} value={name} className='border rounded px-3 py-2 w-full min-w-0' type="text" placeholder={t('addDoctor.namePh')} required />
                         </div>
 
                         <div className='flex-1 flex flex-col gap-1'>
                             <p>{t('addDoctor.email')}</p>
-                            <input onChange={e => setEmail(e.target.value)} value={email} className='border rounded px-3 py-2' type="email" placeholder={t('addDoctor.emailPh')} required />
+                            <input onChange={e => setEmail(e.target.value)} value={email} className='border rounded px-3 py-2 w-full min-w-0' type="email" placeholder={t('addDoctor.emailPh')} required />
                         </div>
 
                         <div className='flex-1 flex flex-col gap-1'>
                             <p>{t('addDoctor.password')}</p>
-                            <input onChange={e => setPassword(e.target.value)} value={password} className='border rounded px-3 py-2' type="password" placeholder={t('addDoctor.passwordPh')} required />
+                            <input onChange={e => setPassword(e.target.value)} value={password} className='border rounded px-3 py-2 w-full min-w-0' type="password" placeholder={t('addDoctor.passwordPh')} required />
                         </div>
 
                         <div className='flex-1 flex flex-col gap-1'>
                             <p>{t('addDoctor.experience')}</p>
-                            <select onChange={e => setExperience(e.target.value)} value={experience} className='border rounded px-2 py-2' >
+                            <select onChange={e => setExperience(e.target.value)} value={experience} className='border rounded px-2 py-2 w-full min-w-0' >
                                 <option value="1 Year">{t('addDoctor.year1')}</option>
                                 <option value="2 Year">{t('addDoctor.years',{n:2})}</option>
                                 <option value="3 Year">{t('addDoctor.years',{n:3})}</option>
@@ -126,17 +126,17 @@ const AddDoctor = () => {
 
                         <div className='flex-1 flex flex-col gap-1'>
                             <p>{t('addDoctor.fees')}</p>
-                            <input onChange={e => setFees(e.target.value)} value={fees} className='border rounded px-3 py-2' type="number" placeholder={t('addDoctor.feesPh')} required />
+                            <input onChange={e => setFees(e.target.value)} value={fees} className='border rounded px-3 py-2 w-full min-w-0' type="number" placeholder={t('addDoctor.feesPh')} required />
                         </div>
 
                         <div className='flex-1 flex flex-col gap-1'>
                             <p>{t('settings.currencyLabel')}</p>
-                            <input onChange={e => setDocCurrency(e.target.value)} value={docCurrency} maxLength={12} className='border rounded px-3 py-2' type="text" placeholder={clinicCurrency || 'EGP'} />
+                            <input onChange={e => setDocCurrency(e.target.value)} value={docCurrency} maxLength={12} className='border rounded px-3 py-2 w-full min-w-0' type="text" placeholder={clinicCurrency || 'EGP'} />
                         </div>
 
                     </div>
 
-                    <div className='w-full lg:flex-1 flex flex-col gap-4'>
+                    <div className='w-full min-w-0 lg:flex-1 flex flex-col gap-4'>
 
                         <div className='flex-1 flex flex-col gap-1'>
                             <p>{t('addDoctor.speciality')}</p>
@@ -150,13 +150,13 @@ const AddDoctor = () => {
 
                         <div className='flex-1 flex flex-col gap-1'>
                             <p>{t('addDoctor.degree')}</p>
-                            <input onChange={e => setDegree(e.target.value)} value={degree} className='border rounded px-3 py-2' type="text" placeholder={t('addDoctor.degreePh')} required />
+                            <input onChange={e => setDegree(e.target.value)} value={degree} className='border rounded px-3 py-2 w-full min-w-0' type="text" placeholder={t('addDoctor.degreePh')} required />
                         </div>
 
                         <div className='flex-1 flex flex-col gap-1'>
                             <p>{t('addDoctor.address')}</p>
-                            <input onChange={e => setAddress1(e.target.value)} value={address1} className='border rounded px-3 py-2' type="text" placeholder={t('addDoctor.address1Ph')} required />
-                            <input onChange={e => setAddress2(e.target.value)} value={address2} className='border rounded px-3 py-2' type="text" placeholder={t('addDoctor.address2Ph')} required />
+                            <input onChange={e => setAddress1(e.target.value)} value={address1} className='border rounded px-3 py-2 w-full min-w-0' type="text" placeholder={t('addDoctor.address1Ph')} required />
+                            <input onChange={e => setAddress2(e.target.value)} value={address2} className='border rounded px-3 py-2 w-full min-w-0' type="text" placeholder={t('addDoctor.address2Ph')} required />
                         </div>
 
                     </div>

@@ -261,11 +261,11 @@ const DoctorVisitDetails = () => {
     }
 
     if (loading) {
-        return <div className='w-full max-w-6xl m-5 p-8 text-center text-gray-500'>{t('visit.loading')}</div>
+        return <div className='max-w-6xl m-5 p-8 text-center text-gray-500'>{t('visit.loading')}</div>
     }
 
     if (!visitData) {
-        return <div className='w-full max-w-6xl m-5 p-8 text-center text-red-500'>{t('visit.notFound')}</div>
+        return <div className='max-w-6xl m-5 p-8 text-center text-red-500'>{t('visit.notFound')}</div>
     }
 
     return (

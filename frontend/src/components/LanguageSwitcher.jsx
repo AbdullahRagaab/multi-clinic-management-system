@@ -14,7 +14,7 @@ const LanguageSwitcher = ({ className = '' }) => {
         aria-label={t('common.language')}
         value={i18n.language}
         onChange={(e) => i18n.changeLanguage(e.target.value)}
-        className='appearance-none border border-gray-300 rounded-full bg-white text-gray-700 text-xs py-1.5 cursor-pointer focus:outline-none pl-3 pr-7 rtl:pl-7 rtl:pr-3 w-full min-w-[5.5rem]'
+        className='appearance-none border border-gray-300 rounded-full bg-white text-gray-700 text-xs py-1.5 cursor-pointer focus:outline-none pl-3 pr-7 rtl:pl-7 rtl:pr-3 w-full min-w-[4.5rem] sm:min-w-[5.5rem]'
       >
         {LANGUAGES.map((l) => (
           <option key={l.code} value={l.code}>{l.label}</option>
