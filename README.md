@@ -1,7 +1,6 @@
 # Clinova: Multi-Branch Clinic Management System
 
 [![CI](https://github.com/AbdullahRagaab/multi-clinic-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/AbdullahRagaab/multi-clinic-management-system/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 
 A clinic that works across several branches and several specialties still books appointments over the phone and writes prescriptions on paper. Clinova puts the whole visit in one web app: the patient requests an appointment at a branch, reception approves it and checks the patient in, the doctor records the exam and writes the prescription, and the patient finds that prescription as a PDF in their own account.
 
