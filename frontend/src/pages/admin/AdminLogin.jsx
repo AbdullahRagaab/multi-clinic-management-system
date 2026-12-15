@@ -6,6 +6,7 @@ import { AdminContext } from '../../context/AdminContext'
 import { toast } from 'react-toastify'
 import { useTranslation } from 'react-i18next'
 import { toastApiError, translateApiMessage } from '../../utils/apiError'
+import BrandLogo from '../../components/BrandLogo'
 
 const AdminLogin = () => {
 
@@ -26,6 +27,8 @@ const AdminLogin = () => {
         if (state === 'Admin') {
             const { data } = await axios.post(backendUrl + '/api/admin/login', { email, password })
             if (data.success) {
+                setDToken('')
+                localStorage.removeItem('dToken')
                 setAToken(data.token)
                 localStorage.setItem('aToken', data.token)
                 toast.success(t('adminLogin.adminSuccess'))
@@ -36,6 +39,8 @@ const AdminLogin = () => {
         } else {
             const { data } = await axios.post(backendUrl + '/api/doctor/login', { email, password })
             if (data.success) {
+                setAToken('')
+                localStorage.removeItem('aToken')
                 setDToken(data.token)
                 localStorage.setItem('dToken', data.token)
                 toast.success(t('adminLogin.doctorSuccess'))
@@ -49,6 +54,7 @@ const AdminLogin = () => {
     return (
         <form onSubmit={onSubmitHandler} className='min-h-[80vh] flex items-center justify-center py-10'>
             <div className='flex flex-col gap-3 m-auto items-start p-8 min-w-[340px] sm:min-w-96 border rounded-xl text-[#5E5E5E] text-sm shadow-lg bg-white'>
+                <BrandLogo className='w-36 h-auto m-auto mb-1' />
                 <p className='text-2xl font-semibold m-auto'>{state === 'Admin' ? t('adminLogin.adminLogin') : t('adminLogin.doctorLogin')}</p>
                 <div className='w-full '>
                     <p>{t('login.email')}</p>

@@ -24,11 +24,12 @@ const AppContextProvider = (props) => {
 
     // Function to calculate the age eg. ( 20_01_2000 => 24 )
     const calculateAge = (dob) => {
-        if (!dob) return ''
-        const today = new Date()
+        if (!dob || dob === 'Not Selected') return ''
         const birthDate = new Date(dob)
-        let age = today.getFullYear() - birthDate.getFullYear()
-        return age
+        if (isNaN(birthDate.getTime())) return ''
+        const today = new Date()
+        const age = today.getFullYear() - birthDate.getFullYear()
+        return age > 0 ? age : ''
     }
 
     const [doctors, setDoctors] = useState([])

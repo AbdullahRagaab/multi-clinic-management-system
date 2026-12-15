@@ -1,5 +1,6 @@
 import React, { useContext } from 'react'
 import { assets } from '../../assets/assets'
+import BrandLogo from '../BrandLogo'
 import { DoctorContext } from '../../context/DoctorContext'
 import { AdminContext } from '../../context/AdminContext'
 import { useNavigate } from 'react-router-dom'
@@ -33,10 +34,9 @@ const AdminNavbar = () => {
         <header className='sticky top-0 z-30 flex justify-between items-center px-4 sm:px-8 py-3.5 border-b border-gray-200 bg-white/95 backdrop-blur-md shadow-xs'>
             {/* Left: Logo & Role Badge */}
             <div className='flex items-center gap-2.5 sm:gap-3.5'>
-                <img
+                <BrandLogo
                     onClick={() => navigate('/admin-dashboard')}
                     className='w-28 sm:w-36 h-auto cursor-pointer hover:opacity-90 transition-opacity'
-                    src={assets.clinovaLogo}
                     alt='Clinova Logo'
                 />
                 <span className='px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide border bg-purple-50 text-purple-700 border-purple-200 capitalize'>

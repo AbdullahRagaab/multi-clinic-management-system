@@ -6,9 +6,13 @@ import { FiExternalLink } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from './LanguageSwitcher'
 import ThemeToggle from './ThemeToggle'
+import BrandLogo from './BrandLogo'
 
 // Doctor/admin login lives in this same app; set VITE_ADMIN_PORTAL_URL only if you host it elsewhere
 const doctorPortalUrl = import.meta.env.VITE_ADMIN_PORTAL_URL || '/admin/login'
+
+// The five desktop links only fit from 1280px up; below that the hamburger takes over.
+const linkClass = 'py-1 whitespace-nowrap'
 
 const Navbar = () => {
   const navigate = useNavigate()
@@ -23,41 +27,45 @@ const Navbar = () => {
   }
 
   return (
-    <div className='flex items-center justify-between text-sm py-4 mb-5 border-b border-b-[#ADADAD]'>
-      <img onClick={() => navigate('/')} className='w-32 sm:w-44 h-10 object-contain object-left shrink min-w-0 cursor-pointer' src={assets.clinovaLogo} alt="" />
+    <div className='flex items-center justify-between gap-2 text-sm py-4 mb-5 border-b border-b-[#ADADAD]'>
+      <BrandLogo
+        onClick={() => navigate('/')}
+        className='w-20 sm:w-44 h-10 object-contain object-left shrink-0 cursor-pointer'
+        alt='Clinova'
+      />
 
       {/* Main Navigation Links */}
-      <ul className='lg:flex items-center gap-4 font-medium hidden'>
+      <ul className='hidden xl:flex items-center gap-4 font-medium'>
         <NavLink to='/' >
-          <li className='py-1 whitespace-nowrap'>{t('nav.home')}</li>
+          <li className={linkClass}>{t('nav.home')}</li>
           <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
         </NavLink>
         <NavLink to='/our-doctor' >
-          <li className='py-1 whitespace-nowrap'>{t('nav.doctors')}</li>
+          <li className={linkClass}>{t('nav.doctors')}</li>
           <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
         </NavLink>
         <NavLink to='/book-appointment-request' >
-          <li className='py-1 whitespace-nowrap'>{t('nav.request')}</li>
+          <li className={linkClass}>{t('nav.request')}</li>
           <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
         </NavLink>
         <NavLink to='/about' >
-          <li className='py-1 whitespace-nowrap'>{t('nav.about')}</li>
+          <li className={linkClass}>{t('nav.about')}</li>
           <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
         </NavLink>
         <NavLink to='/contact' >
-          <li className='py-1 whitespace-nowrap'>{t('nav.contact')}</li>
+          <li className={linkClass}>{t('nav.contact')}</li>
           <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
         </NavLink>
       </ul>
 
-      <div className='flex items-center gap-2 sm:gap-4 shrink-0'>
+      <div className='flex items-center gap-1.5 sm:gap-3 xl:gap-4 shrink-0'>
         <LanguageSwitcher />
         <ThemeToggle />
 
         {/* Unified Portals Dropdown */}
         <div className='relative group cursor-pointer'>
-          <button className='border border-gray-300 text-gray-700 px-3 py-1.5 rounded-full text-xs font-medium hover:bg-gray-50 flex items-center gap-1.5 transition-all'>
-            {t('nav.portals')} <img className='w-2.5' src={assets.dropdown_icon} alt="" />
+          <button className='border border-gray-300 text-gray-700 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium hover:bg-gray-50 flex items-center gap-1 sm:gap-1.5 transition-all whitespace-nowrap'>
+            {t('nav.portals')} <img className='w-2 sm:w-2.5' src={assets.dropdown_icon} alt="" />
           </button>
           <div className='absolute right-0 rtl:right-auto rtl:left-0 top-full pt-2 text-sm font-medium text-gray-600 z-30 hidden group-hover:block'>
             <div className='min-w-44 bg-white border shadow-lg rounded-lg flex flex-col p-2 gap-1'>
@@ -82,9 +90,9 @@ const Navbar = () => {
         {/* Patient Account Dropdown / Login Button */}
         {
           token && userData
-            ? <div className='flex items-center gap-2 cursor-pointer group relative'>
-              <img className='w-8 rounded-full' src={userData.image} alt="" />
-              <img className='w-2.5' src={assets.dropdown_icon} alt="" />
+            ? <div className='flex items-center gap-1.5 sm:gap-2 cursor-pointer group relative'>
+              <img className='w-7 sm:w-8 rounded-full shrink-0' src={userData.image} alt="" />
+              <img className='w-2 sm:w-2.5' src={assets.dropdown_icon} alt="" />
               <div className='absolute top-0 right-0 rtl:right-auto rtl:left-0 pt-14 text-base font-medium text-gray-600 z-20 hidden group-hover:block'>
                 <div className='min-w-48 bg-gray-50 rounded flex flex-col gap-4 p-4 shadow-md border'>
                   <p onClick={() => navigate('/my-profile')} className='hover:text-black cursor-pointer'>{t('nav.myProfile')}</p>
@@ -95,14 +103,14 @@ const Navbar = () => {
                 </div>
               </div>
             </div>
-            : <button onClick={() => navigate('/login')} className='bg-primary text-white px-6 py-2 rounded-full font-light text-xs whitespace-nowrap hidden lg:block'>{t('nav.createAccount')}</button>
+            : <button onClick={() => navigate('/login')} className='bg-primary text-white px-6 py-2 rounded-full font-light text-xs whitespace-nowrap hidden xl:block'>{t('nav.createAccount')}</button>
         }
-        <img onClick={() => setShowMenu(true)} className='w-6 lg:hidden icon-adapt' src={assets.menu_icon} alt="" />
+        <img onClick={() => setShowMenu(true)} className='w-6 shrink-0 xl:hidden icon-adapt' src={assets.menu_icon} alt="" />
 
         {/* Mobile Menu */}
-        <div className={`lg:hidden ${showMenu ? 'fixed w-full' : 'h-0 w-0'} right-0 top-0 bottom-0 z-20 overflow-hidden bg-white transition-all`}>
+        <div className={`xl:hidden ${showMenu ? 'fixed w-full' : 'h-0 w-0'} right-0 top-0 bottom-0 z-20 overflow-hidden bg-white transition-all`}>
           <div className='flex items-center justify-between px-5 py-6'>
-            <img src={assets.clinovaLogo} className='w-36' alt="" />
+            <BrandLogo className='w-36' />
             <img onClick={() => setShowMenu(false)} src={assets.cross_icon} className='w-7 cursor-pointer icon-adapt' alt="" />
           </div>
           <ul className='flex flex-col items-center gap-2 mt-5 px-5 text-lg font-medium'>

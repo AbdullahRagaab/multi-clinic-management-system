@@ -191,7 +191,8 @@
     "haveAccount": "Vous avez déjà un compte ?",
     "loginHere": "Connectez-vous ici",
     "noAccount": "Créer un nouveau compte ?",
-    "clickHere": "Cliquez ici"
+    "clickHere": "Cliquez ici",
+    "phone": "Numéro de téléphone"
   },
   "appointment": {
     "about": "À propos",
@@ -387,7 +388,16 @@
     "checking": "Vérification...",
     "deleted": "Médecin supprimé",
     "hiddenDone": "Médecin masqué",
-    "shownDone": "Médecin visible"
+    "shownDone": "Médecin visible",
+    "edit": "Modifier les informations",
+    "editTitle": "Modifier {{name}}",
+    "editName": "Nom",
+    "editDegree": "Diplôme",
+    "editFees": "Tarif de consultation",
+    "editAbout": "À propos",
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "updated": "Informations du médecin mises à jour"
   },
   "addDoctor": {
     "heading": "Ajouter un médecin",
@@ -677,7 +687,17 @@
     "duedate_is_required": "Une date est requise",
     "network_error": "Problème de connexion. Vérifiez votre connexion et réessayez.",
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
-    "doctor_has_medical_records_and_cannot_be_deleted_hide_the_doctor_instead": "Ce médecin a des dossiers médicaux et ne peut pas être supprimé. Masquez-le à la place"
+    "doctor_has_medical_records_and_cannot_be_deleted_hide_the_doctor_instead": "Ce médecin a des dossiers médicaux et ne peut pas être supprimé. Masquez-le à la place",
+    "please_enter_your_phone_number": "Veuillez saisir votre numéro de téléphone",
+    "please_enter_a_valid_phone_number": "Veuillez saisir un numéro de téléphone valide",
+    "a_patient_with_this_email_already_exists": "Un patient avec cet e-mail existe déjà",
+    "please_enter_the_doctor_name": "Veuillez saisir le nom du médecin",
+    "please_enter_the_degree": "Veuillez saisir le diplôme",
+    "please_enter_the_about_text": "Veuillez saisir la présentation",
+    "please_enter_a_valid_fee": "Veuillez saisir un tarif valide",
+    "doctor_details_updated": "Informations du médecin mises à jour",
+    "patient_added": "Patient ajouté",
+    "missing_required_fields_name_email_password_phone": "Renseignez le nom, l’e-mail, le mot de passe et le téléphone"
   },
   "payments": {
     "title": "Applications de paiement",
@@ -755,5 +775,23 @@
     "zoom": "Zoom",
     "apply": "Utiliser la photo",
     "cancel": "Annuler"
+  },
+  "staffPatient": {
+    "addPatient": "Ajouter un patient",
+    "heading": "Ajouter un patient",
+    "subheading": "Créez le dossier d'un patient venu à l'accueil.",
+    "name": "Nom complet",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "password": "Mot de passe temporaire",
+    "gender": "Genre",
+    "male": "Homme",
+    "female": "Femme",
+    "dob": "Date de naissance",
+    "submit": "Ajouter le patient",
+    "adding": "Ajout...",
+    "added": "Patient ajouté",
+    "hint": "Donnez ce mot de passe au patient pour qu’il puisse se connecter.",
+    "done": "Ajouter un autre"
   }
 }

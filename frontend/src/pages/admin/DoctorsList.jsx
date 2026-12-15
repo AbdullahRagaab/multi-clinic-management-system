@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { dbLabel } from '../../i18n/helpers'
 import ImageCropper from '../../components/ImageCropper'
 import { toastApiError, translateApiMessage } from '../../utils/apiError'
-import { FiEye, FiEyeOff, FiTrash2 } from 'react-icons/fi'
+import { FiEye, FiEyeOff, FiTrash2, FiEdit2 } from 'react-icons/fi'
 
 const DoctorsList = () => {
 
@@ -16,6 +16,7 @@ const DoctorsList = () => {
     const [photoDoc, setPhotoDoc] = useState(null) // { id, file }
     const [busy, setBusy] = useState(false)
     const [delDoc, setDelDoc] = useState(null) // { id, name, info } info = null while loading
+    const [editDoc, setEditDoc] = useState(null) // { id, name, degree, fees, about }
 
     const toggleHidden = async (item) => {
         try {
@@ -55,6 +56,35 @@ const DoctorsList = () => {
             if (data.success) {
                 toast.success(t('doctorsList.deleted'))
                 setDelDoc(null)
+                getAllDoctors()
+            } else {
+                toast.error(translateApiMessage(data.message))
+            }
+        } catch (error) {
+            toastApiError(error)
+        } finally {
+            setBusy(false)
+        }
+    }
+
+    const openEdit = (item) => {
+        setEditDoc({ id: item._id, name: item.name || '', degree: item.degree || '', fees: String(item.fees ?? ''), about: item.about || '' })
+    }
+
+    const saveEdit = async () => {
+        if (!editDoc) return
+        try {
+            setBusy(true)
+            const { data } = await axios.put(backendUrl + '/api/admin/update-doctor', {
+                docId: editDoc.id,
+                name: editDoc.name,
+                degree: editDoc.degree,
+                fees: editDoc.fees,
+                about: editDoc.about,
+            }, { headers: { aToken } })
+            if (data.success) {
+                toast.success(t('doctorsList.updated'))
+                setEditDoc(null)
                 getAllDoctors()
             } else {
                 toast.error(translateApiMessage(data.message))
@@ -118,6 +148,10 @@ const DoctorsList = () => {
                                     {item.hidden ? <FiEye /> : <FiEyeOff />}
                                     {item.hidden ? t('doctorsList.show') : t('doctorsList.hide')}
                                 </button>
+                                <button type='button' data-testid='edit-doctor' onClick={() => openEdit(item)} className='flex items-center gap-1 px-3 py-1 text-xs border border-[#C9D8FF] text-primary rounded-full cursor-pointer hover:bg-primary hover:text-white transition-all'>
+                                    <FiEdit2 />
+                                    {t('doctorsList.edit')}
+                                </button>
                                 <button type='button' data-testid='delete-doctor' onClick={() => askDelete(item)} className='flex items-center gap-1 px-3 py-1 text-xs border border-red-300 text-red-600 rounded-full cursor-pointer hover:bg-red-600 hover:text-white transition-all'>
                                     <FiTrash2 />
                                     {t('doctorsList.delete')}
@@ -127,6 +161,37 @@ const DoctorsList = () => {
                     </div>
                 ))}
             </div>
+            {editDoc && (
+                <div className='fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4' role='dialog' aria-modal='true'>
+                    <div className='bg-white rounded-lg shadow-xl p-5 w-full max-w-sm text-gray-700'>
+                        <p className='font-medium text-base mb-3'>{t('doctorsList.editTitle', { name: editDoc.name })}</p>
+                        <div className='space-y-2 text-sm'>
+                            <label className='block'>
+                                <span className='text-xs text-gray-500'>{t('doctorsList.editName')}</span>
+                                <input value={editDoc.name} onChange={(e) => setEditDoc({ ...editDoc, name: e.target.value })} className='mt-1 w-full border border-[#DADADA] rounded p-2' />
+                            </label>
+                            <label className='block'>
+                                <span className='text-xs text-gray-500'>{t('doctorsList.editDegree')}</span>
+                                <input value={editDoc.degree} onChange={(e) => setEditDoc({ ...editDoc, degree: e.target.value })} className='mt-1 w-full border border-[#DADADA] rounded p-2' />
+                            </label>
+                            <label className='block'>
+                                <span className='text-xs text-gray-500'>{t('doctorsList.editFees')}</span>
+                                <input type='number' min='0' value={editDoc.fees} onChange={(e) => setEditDoc({ ...editDoc, fees: e.target.value })} className='mt-1 w-full border border-[#DADADA] rounded p-2' />
+                            </label>
+                            <label className='block'>
+                                <span className='text-xs text-gray-500'>{t('doctorsList.editAbout')}</span>
+                                <textarea rows={4} value={editDoc.about} onChange={(e) => setEditDoc({ ...editDoc, about: e.target.value })} className='mt-1 w-full border border-[#DADADA] rounded p-2' />
+                            </label>
+                        </div>
+                        <div className='flex justify-end gap-2 mt-4'>
+                            <button type='button' onClick={() => setEditDoc(null)} className='px-4 py-2 text-sm border rounded-full cursor-pointer'>{t('common.cancel')}</button>
+                            <button type='button' data-testid='save-doctor' disabled={busy} onClick={saveEdit} className='px-5 py-2 text-sm bg-primary text-white rounded-full cursor-pointer disabled:opacity-60'>
+                                {busy ? t('doctorsList.saving') : t('doctorsList.save')}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
             {delDoc && (
                 <div className='fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4' role='dialog' aria-modal='true'>
                     <div className='bg-white rounded-lg shadow-xl p-5 w-full max-w-sm text-gray-700'>

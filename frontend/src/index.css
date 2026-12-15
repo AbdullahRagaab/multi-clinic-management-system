@@ -38,7 +38,6 @@ html.dark body { background-color: #11141b; color: #e9edf4; }
 .dark input, .dark select, .dark textarea { background-color: #1a1f2c; color: #e9edf4; border-color: #3c455e; }
 .dark input::placeholder, .dark textarea::placeholder { color: #7f8aa0; }
 .dark option { background-color: #1a1f2c; color: #e9edf4; }
-.dark img[src*="clinovaLogo"] { background-color: #eef1f8; border-radius: 10px; padding: 3px 8px; box-sizing: content-box; }
 .dark .icon-adapt { filter: invert(1) hue-rotate(180deg) brightness(1.1); }
 /* white buttons on the blue hero panels stay white */
 .dark .bg-primary .bg-white { background-color: #fff; }

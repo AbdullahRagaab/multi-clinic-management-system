@@ -191,7 +191,8 @@
     "haveAccount": "¿Ya tiene una cuenta?",
     "loginHere": "Inicie sesión aquí",
     "noAccount": "¿Crear una cuenta nueva?",
-    "clickHere": "Haga clic aquí"
+    "clickHere": "Haga clic aquí",
+    "phone": "Número de teléfono"
   },
   "appointment": {
     "about": "Acerca de",
@@ -387,7 +388,16 @@
     "checking": "Comprobando...",
     "deleted": "Médico eliminado",
     "hiddenDone": "Médico oculto",
-    "shownDone": "Médico visible"
+    "shownDone": "Médico visible",
+    "edit": "Editar datos",
+    "editTitle": "Editar {{name}}",
+    "editName": "Nombre",
+    "editDegree": "Titulación",
+    "editFees": "Precio de consulta",
+    "editAbout": "Sobre",
+    "save": "Guardar",
+    "saving": "Guardando...",
+    "updated": "Datos del médico actualizados"
   },
   "addDoctor": {
     "heading": "Añadir Médico",
@@ -677,7 +687,17 @@
     "duedate_is_required": "La fecha es obligatoria",
     "network_error": "Problema de conexión. Revisa tu conexión e inténtalo de nuevo.",
     "generic": "Algo salió mal. Inténtalo de nuevo.",
-    "doctor_has_medical_records_and_cannot_be_deleted_hide_the_doctor_instead": "El médico tiene registros médicos y no se puede eliminar. Ocúltelo en su lugar"
+    "doctor_has_medical_records_and_cannot_be_deleted_hide_the_doctor_instead": "El médico tiene registros médicos y no se puede eliminar. Ocúltelo en su lugar",
+    "please_enter_your_phone_number": "Escribe tu número de teléfono",
+    "please_enter_a_valid_phone_number": "Escribe un número de teléfono válido",
+    "a_patient_with_this_email_already_exists": "Ya existe un paciente con este correo",
+    "please_enter_the_doctor_name": "Escribe el nombre del médico",
+    "please_enter_the_degree": "Escribe la titulación",
+    "please_enter_the_about_text": "Escribe la descripción",
+    "please_enter_a_valid_fee": "Escribe un precio válido",
+    "doctor_details_updated": "Datos del médico actualizados",
+    "patient_added": "Paciente añadido",
+    "missing_required_fields_name_email_password_phone": "Completa nombre, correo, contraseña y teléfono"
   },
   "payments": {
     "title": "Apps de pago",
@@ -755,5 +775,23 @@
     "zoom": "Zoom",
     "apply": "Usar la foto",
     "cancel": "Cancelar"
+  },
+  "staffPatient": {
+    "addPatient": "Añadir paciente",
+    "heading": "Añadir un paciente",
+    "subheading": "Crea la ficha de un paciente que vino a recepción.",
+    "name": "Nombre completo",
+    "email": "Correo",
+    "phone": "Teléfono",
+    "password": "Contraseña temporal",
+    "gender": "Género",
+    "male": "Hombre",
+    "female": "Mujer",
+    "dob": "Fecha de nacimiento",
+    "submit": "Añadir paciente",
+    "adding": "Añadiendo...",
+    "added": "Paciente añadido",
+    "hint": "Dale la contraseña al paciente para que pueda entrar.",
+    "done": "Añadir otro"
   }
 }

@@ -27,6 +27,7 @@ import StaffLogin from './pages/staff/StaffLogin'
 import StaffDashboard from './pages/staff/StaffDashboard'
 import ConfirmedAppointments from './pages/staff/ConfirmedAppointments'
 import StaffPayments from './pages/staff/StaffPayments'
+import StaffAddPatient from './pages/staff/StaffAddPatient'
 
 // Admin / Doctor Layout, Contexts & Pages
 import AdminNavbar from './components/admin/AdminNavbar'
@@ -91,6 +92,7 @@ const App = () => {
         <Route path='/staff/dashboard' element={<StaffDashboard />} />
         <Route path='/staff/confirmed-appointments' element={<ConfirmedAppointments />} />
         <Route path='/staff/payments' element={<StaffPayments />} />
+        <Route path='/staff/add-patient' element={<StaffAddPatient />} />
 
         {/* ── Printable prescription (doctor or patient) — standalone page ── */}
         <Route path='/prescription/:prescriptionId' element={<PrescriptionPrint />} />

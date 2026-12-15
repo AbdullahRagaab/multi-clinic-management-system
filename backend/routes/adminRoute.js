@@ -1,5 +1,5 @@
 import express from 'express';
-import { loginAdmin, appointmentsAdmin, appointmentCancel, addDoctor, allDoctors, adminDashboard, setDoctorPaymentMethods, replaceDoctorPhoto, setDoctorHidden, doctorDeleteInfo, deleteDoctor } from '../controllers/adminController.js';
+import { loginAdmin, appointmentsAdmin, appointmentCancel, addDoctor, allDoctors, adminDashboard, setDoctorPaymentMethods, replaceDoctorPhoto, updateDoctor, setDoctorHidden, doctorDeleteInfo, deleteDoctor } from '../controllers/adminController.js';
 import { changeAvailablity } from '../controllers/doctorController.js';
 import { authenticate, requireRole } from '../middleware/authRole.js';
 import upload from '../middleware/multer.js';
@@ -14,6 +14,7 @@ adminRouter.post("/cancel-appointment", authenticate, requireRole('admin'), appo
 adminRouter.get("/all-doctors", authenticate, requireRole('admin'), allDoctors)
 adminRouter.put("/doctor-payment-methods", authenticate, requireRole('admin'), setDoctorPaymentMethods)
 adminRouter.post("/doctor-photo", authenticate, requireRole('admin'), upload.single('image'), replaceDoctorPhoto)
+adminRouter.put("/update-doctor", authenticate, requireRole('admin'), updateDoctor)
 adminRouter.post("/change-availability", authenticate, requireRole('admin'), changeAvailablity)
 adminRouter.post("/doctor-hidden", authenticate, requireRole('admin'), setDoctorHidden)
 adminRouter.get("/doctor-delete-info", authenticate, requireRole('admin'), doctorDeleteInfo)

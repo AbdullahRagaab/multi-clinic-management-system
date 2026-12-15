@@ -3,6 +3,7 @@ import header_img from './header_img.webp'
 import group_profiles from './group_profiles.webp'
 import about_image from './about_image.webp'
 import clinovaLogo from './clinovaLogo.svg'
+import clinovaLogoLight from './clinovaLogoLight.svg'
 import dropdown_icon from './dropdown_icon.svg'
 import menu_icon from './menu_icon.svg'
 import cross_icon from './cross_icon.png'
@@ -17,6 +18,7 @@ export const assets = {
     header_img,
     group_profiles,
     clinovaLogo,
+    clinovaLogoLight,
     verified_icon,
     info_icon,
     arrow_icon,

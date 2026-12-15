@@ -66,8 +66,11 @@ const DoctorAppointments = () => {
                                     />
                                     <div>
                                         <p className='font-semibold text-gray-900'>{item.userData.name}</p>
+                                        {item.userData.phone && item.userData.phone !== '000000000' && (
+                                            <p className='text-[11px] text-gray-500 mt-0.5'>{item.userData.phone}</p>
+                                        )}
                                         <p className='sm:hidden text-xs text-gray-400 mt-0.5'>
-                                            {t('docAppts.agePrefix', { age: calculateAge(item.userData.dob) })}
+                                            {calculateAge(item.userData.dob) ? t('docAppts.agePrefix', { age: calculateAge(item.userData.dob) }) : t('common.na')}
                                         </p>
                                     </div>
                                 </div>
@@ -87,7 +90,7 @@ const DoctorAppointments = () => {
 
                                 {/* Age */}
                                 <p className='hidden sm:block text-xs text-gray-600'>
-                                    {t('docAppts.yrs', { age: calculateAge(item.userData.dob) })}
+                                    {calculateAge(item.userData.dob) ? t('docAppts.yrs', { age: calculateAge(item.userData.dob) }) : t('common.na')}
                                 </p>
 
                                 {/* Date & Time */}
