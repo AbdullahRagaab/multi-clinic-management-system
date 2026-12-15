@@ -91,7 +91,7 @@ const PrescriptionPrint = () => {
             return (
                 <section key={name}>
                     <p className={title} style={{ color: accent }}>{t('rx.diagnosis')}</p>
-                    <p className='text-sm text-gray-800 whitespace-pre-line'>{doc.visit.diagnosisSummary}</p>
+                    <p className='text-sm text-gray-800 whitespace-pre-line' dir='auto'>{doc.visit.diagnosisSummary}</p>
                 </section>
             )
         }
@@ -142,10 +142,10 @@ const PrescriptionPrint = () => {
                             {meds.map((m, i) => (
                                 <tr key={i} className='border-t'>
                                     <td className='p-2 text-gray-500'>{i + 1}</td>
-                                    <td className='p-2 font-semibold text-gray-900'>{m.name}</td>
-                                    <td className='p-2'>{m.dose || '-'}</td>
-                                    <td className='p-2'>{m.frequency || '-'}</td>
-                                    <td className='p-2'>{m.duration || '-'}</td>
+                                    <td className='p-2 font-semibold text-gray-900'><bdi>{m.name}</bdi></td>
+                                    <td className='p-2'><bdi>{m.dose || '-'}</bdi></td>
+                                    <td className='p-2'><bdi>{m.frequency || '-'}</bdi></td>
+                                    <td className='p-2'><bdi>{m.duration || '-'}</bdi></td>
                                 </tr>
                             ))}
                         </tbody>
@@ -157,7 +157,7 @@ const PrescriptionPrint = () => {
             return (
                 <section key={name}>
                     <p className={title} style={{ color: accent }}>{t('prescriptions.instructions')}</p>
-                    <p className='text-sm text-gray-800 whitespace-pre-line'>{doc.instructions}</p>
+                    <p className='text-sm text-gray-800 whitespace-pre-line' dir='auto'>{doc.instructions}</p>
                 </section>
             )
         }
@@ -188,8 +188,11 @@ const PrescriptionPrint = () => {
                         {branch && (
                             <div className='mt-1 text-xs text-gray-600 space-y-0.5'>
                                 <p className='font-semibold text-gray-800'>{branch.name}</p>
-                                {addressText && <p>{addressText}</p>}
-                                <p>{[branch.phone, branch.email].filter(Boolean).join('  |  ')}</p>
+                                {addressText && <p><bdi>{addressText}</bdi></p>}
+                                <p>
+                                    {branch.phone && <><bdi dir='ltr'>{branch.phone}</bdi>{branch.email ? '  |  ' : ''}</>}
+                                    {branch.email && <bdi dir='ltr'>{branch.email}</bdi>}
+                                </p>
                             </div>
                         )}
                     </div>
@@ -237,7 +240,9 @@ const PrescriptionPrint = () => {
                     </div>
                     <div className='border-t pt-2 text-[10px] text-gray-500 flex items-center justify-between gap-4'>
                         <span>{t('rx.footer')}</span>
-                        <span className='whitespace-nowrap'>{branch ? [branch.name, branch.phone].filter(Boolean).join(' | ') : 'Clinova'}</span>
+                        <span className='whitespace-nowrap'>
+                            {branch ? <><bdi>{branch.name}</bdi>{branch.phone && <> | <bdi dir='ltr'>{branch.phone}</bdi></>}</> : 'Clinova'}
+                        </span>
                     </div>
                 </footer>
             </div>
