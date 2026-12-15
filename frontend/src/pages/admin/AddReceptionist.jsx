@@ -61,7 +61,7 @@ const AddReceptionist = () => {
     }
 
     return (
-        <div className='m-5 w-full max-w-md'>
+        <div className='m-5 w-[calc(100%-2.5rem)] max-w-md'>
             <p className='mb-3 text-lg font-medium'>{t('addRec.heading')}</p>
             <div className='bg-white border rounded-xl p-6'>
         <form onSubmit={handleSubmit} className='flex flex-col gap-3 text-xs'>

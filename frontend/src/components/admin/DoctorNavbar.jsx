@@ -33,16 +33,16 @@ const DoctorNavbar = () => {
             <div className='flex items-center gap-2.5 sm:gap-3.5'>
                 <BrandLogo
                     onClick={() => navigate('/doctor-dashboard')}
-                    className='w-28 sm:w-36 h-auto cursor-pointer hover:opacity-90 transition-opacity'
+                    className='w-20 sm:w-36 h-auto cursor-pointer hover:opacity-90 transition-opacity'
                     alt='Clinova Logo'
                 />
-                <span className='px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide border bg-blue-50 text-primary border-blue-200 capitalize'>
+                <span className='hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide border bg-blue-50 text-primary border-blue-200 capitalize'>
                     {t('navbar.doctorPortal')}
                 </span>
             </div>
 
             {/* Right: Profile & Logout */}
-            <div className='flex items-center gap-2.5 sm:gap-4'>
+            <div className='flex items-center gap-1.5 sm:gap-4'>
                 <LanguageSwitcher />
                 <ThemeToggle />
                 <div className='flex items-center gap-2 text-left'>

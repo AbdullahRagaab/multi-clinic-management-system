@@ -17,7 +17,7 @@ const AllAppointments = () => {
     }, [aToken])
 
     return (
-        <div className='w-full max-w-6xl m-5 '>
+        <div className='max-w-6xl m-5 '>
 
             <p className='mb-3 text-lg font-medium'>{t('allAppts.heading')}</p>
 

@@ -28,21 +28,21 @@ const ReceptionistNavbar = () => {
     const isAddPatient = location.pathname === '/staff/add-patient'
 
     return (
-        <header className='sticky top-0 z-30 flex justify-between items-center px-4 sm:px-8 py-3.5 border-b border-gray-200 bg-white/95 backdrop-blur-md shadow-xs'>
+        <header className='sticky top-0 z-30 flex flex-wrap sm:flex-nowrap justify-between items-center gap-y-2 px-4 sm:px-8 py-3.5 border-b border-gray-200 bg-white/95 backdrop-blur-md shadow-xs'>
             {/* Left: Logo & Portal Badge */}
             <div className='flex items-center gap-2.5 sm:gap-3.5'>
                 <BrandLogo
                     onClick={() => navigate('/staff/dashboard')}
-                    className='w-28 sm:w-36 h-auto cursor-pointer hover:opacity-90 transition-opacity'
+                    className='w-20 sm:w-36 h-auto cursor-pointer hover:opacity-90 transition-opacity'
                     alt='Clinova Logo'
                 />
-                <span className='px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide border bg-teal-50 text-teal-700 border-teal-200 capitalize'>
+                <span className='hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide border bg-teal-50 text-teal-700 border-teal-200 capitalize'>
                     {staffRole || t('staff.receptionistFallback')}
                 </span>
             </div>
 
             {/* Center: Navigation Links / Segmented Tabs */}
-            <nav className='flex items-center gap-1 bg-gray-100/90 p-1 rounded-xl border border-gray-200/70 max-w-full overflow-x-auto shrink min-w-0'>
+            <nav className='order-3 sm:order-none w-full sm:w-auto flex items-center gap-1 bg-gray-100/90 p-1 rounded-xl border border-gray-200/70 max-w-full overflow-x-auto shrink min-w-0'>
                 <button
                     onClick={() => navigate('/staff/dashboard')}
                     className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
@@ -97,7 +97,7 @@ const ReceptionistNavbar = () => {
             </nav>
 
             {/* Right: Staff Profile & Logout */}
-            <div className='flex items-center gap-2.5 sm:gap-4'>
+            <div className='flex items-center gap-1.5 sm:gap-4'>
                 <LanguageSwitcher />
                 <ThemeToggle />
                 <div className='flex items-center gap-2 text-left'>

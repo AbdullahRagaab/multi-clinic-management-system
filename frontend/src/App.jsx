@@ -73,7 +73,7 @@ const AdminLayout = ({ children }) => {
       <AdminNavbar />
       <div className='flex items-start'>
         <Sidebar />
-        <div className='flex-1'>
+        <div className='flex-1 min-w-0'>
           {children}
         </div>
       </div>

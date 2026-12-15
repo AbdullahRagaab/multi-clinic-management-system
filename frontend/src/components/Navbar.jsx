@@ -65,7 +65,7 @@ const Navbar = () => {
         {/* Unified Portals Dropdown */}
         <div className='relative group cursor-pointer'>
           <button className='border border-gray-300 text-gray-700 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium hover:bg-gray-50 flex items-center gap-1 sm:gap-1.5 transition-all whitespace-nowrap'>
-            {t('nav.portals')} <img className='w-2 sm:w-2.5' src={assets.dropdown_icon} alt="" />
+            {t('nav.portals')} <img className='hidden sm:block w-2 sm:w-2.5' src={assets.dropdown_icon} alt="" />
           </button>
           <div className='absolute right-0 rtl:right-auto rtl:left-0 top-full pt-2 text-sm font-medium text-gray-600 z-30 hidden group-hover:block'>
             <div className='min-w-44 bg-white border shadow-lg rounded-lg flex flex-col p-2 gap-1'>
