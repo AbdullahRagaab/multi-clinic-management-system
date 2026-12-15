@@ -30,7 +30,7 @@ const Navbar = () => {
     <div className='flex items-center justify-between gap-2 text-sm py-4 mb-5 border-b border-b-[#ADADAD]'>
       <BrandLogo
         onClick={() => navigate('/')}
-        className='w-20 sm:w-44 h-10 object-contain object-left shrink-0 cursor-pointer'
+        className='w-16 min-[380px]:w-20 sm:w-44 h-10 object-contain object-left shrink-0 cursor-pointer'
         alt='Clinova'
       />
 

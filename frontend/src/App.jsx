@@ -52,7 +52,7 @@ import PrescriptionPrint from './pages/PrescriptionPrint'
 
 // Layout wrapper that adds Navbar + Footer for patient-facing pages
 const PatientLayout = ({ children }) => (
-  <div className='mx-4 sm:mx-[10%]'>
+  <div className='mx-3 min-[380px]:mx-4 sm:mx-[10%]'>
     <Navbar />
     {children}
     <Footer />
